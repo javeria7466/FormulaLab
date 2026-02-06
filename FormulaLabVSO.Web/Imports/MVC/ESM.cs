@@ -2,6 +2,7 @@
 
 public static partial class ESM
 {
+    public const string IngredientPage = "~/esm/Modules/Ingredient/Ingredient/IngredientPage.js";
     public const string LanguagePage = "~/esm/Modules/Administration/Language/LanguagePage.js";
     public const string LoginPage = "~/esm/Modules/Membership/Account/Login/LoginPage.js";
     public const string RolePage = "~/esm/Modules/Administration/Role/RolePage.js";
@@ -38,6 +39,14 @@ public static partial class ESM
         public static partial class Common
         {
             public const string ScriptInit = "~/esm/Modules/Common/ScriptInit.js";
+        }
+
+        public static partial class Ingredient
+        {
+            public static partial class Ingredient_
+            {
+                public const string IngredientPage = "~/esm/Modules/Ingredient/Ingredient/IngredientPage.js";
+            }
         }
 
         public static partial class Membership

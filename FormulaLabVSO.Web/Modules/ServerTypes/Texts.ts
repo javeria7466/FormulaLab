@@ -81,6 +81,28 @@ namespace texts {
                 export const Username: string;
             }
         }
+        namespace Ingredient {
+            export function asKey(): typeof Ingredient;
+            export function asTry(): typeof Ingredient;
+            namespace Ingredient {
+                export function asKey(): typeof Ingredient;
+                export function asTry(): typeof Ingredient;
+                export const CasNumber: string;
+                export const CreatedByUserId: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const Family: string;
+                export const Id: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const IngredientType: string;
+                export const IsActive: string;
+                export const Origin: string;
+                export const SubFamily: string;
+                export const SupplierName: string;
+            }
+        }
     }
     export declare namespace Forms {
         export function asKey(): typeof Forms;
@@ -187,6 +209,9 @@ const Texts: typeof texts = proxyTexts({}, '', {
             User: {},
             UserPermission: {},
             UserRole: {}
+        },
+        Ingredient: {
+            Ingredient: {}
         }
     },
     Forms: {
