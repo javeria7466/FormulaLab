@@ -14,7 +14,7 @@ export interface IngredientColumns {
     IngredientType: Column<IngredientRow>;
     IsActive: Column<IngredientRow>;
     CreatedOn: Column<IngredientRow>;
-    CreatedByUserId: Column<IngredientRow>;
+    CreatedByUserDisplayName: Column<IngredientRow>;
 }
 
 export class IngredientColumns extends ColumnsBase<IngredientRow> {

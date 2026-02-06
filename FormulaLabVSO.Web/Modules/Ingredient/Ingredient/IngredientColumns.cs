@@ -1,4 +1,4 @@
-﻿namespace FormulaLabVSO.Ingredient.Columns;
+namespace FormulaLabVSO.Ingredient.Columns;
 
 [ColumnsScript("Ingredient.Ingredient")]
 [BasedOnRow(typeof(IngredientRow), CheckNames = true)]
@@ -17,5 +17,8 @@ public class IngredientColumns
     public string IngredientType { get; set; }
     public bool IsActive { get; set; }
     public DateTime CreatedOn { get; set; }
-    public int CreatedByUserId { get; set; }
+   // public int CreatedByUserId { get; set; }
+    [DisplayName("Created By")]
+    public string CreatedByUserDisplayName { get; set; }
+
 }

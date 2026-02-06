@@ -88,6 +88,7 @@ namespace texts {
                 export function asKey(): typeof Ingredient;
                 export function asTry(): typeof Ingredient;
                 export const CasNumber: string;
+                export const CreatedByUserDisplayName: string;
                 export const CreatedByUserId: string;
                 export const CreatedOn: string;
                 export const EntityPlural: string;

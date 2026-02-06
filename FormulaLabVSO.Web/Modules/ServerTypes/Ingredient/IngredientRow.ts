@@ -13,6 +13,7 @@ export interface IngredientRow {
     IsActive?: boolean;
     CreatedOn?: string;
     CreatedByUserId?: number;
+    CreatedByUserDisplayName?: string;
 }
 
 export abstract class IngredientRow {

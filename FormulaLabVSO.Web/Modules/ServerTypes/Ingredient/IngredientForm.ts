@@ -1,7 +1,6 @@
-﻿import { BooleanEditor, DateEditor, initFormType, IntegerEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
+﻿import { BooleanEditor, initFormType, IntegerEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
 
 export interface IngredientForm {
-    IngredientId: StringEditor;
     IngredientName: StringEditor;
     CasNumber: StringEditor;
     Family: StringEditor;
@@ -10,7 +9,6 @@ export interface IngredientForm {
     SupplierName: StringEditor;
     IngredientType: StringEditor;
     IsActive: BooleanEditor;
-    CreatedOn: DateEditor;
     CreatedByUserId: IntegerEditor;
 }
 
@@ -26,11 +24,9 @@ export class IngredientForm extends PrefixedContext {
 
             var w0 = StringEditor;
             var w1 = BooleanEditor;
-            var w2 = DateEditor;
-            var w3 = IntegerEditor;
+            var w2 = IntegerEditor;
 
             initFormType(IngredientForm, [
-                'IngredientId', w0,
                 'IngredientName', w0,
                 'CasNumber', w0,
                 'Family', w0,
@@ -39,8 +35,7 @@ export class IngredientForm extends PrefixedContext {
                 'SupplierName', w0,
                 'IngredientType', w0,
                 'IsActive', w1,
-                'CreatedOn', w2,
-                'CreatedByUserId', w3
+                'CreatedByUserId', w2
             ]);
         }
     }

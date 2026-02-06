@@ -1,10 +1,10 @@
-﻿namespace FormulaLabVSO.Ingredient.Forms;
+namespace FormulaLabVSO.Ingredient.Forms;
 
 [FormScript("Ingredient.Ingredient")]
 [BasedOnRow(typeof(IngredientRow), CheckNames = true)]
 public class IngredientForm
 {
-    public Guid IngredientId { get; set; }
+    //public Guid IngredientId { get; set; }
     public string IngredientName { get; set; }
     public string CasNumber { get; set; }
     public string Family { get; set; }
@@ -13,6 +13,6 @@ public class IngredientForm
     public string SupplierName { get; set; }
     public string IngredientType { get; set; }
     public bool IsActive { get; set; }
-    public DateTime CreatedOn { get; set; }
+  //  public DateTime CreatedOn { get; set; }
     public int CreatedByUserId { get; set; }
 }
