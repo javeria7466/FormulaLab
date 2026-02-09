@@ -2,6 +2,8 @@
 export const nsAdministration: "FormulaLabVSO.Administration." = "FormulaLabVSO.Administration.";
 export const IngredientNS: "FormulaLabVSO.Ingredient" = "FormulaLabVSO.Ingredient";
 export const nsIngredient: "FormulaLabVSO.Ingredient." = "FormulaLabVSO.Ingredient.";
+export const IngredientCodeMapNS: "FormulaLabVSO.IngredientCodeMap" = "FormulaLabVSO.IngredientCodeMap";
+export const nsIngredientCodeMap: "FormulaLabVSO.IngredientCodeMap." = "FormulaLabVSO.IngredientCodeMap.";
 export const MembershipNS: "FormulaLabVSO.Membership" = "FormulaLabVSO.Membership";
 export const nsMembership: "FormulaLabVSO.Membership." = "FormulaLabVSO.Membership.";
 export const RequestNS: "FormulaLabVSO.Request" = "FormulaLabVSO.Request";

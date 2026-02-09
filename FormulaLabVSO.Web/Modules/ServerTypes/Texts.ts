@@ -104,6 +104,22 @@ namespace texts {
                 export const SupplierName: string;
             }
         }
+        namespace IngredientCodeMap {
+            export function asKey(): typeof IngredientCodeMap;
+            export function asTry(): typeof IngredientCodeMap;
+            namespace IngredientCodeMap {
+                export function asKey(): typeof IngredientCodeMap;
+                export function asTry(): typeof IngredientCodeMap;
+                export const CodeMapId: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const IngredientCode: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const IsActive: string;
+            }
+        }
         namespace Request {
             export function asKey(): typeof Request;
             export function asTry(): typeof Request;
@@ -238,6 +254,9 @@ const Texts: typeof texts = proxyTexts({}, '', {
         },
         Ingredient: {
             Ingredient: {}
+        },
+        IngredientCodeMap: {
+            IngredientCodeMap: {}
         },
         Request: {
             Request: {}
