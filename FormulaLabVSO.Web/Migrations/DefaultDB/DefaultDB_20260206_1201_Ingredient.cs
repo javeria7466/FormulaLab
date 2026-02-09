@@ -1,25 +1,17 @@
-/*namespace FormulaLabVSO.Migrations.DefaultDB;
-
-public class DefaultDB_20260206_1201_Ingredient
-{
-}*/
 using FluentMigrator;
 
 namespace FormulaLabVSO.Migrations.DefaultDB;
 
-[DefaultDB, Migration(20260206_1201)]
+[DefaultDB, MigrationKey(20260206_1201)]
 public class DefaultDB_20260206_1201_Ingredient : Migration
 {
     public override void Up()
     {
-        // Create Ingredient table
         Create.Table("Ingredient")
-            // Keys
             .WithColumn("Id").AsInt32().PrimaryKey().Identity()
             .WithColumn("IngredientId").AsGuid().NotNullable()
                 .WithDefault(SystemMethods.NewGuid)
 
-            // Business fields
             .WithColumn("IngredientName").AsString(200).NotNullable()
             .WithColumn("CASNumber").AsString(50).Nullable()
             .WithColumn("Family").AsString(100).Nullable()
@@ -29,12 +21,10 @@ public class DefaultDB_20260206_1201_Ingredient : Migration
             .WithColumn("IngredientType").AsString(100).Nullable()
             .WithColumn("IsActive").AsBoolean().NotNullable().WithDefaultValue(true)
 
-            // Audit (only required ones)
             .WithColumn("CreatedOn").AsDateTime().NotNullable()
                 .WithDefault(SystemMethods.CurrentUTCDateTime)
             .WithColumn("CreatedByUserId").AsInt32().Nullable();
 
-        // Constraints
         Create.UniqueConstraint("UQ_Ingredient_IngredientId")
             .OnTable("Ingredient")
             .Column("IngredientId");
@@ -43,7 +33,14 @@ public class DefaultDB_20260206_1201_Ingredient : Migration
             .OnTable("Ingredient")
             .OnColumn("IngredientName").Ascending();
 
-        // Seed one initial record
+        Create.Index("IX_Ingredient_CreatedByUserId")
+            .OnTable("Ingredient")
+            .OnColumn("CreatedByUserId").Ascending();
+
+        Create.ForeignKey("FK_Ingredient_CreatedByUser")
+            .FromTable("Ingredient").ForeignColumn("CreatedByUserId")
+            .ToTable("Users").PrimaryColumn("UserId");
+
         Insert.IntoTable("Ingredient").Row(new
         {
             IngredientName = "Vanillin",
@@ -54,14 +51,12 @@ public class DefaultDB_20260206_1201_Ingredient : Migration
             SupplierName = "Demo Supplier",
             IngredientType = "Flavor",
             IsActive = true
-            // CreatedOn → auto by DB
-            // CreatedByUserId → NULL (will be filled later from UI)
         });
     }
 
     public override void Down()
     {
+        Delete.ForeignKey("FK_Ingredient_CreatedByUser").OnTable("Ingredient");
         Delete.Table("Ingredient");
     }
 }
-

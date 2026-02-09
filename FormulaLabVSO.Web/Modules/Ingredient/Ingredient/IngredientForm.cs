@@ -14,5 +14,5 @@ public class IngredientForm
     public string IngredientType { get; set; }
     public bool IsActive { get; set; }
   //  public DateTime CreatedOn { get; set; }
-    public int CreatedByUserId { get; set; }
+  //  public int CreatedByUserId { get; set; }
 }
