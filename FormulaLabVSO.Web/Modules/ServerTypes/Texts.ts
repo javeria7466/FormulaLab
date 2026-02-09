@@ -81,7 +81,29 @@ namespace texts {
                 export const Username: string;
             }
         }
-<<<<<<< HEAD
+        namespace Ingredient {
+            export function asKey(): typeof Ingredient;
+            export function asTry(): typeof Ingredient;
+            namespace Ingredient {
+                export function asKey(): typeof Ingredient;
+                export function asTry(): typeof Ingredient;
+                export const CasNumber: string;
+                export const CreatedByUserDisplayName: string;
+                export const CreatedByUserId: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const Family: string;
+                export const Id: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const IngredientType: string;
+                export const IsActive: string;
+                export const Origin: string;
+                export const SubFamily: string;
+                export const SupplierName: string;
+            }
+        }
         namespace Request {
             export function asKey(): typeof Request;
             export function asTry(): typeof Request;
@@ -105,29 +127,6 @@ namespace texts {
                 export const Status: string;
                 export const TargetPricePoint: string;
                 export const UpdatedOn: string;
-=======
-        namespace Ingredient {
-            export function asKey(): typeof Ingredient;
-            export function asTry(): typeof Ingredient;
-            namespace Ingredient {
-                export function asKey(): typeof Ingredient;
-                export function asTry(): typeof Ingredient;
-                export const CasNumber: string;
-                export const CreatedByUserDisplayName: string;
-                export const CreatedByUserId: string;
-                export const CreatedOn: string;
-                export const EntityPlural: string;
-                export const EntitySingular: string;
-                export const Family: string;
-                export const Id: string;
-                export const IngredientId: string;
-                export const IngredientName: string;
-                export const IngredientType: string;
-                export const IsActive: string;
-                export const Origin: string;
-                export const SubFamily: string;
-                export const SupplierName: string;
->>>>>>> f1-FragranceIngrdient
             }
         }
     }
@@ -237,13 +236,11 @@ const Texts: typeof texts = proxyTexts({}, '', {
             UserPermission: {},
             UserRole: {}
         },
-<<<<<<< HEAD
-        Request: {
-            Request: {}
-=======
         Ingredient: {
             Ingredient: {}
->>>>>>> f1-FragranceIngrdient
+        },
+        Request: {
+            Request: {}
         }
     },
     Forms: {
