@@ -1,10 +1,10 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
 
 export interface RequestRow {
-    RequestId?: number;
-    RequestGuid?: string;
+    Id?: number;
+    RequestId?: string;
     RequestNo?: string;
-    CreatedByUserId?: string;
+    CreatedByUserId?: number;
     CustomerName?: string;
     InspirationName?: string;
     InspirationLinks?: string;
@@ -15,10 +15,11 @@ export interface RequestRow {
     Status?: string;
     CreatedOn?: string;
     UpdatedOn?: string;
+    CreatedByUserUsername?: string;
 }
 
 export abstract class RequestRow {
-    static readonly idProperty = 'RequestId';
+    static readonly idProperty = 'Id';
     static readonly nameProperty = 'RequestNo';
     static readonly localTextPrefix = 'Request.Request';
     static readonly deletePermission = 'Request:General';

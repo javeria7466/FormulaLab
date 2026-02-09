@@ -88,15 +88,16 @@ namespace texts {
                 export function asKey(): typeof Request;
                 export function asTry(): typeof Request;
                 export const CreatedByUserId: string;
+                export const CreatedByUserUsername: string;
                 export const CreatedOn: string;
                 export const CustomerName: string;
                 export const EntityPlural: string;
                 export const EntitySingular: string;
                 export const FinalApplication: string;
+                export const Id: string;
                 export const InspirationLinks: string;
                 export const InspirationName: string;
                 export const NotesFromSales: string;
-                export const RequestGuid: string;
                 export const RequestId: string;
                 export const RequestNo: string;
                 export const RequestedVolumeMl: string;

@@ -1,38 +1,49 @@
-using DocumentFormat.OpenXml.Drawing.Charts;
 using FluentMigrator;
-using Microsoft.AspNetCore.Http.HttpResults;
+using System;
 
-[Migration(20260204_1200)]
-public class DefaultDB_20260204_1200_CreateRequestTable : Migration
+namespace FormulaLabVSO.Migrations.DefaultDB
 {
-    public override void Up()
+    [DefaultDB, MigrationKey(20260204_1200)]
+    public class DefaultDB_20260204_1200_CreateRequestTable : Migration
     {
-        Create.Table("Request")
-            .WithColumn("RequestId").AsInt32().PrimaryKey().Identity()
+        public override void Up()
+        {
+            Create.Table("Request")
+                .WithColumn("Id").AsInt32().PrimaryKey().Identity()
 
-            .WithColumn("RequestGuid").AsGuid().NotNullable()
-                .WithDefault(SystemMethods.NewGuid)
+                .WithColumn("RequestId").AsGuid().NotNullable()
+                    .WithDefault(SystemMethods.NewGuid)
 
-            .WithColumn("RequestNo").AsString(50).NotNullable().Unique()
+                .WithColumn("RequestNo").AsString(50).NotNullable().Unique()
 
-            .WithColumn("CreatedByUserId").AsString(50).Nullable()
-            .WithColumn("CustomerName").AsString(200).Nullable()
-            .WithColumn("InspirationName").AsString(200).Nullable()
-            .WithColumn("InspirationLinks").AsString(int.MaxValue).Nullable()
-            .WithColumn("FinalApplication").AsString(int.MaxValue).Nullable()
-            .WithColumn("TargetPricePoint").AsDecimal(18, 2).Nullable()
-            .WithColumn("RequestedVolumeML").AsDecimal(18, 2).Nullable()
-            .WithColumn("NotesFromSales").AsString(int.MaxValue).Nullable()
-            .WithColumn("Status").AsString(50).Nullable()
+                // 🟢 INT FK to Users
+                .WithColumn("CreatedByUserId").AsInt32().Nullable()
 
-            .WithColumn("CreatedOn").AsDateTime().NotNullable()
-                .WithDefault(SystemMethods.CurrentUTCDateTime)
+                .WithColumn("CustomerName").AsString(200).Nullable()
+                .WithColumn("InspirationName").AsString(200).Nullable()
+                .WithColumn("InspirationLinks").AsString(int.MaxValue).Nullable()
+                .WithColumn("FinalApplication").AsString(int.MaxValue).Nullable()
+                .WithColumn("TargetPricePoint").AsDecimal(18, 2).Nullable()
+                .WithColumn("RequestedVolumeML").AsDecimal(18, 2).Nullable()
+                .WithColumn("NotesFromSales").AsString(int.MaxValue).Nullable()
+                .WithColumn("Status").AsString(50).Nullable()
 
-            .WithColumn("UpdatedOn").AsDateTime().Nullable();
-    }
+                .WithColumn("CreatedOn").AsDateTime().NotNullable()
+                    .WithDefault(SystemMethods.CurrentUTCDateTime)
 
-    public override void Down()
-    {
-        Delete.Table("Request");
+                .WithColumn("UpdatedOn").AsDateTime().Nullable()
+                .WithDefault(SystemMethods.CurrentUTCDateTime);
+
+            // 🟢 Foreign key to Users table
+            Create.ForeignKey("FK_Request_CreatedByUser")
+                .FromTable("Request").ForeignColumn("CreatedByUserId")
+                .ToTable("Users").PrimaryColumn("UserId");
+        }
+
+        public override void Down()
+        {
+            Delete.ForeignKey("FK_Request_CreatedByUser").OnTable("Request");
+            Delete.Table("Request");
+        }
     }
 }

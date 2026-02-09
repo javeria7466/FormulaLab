@@ -3,10 +3,10 @@ import { Column } from "@serenity-is/sleekgrid";
 import { RequestRow } from "./RequestRow";
 
 export interface RequestColumns {
+    Id: Column<RequestRow>;
     RequestId: Column<RequestRow>;
-    RequestGuid: Column<RequestRow>;
     RequestNo: Column<RequestRow>;
-    CreatedByUserId: Column<RequestRow>;
+    CreatedByUserUsername: Column<RequestRow>;
     CustomerName: Column<RequestRow>;
     InspirationName: Column<RequestRow>;
     InspirationLinks: Column<RequestRow>;
@@ -15,8 +15,6 @@ export interface RequestColumns {
     RequestedVolumeMl: Column<RequestRow>;
     NotesFromSales: Column<RequestRow>;
     Status: Column<RequestRow>;
-    CreatedOn: Column<RequestRow>;
-    UpdatedOn: Column<RequestRow>;
 }
 
 export class RequestColumns extends ColumnsBase<RequestRow> {

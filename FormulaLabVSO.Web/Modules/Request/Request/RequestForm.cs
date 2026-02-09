@@ -1,12 +1,12 @@
-namespace FormulaLabVSO.Request.Forms;
+﻿namespace FormulaLabVSO.Request.Forms;
 
 [FormScript("Request.Request")]
 [BasedOnRow(typeof(RequestRow), CheckNames = true)]
 public class RequestForm
 {
-    public Guid RequestGuid { get; set; }
+    public Guid RequestId { get; set; }
     public string RequestNo { get; set; }
-    public string CreatedByUserId { get; set; }
+    public int CreatedByUserId { get; set; }
     public string CustomerName { get; set; }
     public string InspirationName { get; set; }
     public string InspirationLinks { get; set; }
@@ -15,5 +15,6 @@ public class RequestForm
     public decimal RequestedVolumeMl { get; set; }
     public string NotesFromSales { get; set; }
     public string Status { get; set; }
- 
+    public DateTime CreatedOn { get; set; }
+    public DateTime UpdatedOn { get; set; }
 }

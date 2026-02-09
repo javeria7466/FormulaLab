@@ -1,15 +1,15 @@
-﻿namespace FormulaLabVSO.Request.Columns;
+namespace FormulaLabVSO.Request.Columns;
 
 [ColumnsScript("Request.Request")]
 [BasedOnRow(typeof(RequestRow), CheckNames = true)]
 public class RequestColumns
 {
     [EditLink, DisplayName("Db.Shared.RecordId"), AlignRight]
-    public int RequestId { get; set; }
-    public Guid RequestGuid { get; set; }
+    public int Id { get; set; }
+    public Guid RequestId { get; set; }
     [EditLink]
     public string RequestNo { get; set; }
-    public string CreatedByUserId { get; set; }
+    public string CreatedByUserUsername { get; set; }
     public string CustomerName { get; set; }
     public string InspirationName { get; set; }
     public string InspirationLinks { get; set; }
@@ -18,6 +18,5 @@ public class RequestColumns
     public decimal RequestedVolumeMl { get; set; }
     public string NotesFromSales { get; set; }
     public string Status { get; set; }
-    public DateTime CreatedOn { get; set; }
-    public DateTime UpdatedOn { get; set; }
+  
 }

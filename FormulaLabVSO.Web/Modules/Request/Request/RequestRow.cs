@@ -7,17 +7,20 @@ namespace FormulaLabVSO.Request;
 [ServiceLookupPermission("Request:General")]
 public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
 {
-    [DisplayName("Request Id"), Identity, Insertable(false), Updatable(false)]
-    public int? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
+    const string jCreatedByUser = nameof(jCreatedByUser);
 
-    [DisplayName("Request Guid"), Insertable(false), Updatable(false)]
-    public Guid? RequestGuid { get => fields.RequestGuid[this]; set => fields.RequestGuid[this] = value; }
+    [DisplayName("Id"), Identity, IdProperty]
+    public int? Id { get => fields.Id[this]; set => fields.Id[this] = value; }
+
+    [DisplayName("Request Id"), Identity, Insertable(false), Updatable(false)]
+    public Guid? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
 
     [DisplayName("Request No"), Size(50), NotNull, QuickSearch, NameProperty]
     public string RequestNo { get => fields.RequestNo[this]; set => fields.RequestNo[this] = value; }
 
-    [DisplayName("Created By User Id"), Size(50)]
-    public string CreatedByUserId { get => fields.CreatedByUserId[this]; set => fields.CreatedByUserId[this] = value; }
+    [DisplayName("Created By User"), ForeignKey(typeof(Administration.UserRow)), LeftJoin(jCreatedByUser)]
+    [TextualField(nameof(CreatedByUserUsername)), LookupEditor(typeof(Administration.UserRow), Async = true)]
+    public int? CreatedByUserId { get => fields.CreatedByUserId[this]; set => fields.CreatedByUserId[this] = value; }
 
     [DisplayName("Customer Name"), Size(200)]
     public string CustomerName { get => fields.CustomerName[this]; set => fields.CustomerName[this] = value; }
@@ -46,15 +49,18 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
     [DisplayName("Created On"), Insertable(false), Updatable(false)]
     public DateTime? CreatedOn { get => fields.CreatedOn[this]; set => fields.CreatedOn[this] = value; }
 
-    [DisplayName("Updated On")]
+    [DisplayName("Updated On"), Insertable(false), Updatable(false)]
     public DateTime? UpdatedOn { get => fields.UpdatedOn[this]; set => fields.UpdatedOn[this] = value; }
+
+    [DisplayName("Created By User Username"), Origin(jCreatedByUser, nameof(Administration.UserRow.Username))]
+    public string CreatedByUserUsername { get => fields.CreatedByUserUsername[this]; set => fields.CreatedByUserUsername[this] = value; }
 
     public class RowFields : RowFieldsBase
     {
-        public Int32Field RequestId;
-        public GuidField RequestGuid;
+        public Int32Field Id;
+        public GuidField RequestId;
         public StringField RequestNo;
-        public StringField CreatedByUserId;
+        public Int32Field CreatedByUserId;
         public StringField CustomerName;
         public StringField InspirationName;
         public StringField InspirationLinks;
@@ -66,5 +72,6 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
         public DateTimeField CreatedOn;
         public DateTimeField UpdatedOn;
 
+        public StringField CreatedByUserUsername;
     }
 }
