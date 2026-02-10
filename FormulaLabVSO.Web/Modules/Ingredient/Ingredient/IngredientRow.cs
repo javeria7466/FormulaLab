@@ -17,7 +17,7 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
     [DisplayName("Id"), Identity, IdProperty]
     public int? Id { get => fields.Id[this]; set => fields.Id[this] = value; }
 
-    [DisplayName("Ingredient Id"), NotNull, Insertable(false), Updatable(false)]
+    [DisplayName("Ingredient Id"), Insertable(false), Updatable(false)]
     public Guid? IngredientId { get => fields.IngredientId[this]; set => fields.IngredientId[this] = value; }
 
     [DisplayName("Ingredient Name"), Size(200), NotNull, QuickSearch, NameProperty]

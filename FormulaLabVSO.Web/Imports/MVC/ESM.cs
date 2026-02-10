@@ -2,9 +2,10 @@
 
 public static partial class ESM
 {
-    public const string IngredientCodeMapPage = "~/esm/Modules/IngredientCodeMap/IngredientCodeMap/IngredientCodeMapPage.js";
     public const string FeedbackPage = "~/esm/Modules/Feedback/Feedback/FeedbackPage.js";
+    public const string FormulaLinePage = "~/esm/Modules/FormulaLine/FormulaLine/FormulaLinePage.js";
     public const string FormulaPage = "~/esm/Modules/Formula/Formula/FormulaPage.js";
+    public const string IngredientCodeMapPage = "~/esm/Modules/IngredientCodeMap/IngredientCodeMap/IngredientCodeMapPage.js";
     public const string IngredientPage = "~/esm/Modules/Ingredient/Ingredient/IngredientPage.js";
     public const string IngredientStockPage = "~/esm/Modules/IngredientStock/IngredientStock/IngredientStockPage.js";
     public const string LanguagePage = "~/esm/Modules/Administration/Language/LanguagePage.js";
@@ -62,6 +63,14 @@ public static partial class ESM
             public static partial class Formula_
             {
                 public const string FormulaPage = "~/esm/Modules/Formula/Formula/FormulaPage.js";
+            }
+        }
+
+        public static partial class FormulaLine
+        {
+            public static partial class FormulaLine_
+            {
+                public const string FormulaLinePage = "~/esm/Modules/FormulaLine/FormulaLine/FormulaLinePage.js";
             }
         }
 
