@@ -1,12 +1,14 @@
-﻿import { proxyTexts } from "@serenity-is/corelib";
+import { proxyTexts } from "@serenity-is/corelib";
 
 namespace texts {
     export declare namespace Db {
         export function asKey(): typeof Db;
         export function asTry(): typeof Db;
+
         namespace Administration {
             export function asKey(): typeof Administration;
             export function asTry(): typeof Administration;
+
             namespace Language {
                 export function asKey(): typeof Language;
                 export function asTry(): typeof Language;
@@ -15,6 +17,7 @@ namespace texts {
                 export const LanguageId: string;
                 export const LanguageName: string;
             }
+
             namespace Role {
                 export function asKey(): typeof Role;
                 export function asTry(): typeof Role;
@@ -23,6 +26,7 @@ namespace texts {
                 export const RoleId: string;
                 export const RoleName: string;
             }
+
             namespace RolePermission {
                 export function asKey(): typeof RolePermission;
                 export function asTry(): typeof RolePermission;
@@ -33,6 +37,7 @@ namespace texts {
                 export const RoleName: string;
                 export const RolePermissionId: string;
             }
+
             namespace User {
                 export function asKey(): typeof User;
                 export function asTry(): typeof User;
@@ -56,6 +61,7 @@ namespace texts {
                 export const UserImage: string;
                 export const Username: string;
             }
+
             namespace UserPermission {
                 export function asKey(): typeof UserPermission;
                 export function asTry(): typeof UserPermission;
@@ -68,6 +74,7 @@ namespace texts {
                 export const UserPermissionId: string;
                 export const Username: string;
             }
+
             namespace UserRole {
                 export function asKey(): typeof UserRole;
                 export function asTry(): typeof UserRole;
@@ -81,6 +88,7 @@ namespace texts {
                 export const Username: string;
             }
         }
+
         namespace Feedback {
             export function asKey(): typeof Feedback;
             export function asTry(): typeof Feedback;
@@ -103,26 +111,16 @@ namespace texts {
                 export const SurveyUrlToken: string;
             }
         }
+
         namespace Formula {
             export function asKey(): typeof Formula;
             export function asTry(): typeof Formula;
             namespace Formula {
                 export function asKey(): typeof Formula;
                 export function asTry(): typeof Formula;
-                export const CreatedByUserId: string;
-                export const CreatedByUserUsername: string;
-                export const CreatedOn: string;
-                export const EntityPlural: string;
-                export const EntitySingular: string;
-                export const FormulaId: string;
-                export const FormulaName: string;
-                export const Id: string;
-                export const RequestId: string;
-                export const Status: string;
-                export const UpdatedOn: string;
-                export const VersionNo: string;
             }
         }
+
         namespace Ingredient {
             export function asKey(): typeof Ingredient;
             export function asTry(): typeof Ingredient;
@@ -146,28 +144,24 @@ namespace texts {
                 export const SupplierName: string;
             }
         }
-        namespace Notification {
-            export function asKey(): typeof Notification;
-            export function asTry(): typeof Notification;
-            namespace Notification {
-                export function asKey(): typeof Notification;
-                export function asTry(): typeof Notification;
-                export const Channel: string;
+
+        namespace IngredientCodeMap {
+            export function asKey(): typeof IngredientCodeMap;
+            export function asTry(): typeof IngredientCodeMap;
+            namespace IngredientCodeMap {
+                export function asKey(): typeof IngredientCodeMap;
+                export function asTry(): typeof IngredientCodeMap;
+                export const CodeMapId: string;
                 export const CreatedOn: string;
                 export const EntityPlural: string;
                 export const EntitySingular: string;
-                export const EventType: string;
-                export const Id: string;
-                export const Message: string;
-                export const NotificationId: string;
-                export const RequestCustomerName: string;
-                export const RequestId: string;
-                export const SentOn: string;
-                export const Status: string;
-                export const ToUserId: string;
-                export const ToUserUsername: string;
+                export const IngredientCode: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const IsActive: string;
             }
         }
+
         namespace Request {
             export function asKey(): typeof Request;
             export function asTry(): typeof Request;
@@ -190,8 +184,12 @@ namespace texts {
                 export const Status: string;
                 export const TargetPricePoint: string;
                 export const UpdatedOn: string;
+                export const FormulaId: string;
+                export const FormulaName: string;
+                export const VersionNo: string;
             }
         }
+
         namespace Survey {
             export function asKey(): typeof Survey;
             export function asTry(): typeof Survey;
@@ -215,6 +213,7 @@ namespace texts {
                 export const SurveyUrlToken: string;
             }
         }
+
         namespace WorkOrder {
             export function asKey(): typeof WorkOrder;
             export function asTry(): typeof WorkOrder;
@@ -236,7 +235,31 @@ namespace texts {
                 export const WorkOrderId: string;
             }
         }
+
+        namespace Notification {
+            export function asKey(): typeof Notification;
+            export function asTry(): typeof Notification;
+            namespace Notification {
+                export function asKey(): typeof Notification;
+                export function asTry(): typeof Notification;
+                export const Channel: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const EventType: string;
+                export const Id: string;
+                export const Message: string;
+                export const NotificationId: string;
+                export const RequestCustomerName: string;
+                export const RequestId: string;
+                export const SentOn: string;
+                export const Status: string;
+                export const ToUserId: string;
+                export const ToUserUsername: string;
+            }
+        }
     }
+
     export declare namespace Forms {
         export function asKey(): typeof Forms;
         export function asTry(): typeof Forms;
@@ -270,6 +293,7 @@ namespace texts {
         }
         export const SiteTitle: string;
     }
+
     export declare namespace Site {
         export function asKey(): typeof Site;
         export function asTry(): typeof Site;
@@ -316,6 +340,7 @@ namespace texts {
             export const Title: string;
         }
     }
+
     export declare namespace Validation {
         export function asKey(): typeof Validation;
         export function asTry(): typeof Validation;
@@ -330,55 +355,23 @@ namespace texts {
         export const PasswordConfirmMismatch: string;
         export const SavePrimaryKeyError: string;
     }
-
 }
 
+// --- Initialize proxyTexts ---
 const Texts: typeof texts = proxyTexts({}, '', {
     Db: {
-        Administration: {
-            Language: {},
-            Role: {},
-            RolePermission: {},
-            User: {},
-            UserPermission: {},
-            UserRole: {}
-        },
-        Feedback: {
-            Feedback: {}
-        },
-        Formula: {
-            Formula: {}
-        },
-        Ingredient: {
-            Ingredient: {}
-        },
-        Notification: {
-            Notification: {}
-        },
-        Request: {
-            Request: {}
-        },
-        Survey: {
-            Survey: {}
-        },
-        WorkOrder: {
-            WorkOrder: {}
-        }
+        Administration: { Language: {}, Role: {}, RolePermission: {}, User: {}, UserPermission: {}, UserRole: {} },
+        Feedback: { Feedback: {} },
+        Formula: { Formula: {} },
+        Ingredient: { Ingredient: {} },
+        IngredientCodeMap: { IngredientCodeMap: {} },
+        Notification: { Notification: {} },
+        Request: { Request: {} },
+        Survey: { Survey: {} },
+        WorkOrder: { WorkOrder: {} }
     },
-    Forms: {
-        Membership: {
-            Login: {},
-            SignUp: {}
-        }
-    },
-    Site: {
-        AccessDenied: {},
-        Layout: {},
-        RolePermissionDialog: {},
-        UserDialog: {},
-        UserPermissionDialog: {},
-        ValidationError: {}
-    },
+    Forms: { Membership: { Login: {}, SignUp: {} } },
+    Site: { AccessDenied: {}, Layout: {}, RolePermissionDialog: {}, UserDialog: {}, UserPermissionDialog: {}, ValidationError: {} },
     Validation: {}
 }) as any;
 
