@@ -3,7 +3,6 @@
 export interface RequestRow {
     Id?: number;
     RequestId?: string;
-    RequestNo?: string;
     CreatedByUserId?: number;
     CustomerName?: string;
     InspirationName?: string;
@@ -20,7 +19,7 @@ export interface RequestRow {
 
 export abstract class RequestRow {
     static readonly idProperty = 'Id';
-    static readonly nameProperty = 'RequestNo';
+    static readonly nameProperty = 'CustomerName';
     static readonly localTextPrefix = 'Request.Request';
     static readonly deletePermission = 'Request:General';
     static readonly insertPermission = 'Request:General';

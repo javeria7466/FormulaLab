@@ -1,8 +1,7 @@
-﻿import { DateEditor, DecimalEditor, initFormType, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
+﻿import { DecimalEditor, initFormType, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
 
 export interface RequestForm {
     RequestId: StringEditor;
-    RequestNo: StringEditor;
     CreatedByUserId: LookupEditor;
     CustomerName: StringEditor;
     InspirationName: StringEditor;
@@ -12,8 +11,6 @@ export interface RequestForm {
     RequestedVolumeMl: DecimalEditor;
     NotesFromSales: StringEditor;
     Status: StringEditor;
-    CreatedOn: DateEditor;
-    UpdatedOn: DateEditor;
 }
 
 export class RequestForm extends PrefixedContext {
@@ -29,11 +26,9 @@ export class RequestForm extends PrefixedContext {
             var w0 = StringEditor;
             var w1 = LookupEditor;
             var w2 = DecimalEditor;
-            var w3 = DateEditor;
 
             initFormType(RequestForm, [
                 'RequestId', w0,
-                'RequestNo', w0,
                 'CreatedByUserId', w1,
                 'CustomerName', w0,
                 'InspirationName', w0,
@@ -42,9 +37,7 @@ export class RequestForm extends PrefixedContext {
                 'TargetPricePoint', w2,
                 'RequestedVolumeMl', w2,
                 'NotesFromSales', w0,
-                'Status', w0,
-                'CreatedOn', w3,
-                'UpdatedOn', w3
+                'Status', w0
             ]);
         }
     }
