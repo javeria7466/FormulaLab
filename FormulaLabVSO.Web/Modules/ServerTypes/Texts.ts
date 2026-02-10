@@ -81,31 +81,48 @@ namespace texts {
                 export const Username: string;
             }
         }
-<<<<<<< HEAD
-        namespace Request {
-            export function asKey(): typeof Request;
-            export function asTry(): typeof Request;
-            namespace Request {
-                export function asKey(): typeof Request;
-                export function asTry(): typeof Request;
+        namespace Feedback {
+            export function asKey(): typeof Feedback;
+            export function asTry(): typeof Feedback;
+            namespace Feedback {
+                export function asKey(): typeof Feedback;
+                export function asTry(): typeof Feedback;
+                export const AudioUrl: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FeedbackId: string;
+                export const FeedbackText: string;
+                export const FeedbackType: string;
+                export const Id: string;
+                export const Rating: string;
+                export const RequestCustomerName: string;
+                export const RequestId: string;
+                export const SubmittedBy: string;
+                export const SubmittedOn: string;
+                export const SurveyId: string;
+                export const SurveyUrlToken: string;
+            }
+        }
+        namespace Formula {
+            export function asKey(): typeof Formula;
+            export function asTry(): typeof Formula;
+            namespace Formula {
+                export function asKey(): typeof Formula;
+                export function asTry(): typeof Formula;
                 export const CreatedByUserId: string;
                 export const CreatedByUserUsername: string;
                 export const CreatedOn: string;
-                export const CustomerName: string;
                 export const EntityPlural: string;
                 export const EntitySingular: string;
-                export const FinalApplication: string;
+                export const FormulaId: string;
+                export const FormulaName: string;
                 export const Id: string;
-                export const InspirationLinks: string;
-                export const InspirationName: string;
-                export const NotesFromSales: string;
                 export const RequestId: string;
-                export const RequestNo: string;
-                export const RequestedVolumeMl: string;
                 export const Status: string;
-                export const TargetPricePoint: string;
                 export const UpdatedOn: string;
-=======
+                export const VersionNo: string;
+            }
+        }
         namespace Ingredient {
             export function asKey(): typeof Ingredient;
             export function asTry(): typeof Ingredient;
@@ -127,7 +144,96 @@ namespace texts {
                 export const Origin: string;
                 export const SubFamily: string;
                 export const SupplierName: string;
->>>>>>> f1-FragranceIngrdient
+            }
+        }
+        namespace Notification {
+            export function asKey(): typeof Notification;
+            export function asTry(): typeof Notification;
+            namespace Notification {
+                export function asKey(): typeof Notification;
+                export function asTry(): typeof Notification;
+                export const Channel: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const EventType: string;
+                export const Id: string;
+                export const Message: string;
+                export const NotificationId: string;
+                export const RequestCustomerName: string;
+                export const RequestId: string;
+                export const SentOn: string;
+                export const Status: string;
+                export const ToUserId: string;
+                export const ToUserUsername: string;
+            }
+        }
+        namespace Request {
+            export function asKey(): typeof Request;
+            export function asTry(): typeof Request;
+            namespace Request {
+                export function asKey(): typeof Request;
+                export function asTry(): typeof Request;
+                export const CreatedByUserId: string;
+                export const CreatedByUserUsername: string;
+                export const CreatedOn: string;
+                export const CustomerName: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FinalApplication: string;
+                export const Id: string;
+                export const InspirationLinks: string;
+                export const InspirationName: string;
+                export const NotesFromSales: string;
+                export const RequestId: string;
+                export const RequestedVolumeMl: string;
+                export const Status: string;
+                export const TargetPricePoint: string;
+                export const UpdatedOn: string;
+            }
+        }
+        namespace Survey {
+            export function asKey(): typeof Survey;
+            export function asTry(): typeof Survey;
+            namespace Survey {
+                export function asKey(): typeof Survey;
+                export function asTry(): typeof Survey;
+                export const CreatedByUserId: string;
+                export const CreatedByUserUsername: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FormulaId: string;
+                export const FormulaName: string;
+                export const Id: string;
+                export const NotesToDisclose: string;
+                export const RequestCustomerName: string;
+                export const RequestId: string;
+                export const SentOn: string;
+                export const Status: string;
+                export const SurveyId: string;
+                export const SurveyUrlToken: string;
+            }
+        }
+        namespace WorkOrder {
+            export function asKey(): typeof WorkOrder;
+            export function asTry(): typeof WorkOrder;
+            namespace WorkOrder {
+                export function asKey(): typeof WorkOrder;
+                export function asTry(): typeof WorkOrder;
+                export const AssignedToUserId: string;
+                export const AssignedToUserUsername: string;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FormulaId: string;
+                export const FormulaName: string;
+                export const Id: string;
+                export const RequestCustomerName: string;
+                export const RequestId: string;
+                export const RequestedVolumeMl: string;
+                export const Status: string;
+                export const WorkOrderId: string;
             }
         }
     }
@@ -237,13 +343,26 @@ const Texts: typeof texts = proxyTexts({}, '', {
             UserPermission: {},
             UserRole: {}
         },
-<<<<<<< HEAD
-        Request: {
-            Request: {}
-=======
+        Feedback: {
+            Feedback: {}
+        },
+        Formula: {
+            Formula: {}
+        },
         Ingredient: {
             Ingredient: {}
->>>>>>> f1-FragranceIngrdient
+        },
+        Notification: {
+            Notification: {}
+        },
+        Request: {
+            Request: {}
+        },
+        Survey: {
+            Survey: {}
+        },
+        WorkOrder: {
+            WorkOrder: {}
         }
     },
     Forms: {

@@ -12,17 +12,14 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
     [DisplayName("Id"), Identity, IdProperty]
     public int? Id { get => fields.Id[this]; set => fields.Id[this] = value; }
 
-    [DisplayName("Request Id"), Identity, Insertable(false), Updatable(false)]
+    [DisplayName("Request Id"), Insertable(false), Updatable(false)]
     public Guid? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
-
-    [DisplayName("Request No"), Size(50), NotNull, QuickSearch, NameProperty]
-    public string RequestNo { get => fields.RequestNo[this]; set => fields.RequestNo[this] = value; }
 
     [DisplayName("Created By User"), ForeignKey(typeof(Administration.UserRow)), LeftJoin(jCreatedByUser)]
     [TextualField(nameof(CreatedByUserUsername)), LookupEditor(typeof(Administration.UserRow), Async = true)]
     public int? CreatedByUserId { get => fields.CreatedByUserId[this]; set => fields.CreatedByUserId[this] = value; }
 
-    [DisplayName("Customer Name"), Size(200)]
+    [DisplayName("Customer Name"), Size(200), QuickSearch, NameProperty]
     public string CustomerName { get => fields.CustomerName[this]; set => fields.CustomerName[this] = value; }
 
     [DisplayName("Inspiration Name"), Size(200)]
@@ -59,7 +56,6 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
     {
         public Int32Field Id;
         public GuidField RequestId;
-        public StringField RequestNo;
         public Int32Field CreatedByUserId;
         public StringField CustomerName;
         public StringField InspirationName;
