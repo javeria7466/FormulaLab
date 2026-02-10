@@ -120,6 +120,29 @@ namespace texts {
                 export const IsActive: string;
             }
         }
+        namespace IngredientStock {
+            export function asKey(): typeof IngredientStock;
+            export function asTry(): typeof IngredientStock;
+            namespace IngredientStock {
+                export function asKey(): typeof IngredientStock;
+                export function asTry(): typeof IngredientStock;
+                export const Barcode: string;
+                export const BatchNo: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const ExpiryDate: string;
+                export const IngredientCode: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const InternalCostPerKg: string;
+                export const Location: string;
+                export const QtyOnHand: string;
+                export const RealCostPerKg: string;
+                export const ReceivedDate: string;
+                export const StockId: string;
+                export const UoM: string;
+            }
+        }
         namespace Request {
             export function asKey(): typeof Request;
             export function asTry(): typeof Request;
@@ -257,6 +280,9 @@ const Texts: typeof texts = proxyTexts({}, '', {
         },
         IngredientCodeMap: {
             IngredientCodeMap: {}
+        },
+        IngredientStock: {
+            IngredientStock: {}
         },
         Request: {
             Request: {}
