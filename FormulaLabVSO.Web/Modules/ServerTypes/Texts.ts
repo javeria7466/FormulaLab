@@ -161,7 +161,29 @@ namespace texts {
                 export const IsActive: string;
             }
         }
-
+        namespace IngredientStock {
+            export function asKey(): typeof IngredientStock;
+            export function asTry(): typeof IngredientStock;
+            namespace IngredientStock {
+                export function asKey(): typeof IngredientStock;
+                export function asTry(): typeof IngredientStock;
+                export const Barcode: string;
+                export const BatchNo: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const ExpiryDate: string;
+                export const IngredientCode: string;
+                export const IngredientId: string;
+                export const IngredientName: string;
+                export const InternalCostPerKg: string;
+                export const Location: string;
+                export const QtyOnHand: string;
+                export const RealCostPerKg: string;
+                export const ReceivedDate: string;
+                export const StockId: string;
+                export const UoM: string;
+            }
+        }
         namespace Request {
             export function asKey(): typeof Request;
             export function asTry(): typeof Request;
@@ -360,18 +382,43 @@ namespace texts {
 // --- Initialize proxyTexts ---
 const Texts: typeof texts = proxyTexts({}, '', {
     Db: {
-        Administration: { Language: {}, Role: {}, RolePermission: {}, User: {}, UserPermission: {}, UserRole: {} },
-        Feedback: { Feedback: {} },
-        Formula: { Formula: {} },
-        Ingredient: { Ingredient: {} },
-        IngredientCodeMap: { IngredientCodeMap: {} },
-        Notification: { Notification: {} },
-        Request: { Request: {} },
-        Survey: { Survey: {} },
-        WorkOrder: { WorkOrder: {} }
+        Administration: {
+            Language: {},
+            Role: {},
+            RolePermission: {},
+            User: {},
+            UserPermission: {},
+            UserRole: {}
+        },
+        Ingredient: {
+            Ingredient: {}
+        },
+        IngredientCodeMap: {
+            IngredientCodeMap: {}
+        },
+        IngredientStock: {
+            IngredientStock: {}
+        },
+        Request: {
+            Request: {}
+        }
     },
-    Forms: { Membership: { Login: {}, SignUp: {} } },
-    Site: { AccessDenied: {}, Layout: {}, RolePermissionDialog: {}, UserDialog: {}, UserPermissionDialog: {}, ValidationError: {} },
+    Forms: {
+        Membership: {
+            Login: {},
+            SignUp: {}
+        }
+    },
+    Site: {
+        AccessDenied: {},
+        Layout: {},
+        RolePermissionDialog: {},
+        UserDialog: {},
+        UserPermissionDialog: {},
+        ValidationError: {}
+    },
+    //Forms: { Membership: { Login: {}, SignUp: {} } },
+    //Site: { AccessDenied: {}, Layout: {}, RolePermissionDialog: {}, UserDialog: {}, UserPermissionDialog: {}, ValidationError: {} },
     Validation: {}
 }) as any;
 
