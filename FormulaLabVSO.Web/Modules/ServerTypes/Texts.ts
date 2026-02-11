@@ -294,6 +294,30 @@ namespace texts {
                 export const WorkOrderId: string;
             }
         }
+        namespace WorkOrderLine {
+            export function asKey(): typeof WorkOrderLine;
+            export function asTry(): typeof WorkOrderLine;
+            namespace WorkOrderLine {
+                export function asKey(): typeof WorkOrderLine;
+                export function asTry(): typeof WorkOrderLine;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FormulaLineId: string;
+                export const FormulaLineNoteType: string;
+                export const Id: string;
+                export const IngredientCodeMapId: string;
+                export const IngredientCodeMapIngredientCode: string;
+                export const PouredByUserId: string;
+                export const PouredByUserUsername: string;
+                export const PouredOn: string;
+                export const QtyMlScaled: string;
+                export const StockIdUsed: string;
+                export const WorkOrderId: string;
+                export const WorkOrderLineId: string;
+                export const WorkOrderStatus: string;
+                export const WorkOrderStatus1: string;
+            }
+        }
     }
     export declare namespace Forms {
         export function asKey(): typeof Forms;
@@ -430,6 +454,9 @@ const Texts: typeof texts = proxyTexts({}, '', {
         },
         WorkOrder: {
             WorkOrder: {}
+        },
+        WorkOrderLine: {
+            WorkOrderLine: {}
         }
     },
     Forms: {

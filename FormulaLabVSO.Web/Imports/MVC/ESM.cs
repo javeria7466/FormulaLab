@@ -18,6 +18,7 @@ public static partial class ESM
     public const string SurveyPage = "~/esm/Modules/Survey/Survey/SurveyPage.js";
     public const string TranslationPage = "~/esm/Modules/Administration/Translation/TranslationPage.js";
     public const string UserPage = "~/esm/Modules/Administration/User/UserPage.js";
+    public const string WorkOrderLinePage = "~/esm/Modules/WorkOrderLine/WorkOrderLine/WorkOrderLinePage.js";
     public const string WorkOrderPage = "~/esm/Modules/WorkOrder/WorkOrder/WorkOrderPage.js";
 
     public static partial class Modules
@@ -143,6 +144,14 @@ public static partial class ESM
             public static partial class WorkOrder_
             {
                 public const string WorkOrderPage = "~/esm/Modules/WorkOrder/WorkOrder/WorkOrderPage.js";
+            }
+        }
+
+        public static partial class WorkOrderLine
+        {
+            public static partial class WorkOrderLine_
+            {
+                public const string WorkOrderLinePage = "~/esm/Modules/WorkOrderLine/WorkOrderLine/WorkOrderLinePage.js";
             }
         }
     }

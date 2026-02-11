@@ -22,3 +22,5 @@ export const SurveyNS: "FormulaLabVSO.Survey" = "FormulaLabVSO.Survey";
 export const nsSurvey: "FormulaLabVSO.Survey." = "FormulaLabVSO.Survey.";
 export const WorkOrderNS: "FormulaLabVSO.WorkOrder" = "FormulaLabVSO.WorkOrder";
 export const nsWorkOrder: "FormulaLabVSO.WorkOrder." = "FormulaLabVSO.WorkOrder.";
+export const WorkOrderLineNS: "FormulaLabVSO.WorkOrderLine" = "FormulaLabVSO.WorkOrderLine";
+export const nsWorkOrderLine: "FormulaLabVSO.WorkOrderLine." = "FormulaLabVSO.WorkOrderLine.";
