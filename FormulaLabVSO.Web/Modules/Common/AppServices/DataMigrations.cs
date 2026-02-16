@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using FluentMigrator.Runner;
 using FluentMigrator.Runner.Conventions;
 using FluentMigrator.Runner.Initialization;
@@ -35,10 +35,12 @@ public class DataMigrations(ITypeSource typeSource,
     /// </summary>
     private void EnsureDatabase(string databaseKey)
     {
+
         MigrationUtils.EnsureDatabase(databaseKey,
             hostEnvironment.ContentRootPath, sqlConnections);
         Microsoft.Data.SqlClient.SqlConnection.ClearAllPools();
     }
+
 
     private void RunMigrations(string databaseKey)
     {

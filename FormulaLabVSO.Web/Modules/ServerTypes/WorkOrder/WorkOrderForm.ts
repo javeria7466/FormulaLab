@@ -1,7 +1,6 @@
 ﻿import { DecimalEditor, initFormType, LookupEditor, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
 
 export interface WorkOrderForm {
-    WorkOrderId: StringEditor;
     RequestId: ServiceLookupEditor;
     FormulaId: ServiceLookupEditor;
     RequestedVolumeMl: DecimalEditor;
@@ -19,18 +18,17 @@ export class WorkOrderForm extends PrefixedContext {
         if (!WorkOrderForm.init) {
             WorkOrderForm.init = true;
 
-            var w0 = StringEditor;
-            var w1 = ServiceLookupEditor;
-            var w2 = DecimalEditor;
-            var w3 = LookupEditor;
+            var w0 = ServiceLookupEditor;
+            var w1 = DecimalEditor;
+            var w2 = LookupEditor;
+            var w3 = StringEditor;
 
             initFormType(WorkOrderForm, [
-                'WorkOrderId', w0,
-                'RequestId', w1,
-                'FormulaId', w1,
-                'RequestedVolumeMl', w2,
-                'AssignedToUserId', w3,
-                'Status', w0
+                'RequestId', w0,
+                'FormulaId', w0,
+                'RequestedVolumeMl', w1,
+                'AssignedToUserId', w2,
+                'Status', w3
             ]);
         }
     }

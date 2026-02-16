@@ -3,12 +3,12 @@
 export interface IngredientForm {
     IngredientName: StringEditor;
     CasNumber: StringEditor;
+    IngredientType: StringEditor;
+    IsActive: BooleanEditor;
     Family: StringEditor;
     SubFamily: StringEditor;
     Origin: StringEditor;
     SupplierName: StringEditor;
-    IngredientType: StringEditor;
-    IsActive: BooleanEditor;
 }
 
 export class IngredientForm extends PrefixedContext {
@@ -27,12 +27,12 @@ export class IngredientForm extends PrefixedContext {
             initFormType(IngredientForm, [
                 'IngredientName', w0,
                 'CasNumber', w0,
+                'IngredientType', w0,
+                'IsActive', w1,
                 'Family', w0,
                 'SubFamily', w0,
                 'Origin', w0,
-                'SupplierName', w0,
-                'IngredientType', w0,
-                'IsActive', w1
+                'SupplierName', w0
             ]);
         }
     }

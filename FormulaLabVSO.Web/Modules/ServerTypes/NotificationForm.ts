@@ -1,13 +1,12 @@
-﻿import { DateEditor, initFormType, IntegerEditor, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
+﻿import { DateEditor, initFormType, IntegerEditor, LookupEditor, PrefixedContext, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
 
 export interface NotificationForm {
-    NotificationId: StringEditor;
     EventType: StringEditor;
     RequestId: IntegerEditor;
     ToUserId: LookupEditor;
     Channel: StringEditor;
-    Message: StringEditor;
     Status: StringEditor;
+    Message: TextAreaEditor;
     SentOn: DateEditor;
 }
 
@@ -24,17 +23,17 @@ export class NotificationForm extends PrefixedContext {
             var w0 = StringEditor;
             var w1 = IntegerEditor;
             var w2 = LookupEditor;
-            var w3 = DateEditor;
+            var w3 = TextAreaEditor;
+            var w4 = DateEditor;
 
             initFormType(NotificationForm, [
-                'NotificationId', w0,
                 'EventType', w0,
                 'RequestId', w1,
                 'ToUserId', w2,
                 'Channel', w0,
-                'Message', w0,
                 'Status', w0,
-                'SentOn', w3
+                'Message', w3,
+                'SentOn', w4
             ]);
         }
     }

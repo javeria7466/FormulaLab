@@ -4,8 +4,14 @@ namespace FormulaLabVSO.IngredientCodeMap.Forms;
 [BasedOnRow(typeof(IngredientCodeMapRow), CheckNames = true)]
 public class IngredientCodeMapForm
 {
-    //public string IngredientCode { get; set; }
+    // ========================
+    // INGREDIENT MAPPING
+    // ========================
+    [Category("Mapping Info")]
+    [HalfWidth]
+    // [LookupEditor(typeof(IngredientRow))] // Optional: enable if you want a dropdown
     public int IngredientId { get; set; }
+
+    [HalfWidth]
     public bool IsActive { get; set; }
-   // public DateTime CreatedOn { get; set; }
 }

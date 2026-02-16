@@ -26,7 +26,6 @@
     <PackageReference Include="Serenity.Net.Web" Version="9.1.1" />
     <PackageReference Include="Serenity.Extensions" Version="9.1.1" />
   </ItemGroup>
-  <ItemGroup></ItemGroup>
   <Target Name="NpmInstall" Condition="!Exists('node_modules\@serenity-is\tsbuild\package.json')">
     <Message Text="Installing NPM packages for $(ProjectName)..." Importance="high" />
     <Exec Command="npm install" Condition="!Exists('..\..\..\pnpm-workspace.yaml')" />
@@ -39,7 +38,6 @@
     </ItemGroup>
     <Exec Command="node ./tsbuild.js" ContinueOnError="true" />
     <ItemGroup>
-      <CleanedEsmFiles Remove="wwwroot\esm\**" />
       <Content Remove="@(CleanedEsmFiles)" />
       <Content Include="wwwroot\esm\**\*.js;wwwroot\esm\**\*.css;wwwroot\esm\**\*.map" Exclude="@(Content)" CopyToOutputDirectory="Never" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     </ItemGroup>

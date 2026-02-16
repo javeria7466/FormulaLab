@@ -4,15 +4,41 @@ namespace FormulaLabVSO.Ingredient.Forms;
 [BasedOnRow(typeof(IngredientRow), CheckNames = true)]
 public class IngredientForm
 {
-    //public Guid IngredientId { get; set; }
+    // ========================
+    // INGREDIENT IDENTIFICATION
+    // ========================
+    [Category("Identification")]
+    [HalfWidth]
     public string IngredientName { get; set; }
+
+    [HalfWidth]
     public string CasNumber { get; set; }
-    public string Family { get; set; }
-    public string SubFamily { get; set; }
-    public string Origin { get; set; }
-    public string SupplierName { get; set; }
+
+    [HalfWidth]
     public string IngredientType { get; set; }
+
+    [HalfWidth]
     public bool IsActive { get; set; }
-  //  public DateTime CreatedOn { get; set; }
-  //  public int CreatedByUserId { get; set; }
+
+
+    // ========================
+    // CLASSIFICATION
+    // ========================
+    [Category("Classification")]
+    [HalfWidth]
+    public string Family { get; set; }
+
+    [HalfWidth]
+    public string SubFamily { get; set; }
+
+    [HalfWidth]
+    public string Origin { get; set; }
+
+
+    // ========================
+    // SUPPLIER INFORMATION
+    // ========================
+    [Category("Supplier Info")]
+    [HalfWidth]
+    public string SupplierName { get; set; }
 }

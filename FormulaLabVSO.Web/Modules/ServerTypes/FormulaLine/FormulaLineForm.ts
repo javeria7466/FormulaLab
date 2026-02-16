@@ -1,7 +1,6 @@
 ﻿import { DecimalEditor, initFormType, IntegerEditor, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
 
 export interface FormulaLineForm {
-    FormulaLineId: StringEditor;
     FormulaId: ServiceLookupEditor;
     IngredientCodeMapId: ServiceLookupEditor;
     QtyFor100ml: DecimalEditor;
@@ -19,17 +18,16 @@ export class FormulaLineForm extends PrefixedContext {
         if (!FormulaLineForm.init) {
             FormulaLineForm.init = true;
 
-            var w0 = StringEditor;
-            var w1 = ServiceLookupEditor;
-            var w2 = DecimalEditor;
+            var w0 = ServiceLookupEditor;
+            var w1 = DecimalEditor;
+            var w2 = StringEditor;
             var w3 = IntegerEditor;
 
             initFormType(FormulaLineForm, [
-                'FormulaLineId', w0,
-                'FormulaId', w1,
-                'IngredientCodeMapId', w1,
-                'QtyFor100ml', w2,
-                'NoteType', w0,
+                'FormulaId', w0,
+                'IngredientCodeMapId', w0,
+                'QtyFor100ml', w1,
+                'NoteType', w2,
                 'LineOrder', w3
             ]);
         }

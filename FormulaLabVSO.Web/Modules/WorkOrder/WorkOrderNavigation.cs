@@ -1,4 +1,6 @@
-﻿using Serenity.Navigation;
+using Serenity.Navigation;
 using MyPages = FormulaLabVSO.WorkOrder.Pages;
 
-[assembly: NavigationLink(int.MaxValue, "WorkOrder/Work Order", typeof(MyPages.WorkOrderPage), icon: null)]
+//  WorkOrder Group
+[assembly: NavigationMenu(int.MaxValue, "WorkOrder", icon: "fa-cogs")]
+[assembly: NavigationLink(int.MaxValue, "WorkOrder/Work Order", typeof(MyPages.WorkOrderPage), icon: "fa-cogs")]

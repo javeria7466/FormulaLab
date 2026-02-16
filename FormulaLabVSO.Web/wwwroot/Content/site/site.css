@@ -1,13 +1,362 @@
+/* =========================
+   PASTEL PINK, BLUE & GREEN THEME
+   ========================= */
+
+/* Logo */
 .s-site-logo-img {
-  content: url(../../Serenity.Assets/logo/white-128.png);
+  content: url('/Content/Images/Frag-Logo.png');
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 }
 
-.s-TranslationGrid input.custom-text {
-  width: 100%;
-  height: 23px;
-  padding: 0 3px;
+/* Color Variables */
+:root {
+  --bs-primary: #f7c6d0; /* pastel pink */
+  --bs-secondary: #a8d5e2; /* pastel blue */
+  --bs-success: #b7e4c7; /* pastel green */
+  --bs-warning: #ffe5b4; /* soft yellow for accents */
+  --bs-danger: #f78fb3;
+  --bs-body-bg: #fdfcfb; /* soft cream background */
+  --bs-body-color: #4a4a4a; /* neutral text */
 }
 
-.s-PermissionCheckEditor {
-  min-height: 450px;
+/* Sidebar */
+.s-sidebar {
+  background-color: #dbe9f4; /* light pastel blue */
+  color: #4a4a4a;
 }
+
+  .s-sidebar .s-sidebar-link {
+    color: #4a4a4a !important;
+    opacity: 1 !important;
+    border-radius: 8px;
+    margin: 5px 10px;
+    padding: 10px 16px;
+    transition: none;
+  }
+
+    .s-sidebar .s-sidebar-link:hover {
+      background-color: #c6e0eb; /* soft hover pastel */
+      color: #4a4a4a !important;
+      opacity: 1 !important;
+    }
+
+.s-sidebar-item.active > .s-sidebar-link {
+  background-color: #f7c6d0; /* pastel pink highlight */
+  color: #4a4a4a !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+/* Sidebar icons */
+.s-sidebar-link i,
+.s-sidebar-link svg {
+  color: #4a4a4a !important;
+  opacity: 1 !important;
+  font-size: 1.2rem;
+}
+
+/* Header */
+.s-sidebar-header {
+  background: #f7d9e3; /* pastel pink header */
+  box-shadow: none;
+  border-bottom: 1px solid #a8d5e2;
+}
+
+.s-sidebar-header-title {
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+/* Panels */
+.s-Panel {
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  border: none;
+  background: #ffffff; /* clean panel */
+  color: #4a4a4a;
+}
+
+/* Forms */
+.editor {
+  border-radius: 8px !important;
+  border: 1px solid #a8d5e2 !important;
+  padding: 8px 10px !important;
+  background: #fdfcfb;
+  color: #4a4a4a;
+}
+
+  .editor:focus {
+    border-color: #f7c6d0 !important;
+    box-shadow: 0 0 0 0.2rem rgba(247,198,208,0.2) !important;
+  }
+
+/* Grid Header */
+.slick-header-column {
+  background-color: #a8d5e2 !important; /* pastel blue header */
+  font-weight: 600;
+  color: #4a4a4a;
+  border-bottom: 2px solid #f7c6d0;
+}
+
+  .slick-header-column i,
+  .slick-header-column svg {
+    color: #4a4a4a;
+  }
+
+/* Grid Rows */
+.slick-row.even {
+  background-color: #fdfcfb; /* cream */
+}
+
+.slick-row.odd {
+  background-color: #e8f6f3; /* pastel green */
+}
+
+.slick-row:hover {
+  background-color: #f7c6d0 !important; /* pastel pink hover */
+}
+
+.slick-row i,
+.slick-row svg {
+  color: #4a4a4a;
+}
+
+/* Buttons */
+.tool-button .button-inner {
+  border-radius: 12px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #f7c6d0, #a8d5e2, #b7e4c7); /* pastel pink -> blue -> green */
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.tool-button:hover .button-inner {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #a8d5e2, #b7e4c7, #f7c6d0);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Button icons white */
+.tool-button i,
+.tool-button svg {
+  color: #ffffff;
+  margin-right: 6px;
+}
+
+/* Grid tool icons white */
+.s-ToolButton i,
+.s-ToolButton svg,
+.s-grid-toolbar i,
+.s-grid-toolbar svg,
+.s-grid .tool-button i,
+.s-grid .tool-button svg {
+  color: #ffffff !important;
+}
+
+/* Font */
+body {
+  font-family: 'Poppins', sans-serif !important;
+  color: #4a4a4a;
+  background-color: #fdfcfb;
+}
+
+
+
+
+  /* =========================
+   BALANCED LOGIN COLORS
+   ========================= */
+
+  /* Soft neutral background */
+  body:has(#LoginPanel0_Form) {
+    background: linear-gradient(135deg, #fdfcfb 0%, #f1f6f9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+    /* Title with subtle pink accent */
+    body:has(#LoginPanel0_Form) h2 {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #4a4a4a;
+      position: relative;
+    }
+
+      /* Decorative underline accent */
+      body:has(#LoginPanel0_Form) h2::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #f7c6d0, #a8d5e2);
+        margin: 8px auto 0;
+        border-radius: 2px;
+      }
+
+    /* Card */
+    body:has(#LoginPanel0_Form) .s-Panel {
+      max-width: 420px;
+      margin: 12px auto;
+      padding: 35px !important;
+      border-radius: 18px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+      background: #ffffff;
+    }
+
+    /* Subtitle */
+    body:has(#LoginPanel0_Form) h5 {
+      margin-bottom: 25px;
+      color: #6c757d;
+    }
+
+    /* Inputs */
+    body:has(#LoginPanel0_Form) .editor {
+      border-radius: 10px !important;
+      border: 1px solid #dbe9f4 !important; /* pastel blue border */
+      padding: 10px 14px !important;
+      background: #fdfcfb;
+      transition: all 0.25s ease;
+    }
+
+      /* Focus uses soft pink glow */
+      body:has(#LoginPanel0_Form) .editor:focus {
+        border-color: #f7c6d0 !important;
+        box-shadow: 0 0 0 3px rgba(247,198,208,0.25) !important;
+        background: #ffffff;
+      }
+
+/* Button uses green base */
+#LoginPanel0_LoginButton {
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 600;
+  background: #b7e4c7; /* pastel green */
+  border: none;
+  transition: all 0.25s ease;
+  color: #2f4f4f;
+}
+
+  #LoginPanel0_LoginButton:hover {
+    background: #a0d8b5;
+    box-shadow: 0 6px 14px rgba(183,228,199,0.35);
+  }
+
+/* Links use pastel blue */
+body:has(#LoginPanel0_Form) a {
+  color: #6ca6b8 !important;
+  font-weight: 500;
+}
+
+  body:has(#LoginPanel0_Form) a:hover {
+    color: #d86c8c !important; /* soft pink hover */
+  }
+
+/* Bottom signup spacing */
+body:has(#LoginPanel0_Form) > a {
+  margin-top: 10px;
+  text-align: center;
+  display: block;
+  font-size: 14px;
+}
+
+
+
+
+
+
+/* =========================
+   LOGIN BACKGROUND IMAGE
+   ========================= */
+
+body:has(#LoginPanel0_Form) {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: url('/Content/Images/login-bg.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+  /* Soft overlay for readability */
+  body:has(#LoginPanel0_Form)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75); /* adjust transparency */
+    backdrop-filter: blur(3px);
+    z-index: 0;
+  }
+
+  /* Make sure card stays above overlay */
+  body:has(#LoginPanel0_Form) .s-Panel,
+  body:has(#LoginPanel0_Form) h2,
+  body:has(#LoginPanel0_Form) > a {
+    position: relative;
+    z-index: 1;
+  }
+
+
+/* =========================
+   BACKGROUND IMAGE INSIDE FORMS ONLY
+   ========================= */
+
+/* Target panels that contain Serenity forms */
+.s-Panel:has(.s-Serenity-PropertyGrid) {
+  position: relative;
+  overflow: hidden;
+  background: url('/Content/Images/form-bg.jpg') center center no-repeat;
+  background-size: cover;
+}
+
+  /* Soft overlay for readability */
+  .s-Panel:has(.s-Serenity-PropertyGrid)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85); /* adjust opacity */
+    backdrop-filter: blur(2px);
+    z-index: 0;
+  }
+
+  /* Keep form content above overlay */
+  .s-Panel:has(.s-Serenity-PropertyGrid) > * {
+    position: relative;
+    z-index: 1;
+  }
+
+
+
+
+/* =========================
+   BACKGROUND IMAGE INSIDE FORMS ONLY
+   ========================= */
+
+/* Target panels that contain Serenity forms */
+.s-Panel:has(.s-Serenity-PropertyGrid) {
+  position: relative;
+  overflow: hidden;
+  background: url('/Content/Images/form-bg.jpg') center center no-repeat;
+  background-size: cover;
+}
+
+  /* Soft overlay for readability */
+  .s-Panel:has(.s-Serenity-PropertyGrid)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85); /* adjust opacity */
+    backdrop-filter: blur(2px);
+    z-index: 0;
+  }
+
+  /* Keep form content above overlay */
+  .s-Panel:has(.s-Serenity-PropertyGrid) > * {
+    position: relative;
+    z-index: 1;
+  }

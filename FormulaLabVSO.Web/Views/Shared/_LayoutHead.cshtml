@@ -10,6 +10,9 @@
 @*<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; default-src 'self'; img-src data: https: 'self'; object-src 'none'; script-src 'nonce-@nonce' 'self'; style-src 'unsafe-inline' 'self'; connect-src 'self' http: ws: wss:; upgrade-insecure-requests;" />*@
 <link rel="home" id="ApplicationPath" href="~/" />
 <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+<link rel="stylesheet" href="~/Content/CustomTheme.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
 @Html.StyleBundle("Base")
 <script type="application/json" id="ScriptCulture">@Html.Raw(Serenity.JSON.Stringify(new ScriptCulture()))</script>
 @Html.ScriptBundle("Base")

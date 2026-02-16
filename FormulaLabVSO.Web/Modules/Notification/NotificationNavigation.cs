@@ -1,4 +1,6 @@
-﻿using Serenity.Navigation;
+using Serenity.Navigation;
 using MyPages = FormulaLabVSO.Notification.Pages;
 
-[assembly: NavigationLink(int.MaxValue, "Notification/Notification", typeof(MyPages.NotificationPage), icon: null)]
+//  Notification Group
+[assembly: NavigationMenu(int.MaxValue, "Notification", icon: "fa-bell")]
+[assembly: NavigationLink(int.MaxValue, "Notification/Notification", typeof(MyPages.NotificationPage), icon: "fa-bell")]

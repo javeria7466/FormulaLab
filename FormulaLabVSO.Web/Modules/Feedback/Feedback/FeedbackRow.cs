@@ -1,3 +1,5 @@
+
+
 namespace FormulaLabVSO.Feedback;
 
 [ConnectionKey("Default"), Module("Feedback"), TableName("Feedback")]
@@ -27,7 +29,7 @@ public sealed class FeedbackRow : Row<FeedbackRow.RowFields>, IIdRow, INameRow
     [DisplayName("Submitted By"), Size(200), QuickSearch, NameProperty]
     public string SubmittedBy { get => fields.SubmittedBy[this]; set => fields.SubmittedBy[this] = value; }
 
-    [DisplayName("Feedback Type"), Size(10), NotNull]
+    [DisplayName("Feedback Type"), Size(50), NotNull]
     public string FeedbackType { get => fields.FeedbackType[this]; set => fields.FeedbackType[this] = value; }
 
     [DisplayName("Feedback Text")]

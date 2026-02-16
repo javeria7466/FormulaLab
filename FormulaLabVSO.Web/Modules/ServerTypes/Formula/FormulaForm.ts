@@ -1,7 +1,6 @@
 ﻿import { initFormType, IntegerEditor, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
 
 export interface FormulaForm {
-    FormulaId: StringEditor;
     RequestId: IntegerEditor;
     VersionNo: IntegerEditor;
     FormulaName: StringEditor;
@@ -19,17 +18,16 @@ export class FormulaForm extends PrefixedContext {
         if (!FormulaForm.init) {
             FormulaForm.init = true;
 
-            var w0 = StringEditor;
-            var w1 = IntegerEditor;
+            var w0 = IntegerEditor;
+            var w1 = StringEditor;
             var w2 = LookupEditor;
 
             initFormType(FormulaForm, [
-                'FormulaId', w0,
-                'RequestId', w1,
-                'VersionNo', w1,
-                'FormulaName', w0,
+                'RequestId', w0,
+                'VersionNo', w0,
+                'FormulaName', w1,
                 'CreatedByUserId', w2,
-                'Status', w0
+                'Status', w1
             ]);
         }
     }

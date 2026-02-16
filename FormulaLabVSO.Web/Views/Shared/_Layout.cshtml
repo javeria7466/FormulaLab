@@ -1,41 +1,82 @@
-﻿@inject Serenity.Navigation.INavigationModelFactory NavigationModelFactory
+@inject Serenity.Navigation.INavigationModelFactory NavigationModelFactory
 <!DOCTYPE html>
+
 @{
+    // Helper for JSON serialization if needed
     Func<string, HtmlString> json = x => new HtmlString(Serenity.JSON.Stringify(x));
-var hideNav = (string)Context.Request.Query["hideNav"] == "1";
-var sidebarPaneCollapsed = Context?.Request?.Cookies?["SidebarPaneCollapsed"] == "1" ? " s-sidebar-pane-collapsed" : "";
+
+    // Check if navigation is hidden (used for dialogs / popup pages)
+    var hideNav = (string)Context.Request.Query["hideNav"] == "1";
+
+    // Restore sidebar collapsed state from cookie
+    var sidebarPaneCollapsed =
+        Context?.Request?.Cookies?["SidebarPaneCollapsed"] == "1"
+        ? " s-sidebar-pane-collapsed"
+        : "";
 }
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name" class="@(hideNav ? " no-navigation" : "")">
+
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name"
+      class="@(hideNav ? "no-navigation" : "")">
+
 <head>
+    <!-- Standard Serenity head (CSS, scripts, meta, etc.) -->
     <partial name="@MVC.Views.Shared._LayoutHead" />
-    @RenderSection("Head", false)
+    <link rel="stylesheet" href="~/Content/CustomTheme.css" />
+
+    <!-- Optional page-specific head content -->
+    @RenderSection("Head", required: false)
+
     <title>@(ViewData["Title"]) - FormulaLabVSO</title>
 </head>
-<body id="s-@(ViewData["PageId"])Page" class="@(ViewData["BodyClass"]) @(sidebarPaneCollapsed)">
-<div id="PageBackground" style="display: none"></div>
-@if (hideNav)
-{
-    <div id="page-outer-nonav">
-        <div id="page-container" class="page-container-common">
-            @RenderBody()
-        </div>
-    </div>
-}
-else
-{
-    <partial name=@MVC.Views.Shared._Sidebar model=@(NavigationModelFactory.Create()) />
-    <main class="s-main">
-        <section class="content">
-            @if (IsSectionDefined("ContentHeader"))
-        {
-        <section class="content-header">
-                @RenderSection("ContentHeader")
-            </section>
-        }
 
-            @RenderBody()
-        </section>
-    </main>
-}
+
+
+      <body id="s-@(ViewData["PageId"])Page"
+      class="theme-rose @(ViewData["BodyClass"])@(sidebarPaneCollapsed)">
+
+
+    <!-- Serenity background layer -->
+    <div id="PageBackground" style="display: none"></div>
+
+    @* ============================================================
+       PAGE WITHOUT NAVIGATION (e.g., dialogs, login pages)
+       ============================================================ *@
+    @if (hideNav)
+    {
+        <div id="page-outer-nonav">
+            <div id="page-container" class="page-container-common">
+                @RenderBody()
+            </div>
+        </div>
+    }
+    else
+    {
+        @* ========================================================
+           SIDEBAR (Default Serenity Navigation)
+           ======================================================== *@
+        <partial name="@MVC.Views.Shared._Sidebar"
+                 model="@(NavigationModelFactory.Create())" />
+
+        @* ========================================================
+           MAIN CONTENT AREA
+           ======================================================== *@
+        <main class="s-main">
+            <section class="content">
+
+                @* Optional page header section *@
+                @if (IsSectionDefined("ContentHeader"))
+                {
+                    <section class="content-header">
+                        @RenderSection("ContentHeader")
+                    </section>
+                }
+
+                @RenderBody()
+
+            </section>
+        </main>
+    }
+
+
 </body>
 </html>

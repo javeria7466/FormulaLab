@@ -1,4 +1,6 @@
-﻿using Serenity.Navigation;
+using Serenity.Navigation;
 using MyPages = FormulaLabVSO.Survey.Pages;
 
-[assembly: NavigationLink(int.MaxValue, "Survey/Survey", typeof(MyPages.SurveyPage), icon: null)]
+//  Survey Group
+[assembly: NavigationMenu(int.MaxValue, "Survey", icon: "fa fa-poll")]
+[assembly: NavigationLink(int.MaxValue, "Survey/Survey", typeof(MyPages.SurveyPage), icon: "fa fa-poll")]
