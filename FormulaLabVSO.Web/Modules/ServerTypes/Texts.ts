@@ -117,15 +117,12 @@ namespace texts {
                 export const FormulaId: string;
                 export const FormulaName: string;
                 export const Id: string;
+                export const RequestCustomerName: string;
                 export const RequestId: string;
                 export const Status: string;
                 export const UpdatedOn: string;
                 export const VersionNo: string;
             }
-        }
-        namespace FormulaLine {
-            export function asKey(): typeof FormulaLine;
-            export function asTry(): typeof FormulaLine;
             namespace FormulaLine {
                 export function asKey(): typeof FormulaLine;
                 export function asTry(): typeof FormulaLine;
@@ -145,29 +142,38 @@ namespace texts {
         namespace Ingredient {
             export function asKey(): typeof Ingredient;
             export function asTry(): typeof Ingredient;
+            namespace Family {
+                export function asKey(): typeof Family;
+                export function asTry(): typeof Family;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FamilyId: string;
+                export const FamilyName: string;
+                export const Id: string;
+                export const IsActive: string;
+            }
             namespace Ingredient {
                 export function asKey(): typeof Ingredient;
                 export function asTry(): typeof Ingredient;
                 export const CasNumber: string;
-                export const CreatedByUserDisplayName: string;
                 export const CreatedByUserId: string;
+                export const CreatedByUserUsername: string;
                 export const CreatedOn: string;
                 export const EntityPlural: string;
                 export const EntitySingular: string;
-                export const Family: string;
+                export const FamilyId: string;
+                export const FamilyName: string;
                 export const Id: string;
                 export const IngredientId: string;
                 export const IngredientName: string;
                 export const IngredientType: string;
                 export const IsActive: string;
                 export const Origin: string;
-                export const SubFamily: string;
+                export const SubFamilyId: string;
+                export const SubFamilyName: string;
                 export const SupplierName: string;
             }
-        }
-        namespace IngredientCodeMap {
-            export function asKey(): typeof IngredientCodeMap;
-            export function asTry(): typeof IngredientCodeMap;
             namespace IngredientCodeMap {
                 export function asKey(): typeof IngredientCodeMap;
                 export function asTry(): typeof IngredientCodeMap;
@@ -180,10 +186,6 @@ namespace texts {
                 export const IngredientName: string;
                 export const IsActive: string;
             }
-        }
-        namespace IngredientStock {
-            export function asKey(): typeof IngredientStock;
-            export function asTry(): typeof IngredientStock;
             namespace IngredientStock {
                 export function asKey(): typeof IngredientStock;
                 export function asTry(): typeof IngredientStock;
@@ -202,6 +204,19 @@ namespace texts {
                 export const ReceivedDate: string;
                 export const StockId: string;
                 export const UoM: string;
+            }
+            namespace SubFamily {
+                export function asKey(): typeof SubFamily;
+                export function asTry(): typeof SubFamily;
+                export const CreatedOn: string;
+                export const EntityPlural: string;
+                export const EntitySingular: string;
+                export const FamilyId: string;
+                export const FamilyName: string;
+                export const Id: string;
+                export const IsActive: string;
+                export const SubFamilyId: string;
+                export const SubFamilyName: string;
             }
         }
         namespace Notification {
@@ -293,10 +308,6 @@ namespace texts {
                 export const Status: string;
                 export const WorkOrderId: string;
             }
-        }
-        namespace WorkOrderLine {
-            export function asKey(): typeof WorkOrderLine;
-            export function asTry(): typeof WorkOrderLine;
             namespace WorkOrderLine {
                 export function asKey(): typeof WorkOrderLine;
                 export function asTry(): typeof WorkOrderLine;
@@ -315,7 +326,6 @@ namespace texts {
                 export const WorkOrderId: string;
                 export const WorkOrderLineId: string;
                 export const WorkOrderStatus: string;
-                export const WorkOrderStatus1: string;
             }
         }
     }
@@ -429,19 +439,15 @@ const Texts: typeof texts = proxyTexts({}, '', {
             Feedback: {}
         },
         Formula: {
-            Formula: {}
-        },
-        FormulaLine: {
+            Formula: {},
             FormulaLine: {}
         },
         Ingredient: {
-            Ingredient: {}
-        },
-        IngredientCodeMap: {
-            IngredientCodeMap: {}
-        },
-        IngredientStock: {
-            IngredientStock: {}
+            Family: {},
+            Ingredient: {},
+            IngredientCodeMap: {},
+            IngredientStock: {},
+            SubFamily: {}
         },
         Notification: {
             Notification: {}
@@ -453,9 +459,7 @@ const Texts: typeof texts = proxyTexts({}, '', {
             Survey: {}
         },
         WorkOrder: {
-            WorkOrder: {}
-        },
-        WorkOrderLine: {
+            WorkOrder: {},
             WorkOrderLine: {}
         }
     },

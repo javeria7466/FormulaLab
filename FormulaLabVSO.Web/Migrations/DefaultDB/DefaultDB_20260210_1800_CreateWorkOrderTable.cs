@@ -21,8 +21,7 @@ public class DefaultDB_20260210_1800_CreateWorkOrderTable : Migration
             .WithColumn("RequestedVolumeMl").AsDecimal(10, 2).NotNullable()
             .WithColumn("AssignedToUserId").AsInt32().Nullable()
 
-            .WithColumn("Status").AsString(30).NotNullable()
-                .WithDefaultValue("Created")
+            .WithColumn("Status").AsInt32().NotNullable().WithDefaultValue(1) // Default Draft
 
             .WithColumn("CreatedOn").AsDateTime().NotNullable()
                 .WithDefault(SystemMethods.CurrentUTCDateTime);

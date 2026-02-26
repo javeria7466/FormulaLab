@@ -1,7 +1,3 @@
-//using Serene2.Administration;
-using FormulaLabVSO.Administration;
-using Serenity.Data.Mapping;
-
 namespace FormulaLabVSO.Ingredient;
 
 [ConnectionKey("Default"), Module("Ingredient"), TableName("Ingredient")]
@@ -11,8 +7,9 @@ namespace FormulaLabVSO.Ingredient;
 [ServiceLookupPermission("Ingredient:General")]
 public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameRow
 {
+    const string jFamily = nameof(jFamily);
+    const string jSubFamily = nameof(jSubFamily);
     const string jCreatedByUser = nameof(jCreatedByUser);
-
 
     [DisplayName("Id"), Identity, IdProperty]
     public int? Id { get => fields.Id[this]; set => fields.Id[this] = value; }
@@ -26,11 +23,17 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
     [DisplayName("Cas Number"), Column("CASNumber"), Size(50)]
     public string CasNumber { get => fields.CasNumber[this]; set => fields.CasNumber[this] = value; }
 
-    [DisplayName("Family"), Size(100)]
-    public string Family { get => fields.Family[this]; set => fields.Family[this] = value; }
 
-    [DisplayName("Sub Family"), Size(100)]
-    public string SubFamily { get => fields.SubFamily[this]; set => fields.SubFamily[this] = value; }
+
+
+    [DisplayName("Family"), NotNull, ForeignKey("Family", "Id"), LeftJoin(jFamily), TextualField(nameof(FamilyName))]
+    //[DisplayName("Family"), NotNull, ForeignKey(typeof(FamilyRow)), LeftJoin("f"), LookupInclude]
+    public int? FamilyId { get => fields.FamilyId[this]; set => fields.FamilyId[this] = value; }
+
+    [DisplayName("Sub Family"), NotNull, ForeignKey("SubFamily", "Id"), LeftJoin(jSubFamily), TextualField(nameof(SubFamilyName))]
+    //[DisplayName("Sub-Family"), NotNull, ForeignKey(typeof(SubFamilyRow)), LeftJoin("sf"), LookupInclude]
+    [LookupEditor(typeof(SubFamilyRow), FilterField = "FamilyId", FilterValue = "FamilyId")]
+    public int? SubFamilyId { get => fields.SubFamilyId[this]; set => fields.SubFamilyId[this] = value; }
 
     [DisplayName("Origin"), Size(100)]
     public string Origin { get => fields.Origin[this]; set => fields.Origin[this] = value; }
@@ -44,24 +47,25 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
     [DisplayName("Is Active"), NotNull]
     public bool? IsActive { get => fields.IsActive[this]; set => fields.IsActive[this] = value; }
 
-    [DisplayName("Created On"), NotNull, Insertable(false), Updatable(false)]
+    [DisplayName("Created On"), Insertable(false), Updatable(false)]
     public DateTime? CreatedOn { get => fields.CreatedOn[this]; set => fields.CreatedOn[this] = value; }
-    [DisplayName("Created By User Id"),
- ForeignKey(typeof(UserRow)), LeftJoin(jCreatedByUser),
- Insertable(false), Updatable(false)]
-    public int? CreatedByUserId
-    {
-        get => fields.CreatedByUserId[this];
-        set => fields.CreatedByUserId[this] = value;
-    }
 
-    [DisplayName("Created By"),
-     Origin(jCreatedByUser, nameof(UserRow.DisplayName))]
-    public string CreatedByUserDisplayName
-    {
-        get => fields.CreatedByUserDisplayName[this];
-        set => fields.CreatedByUserDisplayName[this] = value;
-    }
+    [DisplayName("Created By User"), ForeignKey(typeof(Administration.UserRow)), LeftJoin(jCreatedByUser)]
+    [TextualField(nameof(CreatedByUserUsername)), LookupEditor(typeof(Administration.UserRow), Async = true)]
+    public int? CreatedByUserId { get => fields.CreatedByUserId[this]; set => fields.CreatedByUserId[this] = value; }
+
+    // ... your other fields like Id, IngredientName, FamilyId, SubFamilyId, etc.
+
+    [DisplayName("Family Name"), Expression($"{jFamily}.[FamilyName]")]
+    public string FamilyName { get => fields.FamilyName[this]; set => fields.FamilyName[this] = value; }
+
+    [DisplayName("Sub Family Name"), Expression($"{jSubFamily}.[SubFamilyName]")]
+    public string SubFamilyName { get => fields.SubFamilyName[this]; set => fields.SubFamilyName[this] = value; }
+
+
+
+    [DisplayName("Created By User"), Origin(jCreatedByUser, nameof(Administration.UserRow.Username))]
+    public string CreatedByUserUsername { get => fields.CreatedByUserUsername[this]; set => fields.CreatedByUserUsername[this] = value; }
 
     public class RowFields : RowFieldsBase
     {
@@ -69,16 +73,17 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
         public GuidField IngredientId;
         public StringField IngredientName;
         public StringField CasNumber;
-        public StringField Family;
-        public StringField SubFamily;
+        public Int32Field FamilyId;
+        public Int32Field SubFamilyId;
         public StringField Origin;
         public StringField SupplierName;
         public StringField IngredientType;
         public BooleanField IsActive;
         public DateTimeField CreatedOn;
         public Int32Field CreatedByUserId;
-        public StringField CreatedByUserDisplayName;
 
-
+        public StringField FamilyName;
+        public StringField SubFamilyName;
+        public StringField CreatedByUserUsername;
     }
 }

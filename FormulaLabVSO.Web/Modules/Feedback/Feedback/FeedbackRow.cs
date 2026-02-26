@@ -1,5 +1,3 @@
-
-
 namespace FormulaLabVSO.Feedback;
 
 [ConnectionKey("Default"), Module("Feedback"), TableName("Feedback")]
@@ -18,18 +16,16 @@ public sealed class FeedbackRow : Row<FeedbackRow.RowFields>, IIdRow, INameRow
     [DisplayName("Feedback Id"), Insertable(false), Updatable(false)]
     public Guid? FeedbackId { get => fields.FeedbackId[this]; set => fields.FeedbackId[this] = value; }
 
-    [DisplayName("Survey"), ForeignKey(typeof(Survey.SurveyRow)), LeftJoin(jSurvey), TextualField(nameof(SurveyUrlToken))]
-    [ServiceLookupEditor(typeof(Survey.SurveyRow), Service = "Survey/Survey/List")]
+    [DisplayName("Survey"), ForeignKey("Survey", "Id"), LeftJoin(jSurvey), TextualField(nameof(SurveyUrlToken))]
     public int? SurveyId { get => fields.SurveyId[this]; set => fields.SurveyId[this] = value; }
 
-    [DisplayName("Request"), NotNull, ForeignKey(typeof(Request.RequestRow)), LeftJoin(jRequest), TextualField(nameof(RequestCustomerName))]
-    [ServiceLookupEditor(typeof(Request.RequestRow), Service = "Request/Request/List")]
+    [DisplayName("Request"), NotNull, ForeignKey("Request", "Id"), LeftJoin(jRequest), TextualField(nameof(RequestCustomerName))]
     public int? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
 
     [DisplayName("Submitted By"), Size(200), QuickSearch, NameProperty]
     public string SubmittedBy { get => fields.SubmittedBy[this]; set => fields.SubmittedBy[this] = value; }
 
-    [DisplayName("Feedback Type"), Size(50), NotNull]
+    [DisplayName("Feedback Type"), Size(10), NotNull]
     public string FeedbackType { get => fields.FeedbackType[this]; set => fields.FeedbackType[this] = value; }
 
     [DisplayName("Feedback Text")]
@@ -41,13 +37,13 @@ public sealed class FeedbackRow : Row<FeedbackRow.RowFields>, IIdRow, INameRow
     [DisplayName("Rating")]
     public int? Rating { get => fields.Rating[this]; set => fields.Rating[this] = value; }
 
-    [DisplayName("Submitted On"), Insertable(false), Updatable(false)]
+    [DisplayName("Submitted On"), NotNull]
     public DateTime? SubmittedOn { get => fields.SubmittedOn[this]; set => fields.SubmittedOn[this] = value; }
 
-    [DisplayName("Survey Survey Url Token"), Origin(jSurvey, nameof(Survey.SurveyRow.SurveyUrlToken))]
+    [DisplayName("Survey Survey Url Token"), Expression($"{jSurvey}.[SurveyUrlToken]")]
     public string SurveyUrlToken { get => fields.SurveyUrlToken[this]; set => fields.SurveyUrlToken[this] = value; }
 
-    [DisplayName("Request Customer Name"), Origin(jRequest, nameof(Request.RequestRow.CustomerName))]
+    [DisplayName("Request Customer Name"), Expression($"{jRequest}.[CustomerName]")]
     public string RequestCustomerName { get => fields.RequestCustomerName[this]; set => fields.RequestCustomerName[this] = value; }
 
     public class RowFields : RowFieldsBase

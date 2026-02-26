@@ -1,4 +1,4 @@
-namespace FormulaLabVSO.Feedback.Columns;
+﻿namespace FormulaLabVSO.Feedback.Columns;
 
 [ColumnsScript("Feedback.Feedback")]
 [BasedOnRow(typeof(FeedbackRow), CheckNames = true)]
@@ -11,7 +11,6 @@ public class FeedbackColumns
     public string RequestCustomerName { get; set; }
     [EditLink]
     public string SubmittedBy { get; set; }
-   
     public string FeedbackType { get; set; }
     public string FeedbackText { get; set; }
     public string AudioUrl { get; set; }

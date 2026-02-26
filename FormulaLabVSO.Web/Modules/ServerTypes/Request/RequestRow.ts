@@ -1,4 +1,5 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
+import { RequestStatus } from "../Modules/Request.Request.RequestStatus";
 
 export interface RequestRow {
     Id?: number;
@@ -11,7 +12,7 @@ export interface RequestRow {
     TargetPricePoint?: number;
     RequestedVolumeMl?: number;
     NotesFromSales?: string;
-    Status?: string;
+    Status?: RequestStatus;
     CreatedOn?: string;
     UpdatedOn?: string;
     CreatedByUserUsername?: string;

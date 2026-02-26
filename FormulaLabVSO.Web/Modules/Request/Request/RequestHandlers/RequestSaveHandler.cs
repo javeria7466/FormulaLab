@@ -8,29 +8,25 @@ public class RequestSaveHandler(IRequestContext context) :
     SaveRequestHandler<MyRow, SaveRequest<MyRow>, SaveResponse>(context),
     IRequestSaveHandler
 {
-    protected override void SetInternalFields()
+    protected override void BeforeSave()
     {
-        base.SetInternalFields();
+        base.BeforeSave();
 
-        var nowUtc = DateTime.UtcNow;
+        var userIdStr = Context.User?.GetIdentifier();
+        int? userId = string.IsNullOrEmpty(userIdStr)
+            ? null
+            : Convert.ToInt32(userIdStr);
 
-        // Serenity logged-in user (INT)
-        var userId = Convert.ToInt32(Context.User.GetIdentifier());
+        var now = DateTime.UtcNow;
 
+        // ✅ on create
         if (IsCreate)
         {
-            Row.CreatedOn = nowUtc;
-            Row.UpdatedOn = nowUtc;
-
             Row.CreatedByUserId = userId;
-
-            if (Row.RequestId == null || Row.RequestId == Guid.Empty)
-                Row.RequestId = Guid.NewGuid();
+            Row.CreatedOn = now;
         }
 
-        if (IsUpdate)
-        {
-            Row.UpdatedOn = nowUtc;
-        }
+        // ✅ always update
+        Row.UpdatedOn = now;
     }
 }

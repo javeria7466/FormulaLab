@@ -5,15 +5,17 @@ export interface IngredientRow {
     IngredientId?: string;
     IngredientName?: string;
     CasNumber?: string;
-    Family?: string;
-    SubFamily?: string;
+    FamilyId?: number;
+    SubFamilyId?: number;
     Origin?: string;
     SupplierName?: string;
     IngredientType?: string;
     IsActive?: boolean;
     CreatedOn?: string;
     CreatedByUserId?: number;
-    CreatedByUserDisplayName?: string;
+    FamilyName?: string;
+    SubFamilyName?: string;
+    CreatedByUserUsername?: string;
 }
 
 export abstract class IngredientRow {

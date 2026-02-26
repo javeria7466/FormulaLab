@@ -7,14 +7,14 @@ export interface IngredientColumns {
     IngredientId: Column<IngredientRow>;
     IngredientName: Column<IngredientRow>;
     CasNumber: Column<IngredientRow>;
-    Family: Column<IngredientRow>;
-    SubFamily: Column<IngredientRow>;
+    FamilyName: Column<IngredientRow>;
+    SubFamilyName: Column<IngredientRow>;
     Origin: Column<IngredientRow>;
     SupplierName: Column<IngredientRow>;
     IngredientType: Column<IngredientRow>;
     IsActive: Column<IngredientRow>;
     CreatedOn: Column<IngredientRow>;
-    CreatedByUserDisplayName: Column<IngredientRow>;
+    CreatedByUserUsername: Column<IngredientRow>;
 }
 
 export class IngredientColumns extends ColumnsBase<IngredientRow> {

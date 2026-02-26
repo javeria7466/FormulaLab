@@ -1,5 +1,6 @@
 ﻿import { ColumnsBase, fieldsProxy } from "@serenity-is/corelib";
 import { Column } from "@serenity-is/sleekgrid";
+import { NotificationStatus } from "../Modules/Notification.Notification.NotificationStatus";
 import { NotificationRow } from "./NotificationRow";
 
 export interface NotificationColumns {
@@ -19,3 +20,5 @@ export class NotificationColumns extends ColumnsBase<NotificationRow> {
     static readonly columnsKey = 'Notification.Notification';
     static readonly Fields = fieldsProxy<NotificationColumns>();
 }
+
+[NotificationStatus]; // referenced types

@@ -1,8 +1,7 @@
-﻿import { DecimalEditor, initFormType, LookupEditor, PrefixedContext, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
+﻿import { DecimalEditor, EnumEditor, initFormType, PrefixedContext, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
+import { RequestStatus } from "../Modules/Request.Request.RequestStatus";
 
 export interface RequestForm {
-    RequestId: StringEditor;
-    CreatedByUserId: LookupEditor;
     CustomerName: StringEditor;
     InspirationName: StringEditor;
     InspirationLinks: TextAreaEditor;
@@ -10,7 +9,7 @@ export interface RequestForm {
     TargetPricePoint: DecimalEditor;
     RequestedVolumeMl: DecimalEditor;
     NotesFromSales: TextAreaEditor;
-    Status: StringEditor;
+    Status: EnumEditor;
 }
 
 export class RequestForm extends PrefixedContext {
@@ -24,22 +23,22 @@ export class RequestForm extends PrefixedContext {
             RequestForm.init = true;
 
             var w0 = StringEditor;
-            var w1 = LookupEditor;
-            var w2 = TextAreaEditor;
-            var w3 = DecimalEditor;
+            var w1 = TextAreaEditor;
+            var w2 = DecimalEditor;
+            var w3 = EnumEditor;
 
             initFormType(RequestForm, [
-                'RequestId', w0,
-                'CreatedByUserId', w1,
                 'CustomerName', w0,
                 'InspirationName', w0,
-                'InspirationLinks', w2,
+                'InspirationLinks', w1,
                 'FinalApplication', w0,
-                'TargetPricePoint', w3,
-                'RequestedVolumeMl', w3,
-                'NotesFromSales', w2,
-                'Status', w0
+                'TargetPricePoint', w2,
+                'RequestedVolumeMl', w2,
+                'NotesFromSales', w1,
+                'Status', w3
             ]);
         }
     }
 }
+
+[RequestStatus]; // referenced types

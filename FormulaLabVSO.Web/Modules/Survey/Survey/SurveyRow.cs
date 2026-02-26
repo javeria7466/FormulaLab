@@ -1,10 +1,12 @@
+using FormulaLabVSO.Modules.Survey.Survey;
+
 namespace FormulaLabVSO.Survey;
 
 [ConnectionKey("Default"), Module("Survey"), TableName("Survey")]
 [DisplayName("Survey"), InstanceName("Survey")]
-[ReadPermission("Survey:General")]
-[ModifyPermission("Survey:General")]
-[ServiceLookupPermission("Survey:General")]
+[ReadPermission("Survey")]
+[ModifyPermission("Survey")]
+[ServiceLookupPermission("Survey")]
 public sealed class SurveyRow : Row<SurveyRow.RowFields>, IIdRow, INameRow
 {
     const string jRequest = nameof(jRequest);
@@ -21,24 +23,25 @@ public sealed class SurveyRow : Row<SurveyRow.RowFields>, IIdRow, INameRow
     [ServiceLookupEditor(typeof(Request.RequestRow), Service = "Request/Request/List")]
     public int? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
 
+
     [DisplayName("Formula"), ForeignKey(typeof(Formula.FormulaRow)), LeftJoin(jFormula), TextualField(nameof(FormulaName))]
     [ServiceLookupEditor(typeof(Formula.FormulaRow), Service = "Formula/Formula/List")]
     public int? FormulaId { get => fields.FormulaId[this]; set => fields.FormulaId[this] = value; }
 
-    [DisplayName("Survey Url Token"), Size(80), NotNull, QuickSearch, NameProperty]
+    [DisplayName("Survey Url Token"), Size(80), Insertable(false), Updatable(false), Unique, NameProperty]
     public string SurveyUrlToken { get => fields.SurveyUrlToken[this]; set => fields.SurveyUrlToken[this] = value; }
 
     [DisplayName("Notes To Disclose")]
     public string NotesToDisclose { get => fields.NotesToDisclose[this]; set => fields.NotesToDisclose[this] = value; }
 
     [DisplayName("Status"), Size(20), NotNull]
-    public string Status { get => fields.Status[this]; set => fields.Status[this] = value; }
+    public SurveyStatus? Status { get => fields.Status[this]; set => fields.Status[this] = value; }
 
     [DisplayName("Sent On")]
     public DateTime? SentOn { get => fields.SentOn[this]; set => fields.SentOn[this] = value; }
 
-    [DisplayName("Created By User"), NotNull, ForeignKey(typeof(Administration.UserRow)), LeftJoin(jCreatedByUser)]
-    [TextualField(nameof(CreatedByUserUsername)), LookupEditor(typeof(Administration.UserRow), Async = true)]
+    [DisplayName("Created By User"), Insertable(false), Updatable(false), ForeignKey(typeof(Administration.UserRow)), LeftJoin(jCreatedByUser)]
+    [TextualField(nameof(CreatedByUserUsername))]
     public int? CreatedByUserId { get => fields.CreatedByUserId[this]; set => fields.CreatedByUserId[this] = value; }
 
     [DisplayName("Created On"), Insertable(false), Updatable(false)]
@@ -61,7 +64,10 @@ public sealed class SurveyRow : Row<SurveyRow.RowFields>, IIdRow, INameRow
         public Int32Field FormulaId;
         public StringField SurveyUrlToken;
         public StringField NotesToDisclose;
-        public StringField Status;
+
+        public EnumField<SurveyStatus> Status;
+
+
         public DateTimeField SentOn;
         public Int32Field CreatedByUserId;
         public DateTimeField CreatedOn;
@@ -69,5 +75,6 @@ public sealed class SurveyRow : Row<SurveyRow.RowFields>, IIdRow, INameRow
         public StringField RequestCustomerName;
         public StringField FormulaName;
         public StringField CreatedByUserUsername;
+
     }
 }

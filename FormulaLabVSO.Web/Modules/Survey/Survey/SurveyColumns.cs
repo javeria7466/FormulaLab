@@ -12,7 +12,7 @@ public class SurveyColumns
     [EditLink]
     public string SurveyUrlToken { get; set; }
     public string NotesToDisclose { get; set; }
-    public string Status { get; set; }
+    public int Status { get; set; }
     public DateTime SentOn { get; set; }
     public string CreatedByUserUsername { get; set; }
     public DateTime CreatedOn { get; set; }

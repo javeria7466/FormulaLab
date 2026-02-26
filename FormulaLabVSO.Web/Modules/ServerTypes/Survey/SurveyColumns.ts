@@ -1,5 +1,6 @@
 ﻿import { ColumnsBase, fieldsProxy } from "@serenity-is/corelib";
 import { Column } from "@serenity-is/sleekgrid";
+import { SurveyStatus } from "../Modules/Survey.Survey.SurveyStatus";
 import { SurveyRow } from "./SurveyRow";
 
 export interface SurveyColumns {
@@ -19,3 +20,5 @@ export class SurveyColumns extends ColumnsBase<SurveyRow> {
     static readonly columnsKey = 'Survey.Survey';
     static readonly Fields = fieldsProxy<SurveyColumns>();
 }
+
+[SurveyStatus]; // referenced types

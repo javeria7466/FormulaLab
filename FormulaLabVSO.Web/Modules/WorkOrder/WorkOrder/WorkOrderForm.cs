@@ -1,7 +1,3 @@
-using FormulaLabVSO.Administration;
-using FormulaLabVSO.Formula;
-using FormulaLabVSO.Request;
-
 namespace FormulaLabVSO.WorkOrder.Forms;
 
 [FormScript("WorkOrder.WorkOrder")]
@@ -11,11 +7,11 @@ public class WorkOrderForm
     [Category("Work Order Info")]
 
     [HalfWidth]
-   
+
     public int RequestId { get; set; }
 
     [HalfWidth]
-  
+
     public int FormulaId { get; set; }
 
 
@@ -38,4 +34,5 @@ public class WorkOrderForm
     [HalfWidth]
     // [EnumEditor] // Uncomment if Status is an enum
     public string Status { get; set; }
+
 }

@@ -1,5 +1,6 @@
 ﻿import { ColumnsBase, fieldsProxy } from "@serenity-is/corelib";
 import { Column } from "@serenity-is/sleekgrid";
+import { WorkOrderStatus } from "../Modules/WorkOrder.WorkOrder.WorkOrderStatus";
 import { WorkOrderRow } from "./WorkOrderRow";
 
 export interface WorkOrderColumns {
@@ -17,3 +18,5 @@ export class WorkOrderColumns extends ColumnsBase<WorkOrderRow> {
     static readonly columnsKey = 'WorkOrder.WorkOrder';
     static readonly Fields = fieldsProxy<WorkOrderColumns>();
 }
+
+[WorkOrderStatus]; // referenced types

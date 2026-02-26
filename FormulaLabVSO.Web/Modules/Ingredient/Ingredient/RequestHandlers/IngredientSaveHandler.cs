@@ -17,4 +17,5 @@ public class IngredientSaveHandler(IRequestContext context) :
             Row.CreatedByUserId = Convert.ToInt32(User.GetIdentifier());
         }
     }
+
 }

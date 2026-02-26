@@ -1,63 +1,49 @@
-using FormulaLabVSO.Administration;
-using FormulaLabVSO.Notification;
-using FormulaLabVSO.Request;
+namespace FormulaLabVSO.Notification.Forms;
 
 [FormScript("Notification.Notification")]
 [BasedOnRow(typeof(NotificationRow), CheckNames = true)]
 public class NotificationForm
 {
     // ========================
-    // NOTIFICATION INFO
+    // EVENT INFORMATION
     // ========================
-    [Category("Notification Details")]
-
-
+    [Category("Event Information")]
     [HalfWidth, Required]
     public string EventType { get; set; }
 
-
-    // ========================
-    // RELATED RECORD
-    // ========================
-    [Category("Related Request")]
-    [HalfWidth]
-   
+    [HalfWidth, Required]
     public int RequestId { get; set; }
 
 
     // ========================
-    // RECIPIENT
+    // RECIPIENT DETAILS
     // ========================
-    [Category("Recipient")]
-    [HalfWidth]
- // Adjust if using different user row
+    [Category("Recipient Details")]
+    [HalfWidth, Required]
     public int ToUserId { get; set; }
 
-
-    // ========================
-    // DELIVERY
-    // ========================
-    [Category("Delivery Settings")]
     [HalfWidth]
-    public string Channel { get; set; }   // Email / SMS / In-App
-
-    [HalfWidth]
-    public string Status { get; set; }    // Pending / Sent / Failed
+    public string Channel { get; set; }
 
 
     // ========================
-    // MESSAGE CONTENT
+    // MESSAGE
     // ========================
-    [Category("Message Content")]
+    [Category("Message")]
     [FullWidth]
-    [TextAreaEditor(Rows = 5)]
+    [TextAreaEditor(Rows = 4)]
     public string Message { get; set; }
 
 
     // ========================
-    // SYSTEM TRACKING
+    // DELIVERY STATUS
     // ========================
-    [Category("System Info")]
+    [Category("Delivery Status")]
+    [HalfWidth]
+    public string Status { get; set; }
+
     [HalfWidth]
     public DateTime SentOn { get; set; }
+
+
 }

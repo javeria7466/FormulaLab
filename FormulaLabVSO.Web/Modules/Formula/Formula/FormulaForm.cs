@@ -1,17 +1,14 @@
-using FormulaLabVSO.Request;
-
 namespace FormulaLabVSO.Formula.Forms;
 
 [FormScript("Formula.Formula")]
 [BasedOnRow(typeof(FormulaRow), CheckNames = true)]
 public class FormulaForm
 {
- 
 
-// ========================
-// FORMULA IDENTIFICATION
-// ========================
-[Category("Formula Info")]
+    // ========================
+    // FORMULA IDENTIFICATION
+    // ========================
+    [Category("Formula Info")]
     [HalfWidth]
     public int RequestId { get; set; }
 
@@ -26,8 +23,8 @@ public class FormulaForm
     // STATUS & TRACKING
     // ========================
     [Category("Status & Tracking")]
-    [HalfWidth]
-    public int CreatedByUserId { get; set; }
+    //[HalfWidth]
+    //public int CreatedByUserId { get; set; }
 
     [HalfWidth]
     // [EnumEditor] // Uncomment if Status is an enum

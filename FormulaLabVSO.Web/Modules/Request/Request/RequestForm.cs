@@ -7,12 +7,12 @@ public class RequestForm
     // ========================
     // REQUEST INFO
     // ========================
-    [Category("Request Information")]
-    [HalfWidth, ReadOnly(true)]
-    public Guid RequestId { get; set; }
+    //[Category("Request Information")]
+    //[HalfWidth, ReadOnly(true)]
+    //public Guid RequestId { get; set; }
 
-    [HalfWidth]
-    public int CreatedByUserId { get; set; }
+    //[HalfWidth]
+    //public int CreatedByUserId { get; set; }
 
 
     // ========================

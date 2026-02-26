@@ -1,11 +1,11 @@
-﻿import { initFormType, IntegerEditor, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
+﻿import { EnumEditor, initFormType, IntegerEditor, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
+import { FormulaStatus } from "../Modules/Formula.Formula.FormulaStatus";
 
 export interface FormulaForm {
-    RequestId: IntegerEditor;
+    RequestId: ServiceLookupEditor;
     VersionNo: IntegerEditor;
     FormulaName: StringEditor;
-    CreatedByUserId: LookupEditor;
-    Status: StringEditor;
+    Status: EnumEditor;
 }
 
 export class FormulaForm extends PrefixedContext {
@@ -18,17 +18,19 @@ export class FormulaForm extends PrefixedContext {
         if (!FormulaForm.init) {
             FormulaForm.init = true;
 
-            var w0 = IntegerEditor;
-            var w1 = StringEditor;
-            var w2 = LookupEditor;
+            var w0 = ServiceLookupEditor;
+            var w1 = IntegerEditor;
+            var w2 = StringEditor;
+            var w3 = EnumEditor;
 
             initFormType(FormulaForm, [
                 'RequestId', w0,
-                'VersionNo', w0,
-                'FormulaName', w1,
-                'CreatedByUserId', w2,
-                'Status', w1
+                'VersionNo', w1,
+                'FormulaName', w2,
+                'Status', w3
             ]);
         }
     }
 }
+
+[FormulaStatus]; // referenced types

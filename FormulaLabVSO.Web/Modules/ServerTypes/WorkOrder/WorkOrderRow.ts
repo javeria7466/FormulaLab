@@ -1,4 +1,5 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
+import { WorkOrderStatus } from "../Modules/WorkOrder.WorkOrder.WorkOrderStatus";
 
 export interface WorkOrderRow {
     Id?: number;
@@ -7,7 +8,7 @@ export interface WorkOrderRow {
     FormulaId?: number;
     RequestedVolumeMl?: number;
     AssignedToUserId?: number;
-    Status?: string;
+    Status?: WorkOrderStatus;
     CreatedOn?: string;
     RequestCustomerName?: string;
     FormulaName?: string;

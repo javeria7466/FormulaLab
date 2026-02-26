@@ -1,4 +1,5 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
+import { NotificationStatus } from "../Modules/Notification.Notification.NotificationStatus";
 
 export interface NotificationRow {
     Id?: number;
@@ -8,7 +9,7 @@ export interface NotificationRow {
     ToUserId?: number;
     Channel?: string;
     Message?: string;
-    Status?: string;
+    Status?: NotificationStatus;
     SentOn?: string;
     CreatedOn?: string;
     RequestCustomerName?: string;

@@ -1,4 +1,4 @@
-
+using FormulaLabVSO.Modules.Notification.Notification;
 
 namespace FormulaLabVSO.Notification;
 
@@ -15,13 +15,14 @@ public sealed class NotificationRow : Row<NotificationRow.RowFields>, IIdRow, IN
     [DisplayName("Id"), Identity, IdProperty]
     public int? Id { get => fields.Id[this]; set => fields.Id[this] = value; }
 
-    [DisplayName("Notification Id"), Identity, Insertable(false), Updatable(false)]
+    [DisplayName("Notification Id"), Insertable(false), Updatable(false)]
     public Guid? NotificationId { get => fields.NotificationId[this]; set => fields.NotificationId[this] = value; }
 
     [DisplayName("Event Type"), Size(50), NotNull, QuickSearch, NameProperty]
     public string EventType { get => fields.EventType[this]; set => fields.EventType[this] = value; }
 
-    [DisplayName("Request"), NotNull, ForeignKey("Request", "Id"), LeftJoin(jRequest), TextualField(nameof(RequestCustomerName))]
+    [DisplayName("Request"), NotNull, ForeignKey(typeof(Request.RequestRow)), LeftJoin(jRequest), TextualField(nameof(RequestCustomerName))]
+    [ServiceLookupEditor(typeof(Request.RequestRow), Service = "Request/Request/List")]
     public int? RequestId { get => fields.RequestId[this]; set => fields.RequestId[this] = value; }
 
     [DisplayName("To User"), NotNull, ForeignKey(typeof(Administration.UserRow)), LeftJoin(jToUser), TextualField(nameof(ToUserUsername))]
@@ -35,15 +36,15 @@ public sealed class NotificationRow : Row<NotificationRow.RowFields>, IIdRow, IN
     public string Message { get => fields.Message[this]; set => fields.Message[this] = value; }
 
     [DisplayName("Status"), Size(20), NotNull]
-    public string Status { get => fields.Status[this]; set => fields.Status[this] = value; }
+    public NotificationStatus? Status { get => fields.Status[this]; set => fields.Status[this] = value; }
 
     [DisplayName("Sent On")]
     public DateTime? SentOn { get => fields.SentOn[this]; set => fields.SentOn[this] = value; }
 
-    [DisplayName("Created On"), Insertable(false), Updatable(false)]
+    [DisplayName("Created On"), NotNull]
     public DateTime? CreatedOn { get => fields.CreatedOn[this]; set => fields.CreatedOn[this] = value; }
 
-    [DisplayName("Request Customer Name"), Expression($"{jRequest}.[CustomerName]")]
+    [DisplayName("Request Customer Name"), Origin(jRequest, nameof(Request.RequestRow.CustomerName))]
     public string RequestCustomerName { get => fields.RequestCustomerName[this]; set => fields.RequestCustomerName[this] = value; }
 
     [DisplayName("To User Username"), Origin(jToUser, nameof(Administration.UserRow.Username))]
@@ -58,11 +59,12 @@ public sealed class NotificationRow : Row<NotificationRow.RowFields>, IIdRow, IN
         public Int32Field ToUserId;
         public StringField Channel;
         public StringField Message;
-        public StringField Status;
+        public EnumField<NotificationStatus> Status;
         public DateTimeField SentOn;
         public DateTimeField CreatedOn;
 
         public StringField RequestCustomerName;
         public StringField ToUserUsername;
+
     }
 }

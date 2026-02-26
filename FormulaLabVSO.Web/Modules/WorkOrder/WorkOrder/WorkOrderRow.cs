@@ -1,11 +1,12 @@
+using FormulaLabVSO.Modules.WorkOrder.WorkOrder;
+
 namespace FormulaLabVSO.WorkOrder;
 
 [ConnectionKey("Default"), Module("WorkOrder"), TableName("WorkOrder")]
 [DisplayName("Work Order"), InstanceName("Work Order")]
 [ReadPermission("WorkOrder:General")]
 [ModifyPermission("WorkOrder:General")]
-[ServiceLookupPermission("WorkOrder:General")]
-public sealed class WorkOrderRow : Row<WorkOrderRow.RowFields>, IIdRow, INameRow
+public sealed class WorkOrderRow : Row<WorkOrderRow.RowFields>, IIdRow
 {
     const string jRequest = nameof(jRequest);
     const string jFormula = nameof(jFormula);
@@ -33,7 +34,7 @@ public sealed class WorkOrderRow : Row<WorkOrderRow.RowFields>, IIdRow, INameRow
     public int? AssignedToUserId { get => fields.AssignedToUserId[this]; set => fields.AssignedToUserId[this] = value; }
 
     [DisplayName("Status"), Size(30), NotNull, QuickSearch, NameProperty]
-    public string Status { get => fields.Status[this]; set => fields.Status[this] = value; }
+    public WorkOrderStatus? Status { get => fields.Status[this]; set => fields.Status[this] = value; }
 
     [DisplayName("Created On"), Insertable(false), Updatable(false)]
     public DateTime? CreatedOn { get => fields.CreatedOn[this]; set => fields.CreatedOn[this] = value; }
@@ -55,11 +56,13 @@ public sealed class WorkOrderRow : Row<WorkOrderRow.RowFields>, IIdRow, INameRow
         public Int32Field FormulaId;
         public DecimalField RequestedVolumeMl;
         public Int32Field AssignedToUserId;
-        public StringField Status;
+
+        public EnumField<WorkOrderStatus> Status;
         public DateTimeField CreatedOn;
 
         public StringField RequestCustomerName;
         public StringField FormulaName;
         public StringField AssignedToUserUsername;
+
     }
 }

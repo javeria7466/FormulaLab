@@ -1,13 +1,12 @@
-﻿import { DateEditor, initFormType, LookupEditor, PrefixedContext, ServiceLookupEditor, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
+﻿import { DateEditor, EnumEditor, initFormType, PrefixedContext, ServiceLookupEditor, TextAreaEditor } from "@serenity-is/corelib";
+import { SurveyStatus } from "../Modules/Survey.Survey.SurveyStatus";
 
 export interface SurveyForm {
     RequestId: ServiceLookupEditor;
     FormulaId: ServiceLookupEditor;
-    SurveyUrlToken: StringEditor;
     NotesToDisclose: TextAreaEditor;
-    Status: StringEditor;
+    Status: EnumEditor;
     SentOn: DateEditor;
-    CreatedByUserId: LookupEditor;
 }
 
 export class SurveyForm extends PrefixedContext {
@@ -21,20 +20,19 @@ export class SurveyForm extends PrefixedContext {
             SurveyForm.init = true;
 
             var w0 = ServiceLookupEditor;
-            var w1 = StringEditor;
-            var w2 = TextAreaEditor;
+            var w1 = TextAreaEditor;
+            var w2 = EnumEditor;
             var w3 = DateEditor;
-            var w4 = LookupEditor;
 
             initFormType(SurveyForm, [
                 'RequestId', w0,
                 'FormulaId', w0,
-                'SurveyUrlToken', w1,
-                'NotesToDisclose', w2,
-                'Status', w1,
-                'SentOn', w3,
-                'CreatedByUserId', w4
+                'NotesToDisclose', w1,
+                'Status', w2,
+                'SentOn', w3
             ]);
         }
     }
 }
+
+[SurveyStatus]; // referenced types

@@ -1,6 +1,3 @@
-using FormulaLabVSO.Request;
-using FormulaLabVSO.Survey;
-
 namespace FormulaLabVSO.Feedback.Forms;
 
 [FormScript("Feedback.Feedback")]
@@ -8,10 +5,10 @@ namespace FormulaLabVSO.Feedback.Forms;
 public class FeedbackForm
 {
 
-        // FEEDBACK IDENTIFICATION
-      
+    // FEEDBACK IDENTIFICATION
+
     [Category("Feedback Info")]
-  
+
 
     [HalfWidth]
     public int SurveyId { get; set; }
@@ -20,7 +17,7 @@ public class FeedbackForm
 
     public int RequestId { get; set; }
 
-  
+
     // ========================
     // FEEDBACK DETAILS
     // ========================
@@ -37,5 +34,6 @@ public class FeedbackForm
 
     [HalfWidth]
     public int Rating { get; set; }
+
 
 }

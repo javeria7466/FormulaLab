@@ -1,3 +1,5 @@
+using FormulaLabVSO.Modules.Request.Request;
+
 namespace FormulaLabVSO.Request;
 
 [ConnectionKey("Default"), Module("Request"), TableName("Request")]
@@ -40,8 +42,8 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
     [DisplayName("Notes From Sales")]
     public string NotesFromSales { get => fields.NotesFromSales[this]; set => fields.NotesFromSales[this] = value; }
 
-    [DisplayName("Status"), Size(50)]
-    public string Status { get => fields.Status[this]; set => fields.Status[this] = value; }
+    [DisplayName("Status"), NotNull]
+    public RequestStatus? Status { get => fields.Status[this]; set => fields.Status[this] = value; }
 
     [DisplayName("Created On"), Insertable(false), Updatable(false)]
     public DateTime? CreatedOn { get => fields.CreatedOn[this]; set => fields.CreatedOn[this] = value; }
@@ -64,7 +66,7 @@ public sealed class RequestRow : Row<RequestRow.RowFields>, IIdRow, INameRow
         public DecimalField TargetPricePoint;
         public DecimalField RequestedVolumeMl;
         public StringField NotesFromSales;
-        public StringField Status;
+        public EnumField<RequestStatus> Status;
         public DateTimeField CreatedOn;
         public DateTimeField UpdatedOn;
 

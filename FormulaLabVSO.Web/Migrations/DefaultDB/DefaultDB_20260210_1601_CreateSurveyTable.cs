@@ -25,7 +25,8 @@ public class DefaultDB_20260210_1601_CreateSurveyTable : Migration
             // Survey Details
             .WithColumn("SurveyUrlToken").AsString(80).NotNullable()
             .WithColumn("NotesToDisclose").AsString(int.MaxValue).Nullable()
-            .WithColumn("Status").AsString(20).NotNullable()
+
+            .WithColumn("Status").AsInt32().NotNullable().WithDefaultValue(1) // Default Draft
 
             // Sent timestamp (set when survey is sent)
             .WithColumn("SentOn").AsDateTime().Nullable()

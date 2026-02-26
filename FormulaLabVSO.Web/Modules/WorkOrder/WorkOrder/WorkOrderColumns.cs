@@ -11,7 +11,6 @@ public class WorkOrderColumns
     public string FormulaName { get; set; }
     public decimal RequestedVolumeMl { get; set; }
     public string AssignedToUserUsername { get; set; }
-    [EditLink]
-    public string Status { get; set; }
+    public int Status { get; set; }
     public DateTime CreatedOn { get; set; }
 }

@@ -1,8 +1,8 @@
-﻿import { initFormType, IntegerEditor, PrefixedContext, ServiceLookupEditor, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
+﻿import { initFormType, IntegerEditor, PrefixedContext, StringEditor, TextAreaEditor } from "@serenity-is/corelib";
 
 export interface FeedbackForm {
-    SurveyId: ServiceLookupEditor;
-    RequestId: ServiceLookupEditor;
+    SurveyId: IntegerEditor;
+    RequestId: IntegerEditor;
     FeedbackType: StringEditor;
     FeedbackText: TextAreaEditor;
     AudioUrl: StringEditor;
@@ -19,10 +19,9 @@ export class FeedbackForm extends PrefixedContext {
         if (!FeedbackForm.init) {
             FeedbackForm.init = true;
 
-            var w0 = ServiceLookupEditor;
+            var w0 = IntegerEditor;
             var w1 = StringEditor;
             var w2 = TextAreaEditor;
-            var w3 = IntegerEditor;
 
             initFormType(FeedbackForm, [
                 'SurveyId', w0,
@@ -30,7 +29,7 @@ export class FeedbackForm extends PrefixedContext {
                 'FeedbackType', w1,
                 'FeedbackText', w2,
                 'AudioUrl', w1,
-                'Rating', w3
+                'Rating', w0
             ]);
         }
     }

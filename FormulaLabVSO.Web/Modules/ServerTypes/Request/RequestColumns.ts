@@ -1,5 +1,6 @@
 ﻿import { ColumnsBase, fieldsProxy } from "@serenity-is/corelib";
 import { Column } from "@serenity-is/sleekgrid";
+import { RequestStatus } from "../Modules/Request.Request.RequestStatus";
 import { RequestRow } from "./RequestRow";
 
 export interface RequestColumns {
@@ -22,3 +23,5 @@ export class RequestColumns extends ColumnsBase<RequestRow> {
     static readonly columnsKey = 'Request.Request';
     static readonly Fields = fieldsProxy<RequestColumns>();
 }
+
+[RequestStatus]; // referenced types
