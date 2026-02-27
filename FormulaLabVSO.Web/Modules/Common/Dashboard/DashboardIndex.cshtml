@@ -1,8 +1,10 @@
-﻿@model FormulaLabVSO.Common.DashboardPageModel
+@model FormulaLabVSO.Common.DashboardPageModel
 @inject ITextLocalizer Localizer
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
-    ViewData["Title"] = "Dashboard";
-ViewData["PageId"] = "Dashboard";
+    ViewData["Title"] = "Fragrance Management Control Tower";
+    ViewData["PageId"] = "Dashboard";
+    var requestToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
 }
 
 @section Head {
@@ -11,10 +13,11 @@ ViewData["PageId"] = "Dashboard";
 }
 
 @section ContentHeader {
-    <h1>@Localizer.Get("Navigation.Dashboard")</h1>
+    <h1><i class="fa fa-flask me-2"></i>Fragrance Management Control Tower</h1>
 }
 
 <style>
+/* Dashboard Card Styles */
 .s-dashboard-card, .s-dashboard-card-sm {
     margin-bottom: var(--bs-gutter-x);
 }
@@ -42,451 +45,824 @@ ViewData["PageId"] = "Dashboard";
     color: var(--s-table-title);
 }
 
-.s-dashboard-card-sm .card-body {
-    padding: 1rem;
-    border-radius: 4px 4px 0 0;
-    margin: 1px;
+/* KPI Cards */
+.kpi-card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
 }
 
-.s-dashboard-card-sm .card-footer {
-    color: rgba(var(--s-bright-rgb), 0.8);
-    background-color: var(--bs-body-bg);
-    border-radius: 0 0 4px 4px;
-    border-top: none;
-    margin: 0 1px 1px 1px;
-    padding: 3px 0;
-    text-align: center;
-    text-decoration: none;
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
-.s-dashboard-card-sm h3 {
-    font-size: 38px;
-    font-weight: bold;
-    margin: 0 0 10px 0;
-    white-space: nowrap;
-    padding: 0;
+.kpi-card .kpi-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
 }
 
-.s-dashboard-card-sm p {
-    font-size: 15px;
-}
-
-.s-dashboard-card-sm p > small {
-    display: block;
-    font-size: 13px;
-    margin-top: 5px;
-}
-
-.s-dashboard-card-sm .icon {
-    transition: all 0.3s linear;
-    position: absolute;
-    top: 13px;
-    color: #fff;
+.kpi-card .kpi-label {
+    font-size: 0.9rem;
     opacity: 0.9;
-    right: 10px;
-    font-size: 64px;
+    margin: 0;
 }
 
-.bg-world-map {
-    background: #3c8dbc;
+.kpi-card .kpi-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    opacity: 0.3;
 }
 
-.s-dashboard-card-sm:hover .icon {
-    font-size: 70px;
+/* Kanban Board Styles */
+.kanban-container {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
 }
 
-#calendar .datepicker-inline {
-    width: 100%;
+.kanban-column {
+    min-width: 280px;
+    max-width: 320px;
+    flex: 1;
+    background: var(--bs-body-bg);
+    border-radius: 12px;
+    border: 1px solid var(--bs-border-color);
 }
 
-#calendar .datepicker-inline table {
-    width: 100%;
+.kanban-column-header {
+    padding: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--bs-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.kanban-column-header .badge {
+    font-size: 0.85rem;
+}
+
+.kanban-column-body {
+    padding: 0.75rem;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.kanban-card {
+    background: var(--bs-card-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 8px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.kanban-card:hover {
+    border-color: var(--bs-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.kanban-card.selected {
+    border-color: var(--bs-primary);
+    border-width: 2px;
+    background: rgba(var(--bs-primary-rgb), 0.05);
+}
+
+.kanban-card-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.kanban-card-subtitle {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.5rem;
+}
+
+.kanban-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+}
+
+.kanban-card-badges {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.kanban-card-badges .badge {
+    font-size: 0.7rem;
+}
+
+/* Detail Panel Styles */
+.detail-panel {
+    background: var(--bs-card-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: sticky;
+    top: 1rem;
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.detail-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.detail-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Stepper Styles */
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.stepper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: var(--bs-border-color);
+}
+
+.step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bs-body-bg);
+    border: 3px solid var(--bs-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    font-size: 1rem;
+}
+
+.step.completed .step-icon {
+    background: var(--bs-success);
+    border-color: var(--bs-success);
+    color: white;
+}
+
+.step.active .step-icon {
+    background: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+}
+
+.step.warning .step-icon {
+    background: var(--bs-warning);
+    border-color: var(--bs-warning);
+    color: white;
+}
+
+.step.pending .step-icon {
+    background: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    color: var(--bs-secondary-color);
+}
+
+.step-label {
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+}
+
+.step.completed .step-label,
+.step.active .step-label {
+    color: var(--bs-body-color);
+    font-weight: 500;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    padding: 0.75rem;
+    background: var(--bs-body-bg);
+    border-radius: 8px;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-weight: 600;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+/* Stock Alert Table */
+.stock-alert-row {
+    background: rgba(var(--bs-warning-rgb), 0.1);
+}
+
+.stock-ok-row {
+    background: rgba(var(--bs-success-rgb), 0.05);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
 }
 </style>
 
-
-<div class="row">
-    <div class="col-lg-3 col-sm-6">
-        <div class="card s-dashboard-card-sm bg-primary bg-opacity-50">
-            <div class="card-body">
-                <h3>@Model.OpenOrders</h3>
-                <p>Open Orders</p>
-            </div>
-            <div class="icon">
-                <i class="fa fa-shopping-cart"></i>
+<!-- KPI Bar -->
+<div class="row mb-4">
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-primary text-white" data-filter-status="1">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-new">-</h3>
+                <p class="kpi-label">New</p>
+                <i class="fa fa-plus-circle kpi-icon"></i>
             </div>
         </div>
     </div>
-    <div class="col-lg-3 col-sm-6">
-        <div class="card s-dashboard-card-sm s-alt bg-info bg-opacity-50">
-            <div class="card-body">
-                <h3>@Model.ClosedOrderPercent<sup style="font-size: 20px">%</sup></h3>
-                <p>Closed Orders</p>
-            </div>
-            <div class="icon">
-                <i class="fa fa-truck"></i>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-info text-white" data-filter-status="5">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-awaiting">-</h3>
+                <p class="kpi-label">Awaiting Formula</p>
+                <i class="fa fa-hourglass-half kpi-icon"></i>
             </div>
         </div>
     </div>
-    <div class="col-lg-3 col-sm-6">
-        <div class="card s-dashboard-card-sm bg-warning bg-opacity-50">
-            <div class="card-body">
-                <h3>@Model.CustomerCount</h3>
-                <p>Total Customers</p>
-            </div>
-            <div class="icon">
-                <i class="fa fa-user-plus"></i>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-warning text-dark" data-filter-status="10">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-lab">-</h3>
+                <p class="kpi-label">In Lab</p>
+                <i class="fa fa-flask kpi-icon"></i>
             </div>
         </div>
     </div>
-    <div class="col-lg-3 col-sm-6">
-        <div class="card s-dashboard-card-sm s-alt bg-success bg-opacity-50">
-            <div class="card-body">
-                <h3>@Model.ProductCount</h3>
-                <p>Product Types</p>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-secondary text-white" data-filter-status="feedback">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-feedback">-</h3>
+                <p class="kpi-label">Awaiting Feedback</p>
+                <i class="fa fa-comments kpi-icon"></i>
             </div>
-            <div class="icon">
-                <i class="fa fa-tag"></i>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-success text-white" data-filter-status="15">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-completed">-</h3>
+                <p class="kpi-label">Completed</p>
+                <i class="fa fa-check-circle kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+        <div class="card kpi-card bg-danger text-white" data-filter-status="stock">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-stock">-</h3>
+                <p class="kpi-label">Low Stock Alerts</p>
+                <i class="fa fa-exclamation-triangle kpi-icon"></i>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Main Dashboard Content -->
 <div class="row">
-    <section class="col-lg-7">
+    <!-- Kanban Board Section -->
+    <div class="col-lg-7">
         <div class="card s-dashboard-card">
-            <div class="card-body">
-                <ul class="nav nav-tabs" role="tablist">
-                    <li class="header"><h3 class="card-title">Orders</h3></li>
-                    <li class="nav-item ms-auto"><a class="nav-link active" href="#orders-by-quarter-pane" data-bs-toggle="tab">By Quarter</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#orders-by-type-pane" data-bs-toggle="tab">By Type</a></li>
-                </ul>
-                <div class="tab-content no-padding">
-                    <div class="tab-pane fade show active" id="orders-by-quarter-pane">
-                        <canvas id="orders-by-quarter-chart" style="height: 280px;"></canvas>
+            <div class="card-header d-flex align-items-center">
+                <h3 class="card-title"><i class="fa fa-columns me-2"></i>Request Pipeline</h3>
+                <button class="btn btn-sm btn-outline-primary ms-auto" onclick="loadKanbanData()">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body p-2">
+                <div class="kanban-container" id="kanban-board">
+                    <!-- NEW Column -->
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span><i class="fa fa-plus-circle text-primary me-2"></i>New</span>
+                            <span class="badge bg-primary" id="col-count-new">0</span>
+                        </div>
+                        <div class="kanban-column-body" id="kanban-col-new"></div>
                     </div>
-                    <div class="tab-pane fade" id="orders-by-type-pane">
-                        <canvas id="orders-by-type-chart" style="height: 280px; width: 300px; margin: 0 auto;"></canvas>
+                    
+                    <!-- FORMULA IN PROGRESS Column -->
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span><i class="fa fa-edit text-info me-2"></i>Formula In Progress</span>
+                            <span class="badge bg-info" id="col-count-formula">0</span>
+                        </div>
+                        <div class="kanban-column-body" id="kanban-col-formula"></div>
+                    </div>
+                    
+                    <!-- LAB WORK ORDER Column -->
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span><i class="fa fa-flask text-warning me-2"></i>Lab Work Order</span>
+                            <span class="badge bg-warning text-dark" id="col-count-lab">0</span>
+                        </div>
+                        <div class="kanban-column-body" id="kanban-col-lab"></div>
+                    </div>
+                    
+                    <!-- FEEDBACK Column -->
+                    <div class="kanban-column">
+                        <div class="kanban-column-header">
+                            <span><i class="fa fa-comments text-success me-2"></i>Feedback</span>
+                            <span class="badge bg-success" id="col-count-feedback">0</span>
+                        </div>
+                        <div class="kanban-column-body" id="kanban-col-feedback"></div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <div class="card s-dashboard-card">
-            <div class="card-header d-flex">
-                <h3 class="card-title">Traffic &amp; Origin</h3>
+    </div>
+    
+    <!-- Detail Panel Section -->
+    <div class="col-lg-5">
+        <div class="detail-panel" id="detail-panel">
+            <div class="text-center text-muted py-5" id="detail-placeholder">
+                <i class="fa fa-hand-pointer fa-3x mb-3 opacity-50"></i>
+                <p>Select a request from the Kanban board to view details</p>
             </div>
-            <div class="card-body">
-                <canvas id="traffic-chart" style="height: 266px;"></canvas>
-            </div>
-            <div class="card-footer no-border">
-                <div class="row">
-                    <div class="col-4 text-center" style="border-right: 1px solid #f4f4f4">
-                        <input type="text" class="knob" data-readonly="true" value="45" data-width="60" data-height="60" data-fgColor="#39a0ff" data-bgColor="#39a0ff50">
-                        <div class="knob-label">Search</div>
+            <div id="detail-content" style="display: none;">
+                <!-- Detail Header -->
+                <div class="detail-header">
+                    <div>
+                        <h4 class="detail-title" id="detail-title">-</h4>
+                        <small class="text-muted" id="detail-subtitle">-</small>
                     </div>
-                    <div class="col-4 text-center" style="border-right: 1px solid #f4f4f4">
-                        <input type="text" class="knob" data-readonly="true" value="20" data-width="60" data-height="60" data-fgColor="#39a0ff" data-bgColor="#39a0ff50">
-                        <div class="knob-label">Social</div>
+                    <span class="detail-status" id="detail-status-badge">-</span>
+                </div>
+                
+                <!-- Stepper -->
+                <div class="stepper" id="request-stepper">
+                    <div class="step" id="step-request">
+                        <div class="step-icon"><i class="fa fa-file"></i></div>
+                        <div class="step-label">Request</div>
                     </div>
-                    <div class="col-4 text-center">
-                        <input type="text" class="knob" data-readonly="true" value="35" data-width="60" data-height="60" data-fgColor="#39a0ff" data-bgColor="#39a0ff50">
-                        <div class="knob-label">Other</div>
+                    <div class="step" id="step-formula">
+                        <div class="step-icon"><i class="fa fa-edit"></i></div>
+                        <div class="step-label">Formula</div>
                     </div>
+                    <div class="step" id="step-stock">
+                        <div class="step-icon"><i class="fa fa-cubes"></i></div>
+                        <div class="step-label">Stock</div>
+                    </div>
+                    <div class="step" id="step-lab">
+                        <div class="step-icon"><i class="fa fa-flask"></i></div>
+                        <div class="step-label">Lab</div>
+                    </div>
+                    <div class="step" id="step-feedback">
+                        <div class="step-icon"><i class="fa fa-comments"></i></div>
+                        <div class="step-label">Feedback</div>
+                    </div>
+                </div>
+                
+                <!-- Info Grid -->
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Customer</div>
+                        <div class="info-value" id="info-customer">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Inspiration</div>
+                        <div class="info-value" id="info-inspiration">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Latest Formula</div>
+                        <div class="info-value" id="info-formula">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Created By</div>
+                        <div class="info-value" id="info-createdby">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Stock Status</div>
+                        <div class="info-value" id="info-stock">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Feedback</div>
+                        <div class="info-value" id="info-feedback">-</div>
+                    </div>
+                </div>
+                
+                <!-- Notes Section -->
+                <div class="mb-3" id="notes-section" style="display: none;">
+                    <label class="info-label">Notes from Sales</label>
+                    <div class="p-2 bg-body-secondary rounded" id="info-notes">-</div>
+                </div>
+                
+                <!-- Stock Alerts Table -->
+                <div class="mb-3" id="stock-alerts-section" style="display: none;">
+                    <label class="info-label mb-2">Ingredient Stock Status</label>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Ingredient</th>
+                                    <th>Qty</th>
+                                    <th>Reorder</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <a href="#" class="btn btn-sm btn-outline-primary" id="action-open-request">
+                        <i class="fa fa-external-link me-1"></i>Open Request
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-info" id="action-open-formula" style="display: none;">
+                        <i class="fa fa-edit me-1"></i>Open Formula
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-warning" id="action-create-workorder" style="display: none;">
+                        <i class="fa fa-flask me-1"></i>Create Work Order
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-success" id="action-send-survey" style="display: none;">
+                        <i class="fa fa-paper-plane me-1"></i>Send Survey
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
-
-    <section class="col-lg-5">
-        <div class="card s-dashboard-card bg-world-map">
-            <div class="card-header d-flex">
-                <h3 class="card-title text-white">
-                    <i class="fa fa-map-marker"></i> Visitors
-                </h3>
-                <div class="ms-auto s-dashboard-card-tools">
-                    <button class="btn btn-primary btn-sm daterange" data-toggle="tooltip" title="Date range"><i class="fa fa-calendar"></i></button>
-                </div>
-            </div>
-            <div class="card-body">
-                <div id="world-map" style="height: 253px; width: 100%;"></div>
-            </div>
-            <div class="card-footer border-top-0">
-                <div class="row">
-                    <div class="col-4 text-center">
-                        <div id="sparkline-1"></div>
-                        <div class="knob-label text-white text-opacity-75">New Visitors</div>
-                    </div>
-                    <div class="col-4 text-center">
-                        <div id="sparkline-2"></div>
-                        <div class="knob-label text-white text-opacity-75">Online</div>
-                    </div>
-                    <div class="col-4 text-center">
-                        <div id="sparkline-3"></div>
-                        <div class="knob-label text-white text-opacity-75">Returning</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card s-dashboard-card">
-            <div class="card-body p-0">
-                <div id="calendar" style="width: 100%"></div>
-            </div>
-            <div class="card-footer py-4">
-                <div class="row">
-                    <div class="col-sm-6">
-                        <div class="clearfix">
-                            <span class="pull-left">Task #1</span>
-                            <small class="float-end">90%</small>
-                        </div>
-                        <div class="progress xs">
-                            <div class="progress-bar progress-bar-green" style="width: 90%;"></div>
-                        </div>
-                        <div class="clearfix">
-                            <span class="pull-left">Task #2</span>
-                            <small class="float-end">70%</small>
-                        </div>
-                        <div class="progress xs">
-                            <div class="progress-bar progress-bar-green" style="width: 70%;"></div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="clearfix">
-                            <span class="pull-left">Task #3</span>
-                            <small class="float-end">60%</small>
-                        </div>
-                        <div class="progress xs">
-                            <div class="progress-bar progress-bar-green" style="width: 60%;"></div>
-                        </div>
-                        <div class="clearfix">
-                            <span class="pull-left">Task #4</span>
-                            <small class="float-end">40%</small>
-                        </div>
-                        <div class="progress xs">
-                            <div class="progress-bar progress-bar-green" style="width: 40%;"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
 </div>
 
 <script nonce="@Html.CspNonce()">
-
+    // Anti-forgery token for AJAX requests
+    const antiForgeryToken = '@requestToken';
+    
+    // Global data stores
+    let dashboardStats = {};
+    let kanbanRequests = [];
+    let selectedRequestId = null;
+    
+    // Status mappings (matches RequestStatus enum)
+    const statusMap = {
+        10: { label: 'Draft', class: 'bg-secondary' },
+        20: { label: 'Submitted', class: 'bg-info' },
+        30: { label: 'In Progress', class: 'bg-warning text-dark' },
+        40: { label: 'Awaiting Formula', class: 'bg-info' },
+        50: { label: 'Formula Submitted', class: 'bg-primary' },
+        60: { label: 'Pending Ingredients', class: 'bg-warning' },
+        70: { label: 'Ready For Lab', class: 'bg-warning' },
+        80: { label: 'Lab Work In Progress', class: 'bg-warning text-dark' },
+        90: { label: 'Internal QC', class: 'bg-warning' },
+        100: { label: 'Survey Sent', class: 'bg-info' },
+        110: { label: 'Feedback Received', class: 'bg-success' },
+        120: { label: 'Rework Required', class: 'bg-warning' },
+        130: { label: 'Completed', class: 'bg-success' },
+        140: { label: 'Cancelled', class: 'bg-danger' },
+        150: { label: 'Rejected', class: 'bg-danger' }
+    };
+    
     $(function () {
-
-
-        $('.daterange').daterangepicker({
-            ranges: {
-                'Today': [moment(), moment()],
-                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                'This Month': [moment().startOf('month'), moment().endOf('month')],
-                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-            },
-            startDate: moment().subtract(29, 'days'),
-            endDate: moment()
-        }, function (start, end) {
-            window.alert("You chose: " + start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY'));
-        });
-
-        $(".knob").knob();
-
-        var visitorsData = {
-            "US": 398, //USA
-            "SA": 400, //Saudi Arabia
-            "CA": 1000, //Canada
-            "DE": 500, //Germany
-            "FR": 760, //France
-            "CN": 300, //China
-            "AU": 700, //Australia
-            "BR": 600, //Brazil
-            "IN": 800, //India
-            "GB": 320, //Great Britain
-            "RU": 3000 //Russia
-        };
-
-        $('#world-map').vectorMap({
-            map: 'world_mill',
-            backgroundColor: "transparent",
-            regionStyle: {
-                initial: {
-                    fill: 'rgba(64, 80, 96, 0.5)',
-                    "fill-opacity": 1,
-                    stroke: 'none',
-                    "stroke-width": 0,
-                    "stroke-opacity": 1
-                }
-            },
-            series: {
-                regions: [{
-                    values: visitorsData,
-                    scale: ["#72b1dc", "#f3f7ff"],
-                    normalizeFunction: 'polynomial'
-                }]
-            },
-            onRegionLabelShow: function (e, el, code) {
-                if (typeof visitorsData[code] != "undefined")
-                    el.html(el.html() + ': ' + visitorsData[code] + ' new visitors');
-            }
-        });
-
-        $("#calendar").datepicker();
-
-        const scaleGrid = {
-            color: 'rgba(140, 142, 150, 0.15)',
-            borderDash: [8, 4]
-        }
-
-        var salesByQuarterChart = new Chart(document.getElementById('orders-by-quarter-chart'), {
-            type: 'line',
-            data: {
-                labels: ['2020 Q1', '2020 Q2', '2020 Q3', '2020 Q4', '2021 Q1', '2021 Q2', '2021 Q3', '2021 Q4' ],
-                datasets: [
-                    {
-                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
-                        borderColor: 'rgb(255, 255, 255, 0.7)',
-                        borderWidth: 4,
-                        radius: 0,
-                        hitRadius: 6,
-                        label: 'Closed Orders',
-                        fill: true,
-                        data: [ 1969, 3597, 1914, 4293, 3795, 5967, 4460, 5713 ]
-                    },
-                    {
-                        label: 'All Orders',
-                        backgroundColor: 'rgba(54, 162, 235, 0.4)',
-                        borderColor: 'rgba(54, 162, 235, 0.2)',
-                        borderWidth: 4,
-                        radius: 0,
-                        hitRadius: 6,
-                        fill: true,
-                        data: [ 4912, 3767, 6810, 5670, 4820, 15073, 10687, 8432 ]
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    x: {
-                        ticks: {
-                            color: 'rgb(140, 142, 150)'
-                        },
-                        grid: {
-                            display: false,
-                        }
-                    },
-                    y: {
-                        ticks: {
-                            color: 'rgb(140, 142, 150)'
-                        },
-                        grid: scaleGrid
-                    }
-                }
-            }
-        });
-
-        var salesByTypeChart = new Chart(document.getElementById('orders-by-type-chart'), {
-            type: 'doughnut',
-            data: {
-                labels: ["Download Sales", "In-Store Sales", "Mail-Order Sales"],
-                datasets: [{
-                    label: 'Sales by Type',
-                    data: [20, 50, 30],
-                    backgroundColor:  [
-                        '#4dc9f6',
-                        '#f67019',
-                        '#f53794'
-                    ]
-                }]
-            },
-            options: {
-                responsive: false,
-                maintainAspectRatio: false
-            }
-        });
-
-        var trafficChart = new Chart(document.getElementById('traffic-chart'), {
-            type: 'bar',
-            data: {
-                labels: Array(37).fill().map(function(x, n) { var d = new Date(); d.setDate(d.getDate() - n); return Q.formatDate(d, 'MMM dd'); }).reverse(),
-                datasets: [
-                    {
-                        label: 'Search',
-                        backgroundColor: "#206bc4",
-                        barPercentage: 0.7,
-                        data: [1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 2, 12, 5, 8, 22, 6, 8, 6, 4, 1, 8, 24, 29, 51, 40, 47, 23, 26, 50, 26, 41, 22, 46, 47, 81, 46, 6]
-                    },
-                    {
-                        label: 'Social',
-                        backgroundColor: "#79a6dc",
-                        barPercentage: 0.7,
-                        data: [2, 5, 4, 3, 3, 1, 4, 7, 5, 1, 2, 5, 3, 2, 6, 7, 7, 1, 5, 5, 2, 12, 4, 6, 18, 3, 5, 2, 13, 15, 20, 47, 18, 15, 11, 10, 0]
-                    },
-                    {
-                        label: 'Other',
-                        backgroundColor: "#bfe399",
-                        barPercentage: 0.7,
-                        data: [2, 9, 1, 7, 8, 3, 6, 5, 5, 4, 6, 4, 1, 9, 3, 6, 7, 5, 2, 8, 4, 9, 1, 2, 6, 7, 5, 1, 8, 3, 2, 3, 4, 9, 7, 1, 6]
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
-                },
-                scales: {
-                    x: {
-                        stacked: true,
-                        ticks: {
-                            callback: function(val, index) {
-                                return index % 4 === 0 ? this.getLabelForValue(val) : '';
-                            },
-                            color: 'rgb(140, 142, 150)'
-                        },
-                        grid: {
-                            color: 'rgba(140, 142, 150, 0.15)',
-                            borderDash: [8, 4]
-                        }
-                    },
-                    y: {
-                        stacked: true,
-                        ticks: {
-                            color: 'rgb(140, 142, 150)'
-                        },
-                        grid: {
-                            color: 'rgba(140, 142, 150, 0.15)',
-                            borderDash: [8, 4]
-                        }
-                    }
-                }
-            }
-        });
-
-
-        var sparklineOpt = {
-            type: 'bar',
-            barColor: "#f0f0f0",
-            barWidth: 6,
-            barSpacing: 2,
-            height: '40'
-        }
-
-        $('#sparkline-1').sparkline([1000, 1200, 920, 927, 931, 1027, 819, 930, 1021], sparklineOpt);
-        $('#sparkline-2').sparkline([515, 519, 520, 522, 652, 810, 370, 627, 319, 630, 921], sparklineOpt);
-        $('#sparkline-3').sparkline([15, 19, 20, 22, 33, 27, 31, 27, 19, 30, 21], sparklineOpt);
-
-        $('.s-dashboard-card ul.nav a').on('shown.bs.tab', function () {
-            salesByQuarterChart.update();
-            salesByTypeChart.update();
-        });
+        // Initial load
+        loadDashboardStats();
+        loadKanbanData();
     });
+    
+    // Load KPI Stats
+    function loadDashboardStats() {
+        $.ajax({
+            url: '/Dashboard/GetDashboardStats',
+            type: 'POST',
+            headers: { 'RequestVerificationToken': antiForgeryToken },
+            contentType: 'application/json',
+            success: function(data) {
+                if (data.error) {
+                    console.error('Error loading stats:', data.error);
+                    return;
+                }
+                dashboardStats = data;
+                updateKPIs(data);
+            },
+            error: function(xhr, status, error) {
+                console.error('Failed to load dashboard stats:', error);
+            }
+        });
+    }
+    
+    function updateKPIs(stats) {
+        $('#kpi-new').text(stats.NewRequests || 0);
+        $('#kpi-awaiting').text(stats.SubmittedRequests || 0);
+        $('#kpi-lab').text(stats.InProgressRequests || 0);
+        $('#kpi-feedback').text(stats.PendingFeedback || 0);
+        $('#kpi-completed').text(stats.CompletedRequests || 0);
+        $('#kpi-stock').text(stats.LowStockIngredients || 0);
+    }
+    
+    // Load Kanban Board Data
+    function loadKanbanData() {
+        $.ajax({
+            url: '/Dashboard/GetKanbanRequests',
+            type: 'POST',
+            headers: { 'RequestVerificationToken': antiForgeryToken },
+            contentType: 'application/json',
+            success: function(data) {
+                if (data.error) {
+                    console.error('Error loading kanban:', data.error);
+                    return;
+                }
+                kanbanRequests = data;
+                renderKanbanBoard(data);
+            },
+            error: function(xhr, status, error) {
+                console.error('Failed to load kanban data:', error);
+            }
+        });
+    }
+    
+    function renderKanbanBoard(requests) {
+        // Clear columns
+        $('#kanban-col-new, #kanban-col-formula, #kanban-col-lab, #kanban-col-feedback').empty();
+
+        let counts = { new: 0, formula: 0, lab: 0, feedback: 0 };
+
+        requests.forEach(function(req) {
+            const card = createKanbanCard(req);
+
+            // Determine column based on request status (using new RequestStatus enum values)
+            if (req.status === 10 || req.status === 20 || req.status === 30) {
+                // Draft, Submitted, or In Progress (not yet at formula stage)
+                $('#kanban-col-new').append(card);
+                counts.new++;
+            } else if (req.status === 40 || req.status === 50) {
+                // Awaiting Formula or Formula Submitted
+                $('#kanban-col-formula').append(card);
+                counts.formula++;
+            } else if (req.status === 60 || req.status === 70 || req.status === 80 || req.status === 90) {
+                // Pending Ingredients, Ready For Lab, Lab Work In Progress, or Internal QC
+                $('#kanban-col-lab').append(card);
+                counts.lab++;
+            } else if (req.status === 100 || req.status === 110 || req.status === 120) {
+                // Survey Sent, Feedback Received, or Rework Required
+                $('#kanban-col-feedback').append(card);
+                counts.feedback++;
+            }
+            // Note: Completed (130), Cancelled (140), and Rejected (150) are not shown in kanban
+        });
+
+        // Update column counts
+        $('#col-count-new').text(counts.new);
+        $('#col-count-formula').text(counts.formula);
+        $('#col-count-lab').text(counts.lab);
+        $('#col-count-feedback').text(counts.feedback);
+    }
+    
+    function createKanbanCard(req) {
+        const statusInfo = statusMap[req.status] || { label: 'Unknown', class: 'bg-secondary' };
+        const hasAlerts = req.latestRating && req.latestRating < 3;
+        
+        let badges = '';
+        if (req.formulaCount > 0) {
+            badges += `<span class="badge bg-info">v${req.latestFormulaVersion || 1}</span>`;
+        }
+        if (req.workOrderCount > 0) {
+            badges += `<span class="badge bg-warning text-dark"><i class="fa fa-flask"></i></span>`;
+        }
+        if (req.feedbackCount > 0) {
+            badges += `<span class="badge bg-success">${req.latestRating ? '★' + req.latestRating : 'FB'}</span>`;
+        }
+        if (hasAlerts) {
+            badges += `<span class="badge bg-danger"><i class="fa fa-exclamation"></i></span>`;
+        }
+        
+        return `
+            <div class="kanban-card${selectedRequestId === req.id ? ' selected' : ''}" 
+                 data-request-id="${req.id}" 
+                 onclick="selectRequest(${req.id})">
+                <div class="kanban-card-title">R-${req.id} ${req.customerName || ''}</div>
+                <div class="kanban-card-subtitle">${req.inspirationName || 'No inspiration specified'}</div>
+                <div class="kanban-card-meta">
+                    <span>${req.createdByUsername || 'Unknown'}</span>
+                    <div class="kanban-card-badges">${badges}</div>
+                </div>
+            </div>
+        `;
+    }
+    
+    // Select Request and Load Details
+    function selectRequest(requestId) {
+        selectedRequestId = requestId;
+        
+        // Update card selection UI
+        $('.kanban-card').removeClass('selected');
+        $(`.kanban-card[data-request-id="${requestId}"]`).addClass('selected');
+        
+        // Show loading state
+        $('#detail-placeholder').hide();
+        $('#detail-content').show();
+        
+        // Load request details
+        $.ajax({
+            url: '/Dashboard/GetRequestDetail',
+            type: 'POST',
+            headers: { 'RequestVerificationToken': antiForgeryToken },
+            contentType: 'application/json',
+            data: JSON.stringify({ RequestId: requestId }),
+            success: function(data) {
+                if (data.error) {
+                    console.error('Error loading details:', data.error);
+                    return;
+                }
+                renderRequestDetail(data);
+            },
+            error: function(xhr, status, error) {
+                console.error('Failed to load request details:', error);
+            }
+        });
+    }
+    
+    function renderRequestDetail(detail) {
+        const statusInfo = statusMap[detail.status] || { label: 'Unknown', class: 'bg-secondary' };
+        
+        // Update header
+        $('#detail-title').text(`R-${detail.id}: ${detail.customerName || 'Unknown Customer'}`);
+        $('#detail-subtitle').text(detail.inspirationName || 'No inspiration specified');
+        $('#detail-status-badge')
+            .text(statusInfo.label)
+            .removeClass()
+            .addClass('detail-status ' + statusInfo.class);
+        
+        // Update stepper
+        updateStepper(detail);
+        
+        // Update info grid
+        $('#info-customer').text(detail.customerName || '-');
+        $('#info-inspiration').text(detail.inspirationName || '-');
+        $('#info-createdby').text(detail.createdByUsername || '-');
+        
+        if (detail.formulas && detail.formulas.length > 0) {
+            const latestFormula = detail.formulas[0];
+            $('#info-formula').html(`${latestFormula.formulaName} <span class="badge bg-info">v${latestFormula.versionNo}</span>`);
+            $('#action-open-formula').show().attr('href', `/Formula/Formula#edit/${latestFormula.id}`);
+        } else {
+            $('#info-formula').text('No formula created');
+            $('#action-open-formula').hide();
+        }
+        
+        // Stock status
+        if (detail.stockStatus && detail.stockStatus.length > 0) {
+            const lowCount = detail.stockStatus.filter(s => s.isLow).length;
+            if (lowCount > 0) {
+                $('#info-stock').html(`<span class="text-warning"><i class="fa fa-warning me-1"></i>${lowCount} Low</span>`);
+            } else {
+                $('#info-stock').html(`<span class="text-success"><i class="fa fa-check me-1"></i>OK</span>`);
+            }
+            
+            // Render stock table
+            let stockHtml = '';
+            detail.stockStatus.forEach(s => {
+                stockHtml += `
+                    <tr class="${s.isLow ? 'stock-alert-row' : 'stock-ok-row'}">
+                        <td>${s.ingredientName}</td>
+                        <td>${s.quantity || 0}</td>
+                        <td>${s.reorderLevel || 0}</td>
+                        <td>${s.isLow ? '<span class="badge bg-warning text-dark">LOW</span>' : '<span class="badge bg-success">OK</span>'}</td>
+                    </tr>
+                `;
+            });
+            $('#stock-table-body').html(stockHtml);
+            $('#stock-alerts-section').show();
+        } else {
+            $('#info-stock').text('-');
+            $('#stock-alerts-section').hide();
+        }
+        
+        // Feedback
+        if (detail.feedbacks && detail.feedbacks.length > 0) {
+            const fb = detail.feedbacks[0];
+            $('#info-feedback').html(fb.rating ? `★ ${fb.rating}/5` : 'Received');
+        } else {
+            $('#info-feedback').text('Pending');
+        }
+        
+        // Notes
+        if (detail.notesFromSales) {
+            $('#info-notes').text(detail.notesFromSales);
+            $('#notes-section').show();
+        } else {
+            $('#notes-section').hide();
+        }
+        
+        // Update action links
+        $('#action-open-request').attr('href', `/Request/Request#edit/${detail.id}`);
+        
+        // Show/hide conditional actions
+        if (detail.formulas && detail.formulas.length > 0 && detail.workOrders.length === 0) {
+            $('#action-create-workorder').show().attr('href', `/WorkOrder/WorkOrder#new`);
+        } else {
+            $('#action-create-workorder').hide();
+        }
+        
+        if (detail.status === 15 && detail.feedbacks.length === 0) {
+            $('#action-send-survey').show();
+        } else {
+            $('#action-send-survey').hide();
+        }
+    }
+    
+    function updateStepper(detail) {
+        // Reset all steps
+        $('.step').removeClass('completed active warning pending').addClass('pending');
+        
+        // Step 1: Request - always completed if we have a request
+        $('#step-request').removeClass('pending').addClass('completed');
+        
+        // Step 2: Formula
+        if (detail.formulas && detail.formulas.length > 0) {
+            $('#step-formula').removeClass('pending').addClass('completed');
+        } else if (detail.status >= 5) {
+            $('#step-formula').removeClass('pending').addClass('active');
+        }
+        
+        // Step 3: Stock Check
+        if (detail.stockStatus && detail.stockStatus.length > 0) {
+            const hasLowStock = detail.stockStatus.some(s => s.isLow);
+            if (hasLowStock) {
+                $('#step-stock').removeClass('pending').addClass('warning');
+            } else {
+                $('#step-stock').removeClass('pending').addClass('completed');
+            }
+        } else if (detail.formulas && detail.formulas.length > 0) {
+            $('#step-stock').removeClass('pending').addClass('active');
+        }
+        
+        // Step 4: Lab Work Order
+        if (detail.workOrders && detail.workOrders.length > 0) {
+            const hasCompleted = detail.workOrders.some(w => w.status === 15);
+            if (hasCompleted) {
+                $('#step-lab').removeClass('pending').addClass('completed');
+            } else {
+                $('#step-lab').removeClass('pending').addClass('active');
+            }
+        }
+        
+        // Step 5: Feedback
+        if (detail.feedbacks && detail.feedbacks.length > 0) {
+            $('#step-feedback').removeClass('pending').addClass('completed');
+        } else if (detail.status === 15) {
+            $('#step-feedback').removeClass('pending').addClass('active');
+        }
+    }
 </script>
