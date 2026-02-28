@@ -555,6 +555,8 @@
     let dashboardStats = {};
     let kanbanRequests = [];
     let selectedRequestId = null;
+        function v(obj, camel, pascal) { return obj?.[camel] ?? obj?.[pascal]; }
+    function n(x) { return x == null ? null : Number(x); } // normalize to number
     
     // Status mappings (matches RequestStatus enum)
     const statusMap = {
@@ -632,81 +634,82 @@
         });
     }
     
-    function renderKanbanBoard(requests) {
-        // Clear columns
-        $('#kanban-col-new, #kanban-col-formula, #kanban-col-lab, #kanban-col-feedback').empty();
+       function renderKanbanBoard(requests) {
+      $('#kanban-col-new, #kanban-col-formula, #kanban-col-lab, #kanban-col-feedback').empty();
 
-        let counts = { new: 0, formula: 0, lab: 0, feedback: 0 };
+      let counts = { new: 0, formula: 0, lab: 0, feedback: 0 };
 
-        requests.forEach(function(req) {
-            const card = createKanbanCard(req);
+      requests.forEach(function(req) {
+        const status = n(v(req, "status", "Status"));
 
-            // Kanban column assignment based on status
-            if (req.status === 10 || req.status === 20) {
-                // Draft or Submitted
-                $('#kanban-col-new').append(card);
-                counts.new++;
-            } else if (req.status === 40 || req.status === 50) {
-                // Awaiting Formula or Formula Submitted
-                $('#kanban-col-formula').append(card);
-                counts.formula++;
-            } else if (req.status === 30 || req.status === 60 || req.status === 70 || req.status === 80 || req.status === 90) {
-                // In Progress, Pending Ingredients, Ready For Lab, Lab Work In Progress, Internal QC
-                $('#kanban-col-lab').append(card);
-                counts.lab++;
-            } else if (req.status === 100 || req.status === 110 || req.status === 120) {
-                // Survey Sent, Feedback Received, Rework Required
-                $('#kanban-col-feedback').append(card);
-                counts.feedback++;
-            } else {
-                // Fallback: show in New if status is not handled
-                $('#kanban-col-new').append(card);
-                counts.new++;
-            }
-        });
+        const card = createKanbanCard(req);
 
-        // Update column counts
-        $('#col-count-new').text(counts.new);
-        $('#col-count-formula').text(counts.formula);
-        $('#col-count-lab').text(counts.lab);
-        $('#col-count-feedback').text(counts.feedback);
+        if (status === 10 || status === 20) {
+          $('#kanban-col-new').append(card); counts.new++;
+        } else if (status === 40 || status === 50) {
+          $('#kanban-col-formula').append(card); counts.formula++;
+        } else if ([30,60,70,80,90].includes(status)) {
+          $('#kanban-col-lab').append(card); counts.lab++;
+        } else if ([100,110,120].includes(status)) {
+          $('#kanban-col-feedback').append(card); counts.feedback++;
+        } else {
+          $('#kanban-col-new').append(card); counts.new++;
+        }
+      });
+
+      $('#col-count-new').text(counts.new);
+      $('#col-count-formula').text(counts.formula);
+      $('#col-count-lab').text(counts.lab);
+      $('#col-count-feedback').text(counts.feedback);
     }
     
-    function createKanbanCard(req) {
-        const statusInfo = statusMap[req.status] || { label: 'Unknown', class: 'bg-secondary' };
-        const hasAlerts = req.latestRating && req.latestRating < 3;
-        
-        let badges = '';
-        if (req.formulaCount > 0) {
-            badges += `<span class="badge bg-info">v${req.latestFormulaVersion || 1}</span>`;
-        }
-        if (req.workOrderCount > 0) {
-            badges += `<span class="badge bg-warning text-dark"><i class="fa fa-flask"></i></span>`;
-        }
-        if (req.feedbackCount > 0) {
-            badges += `<span class="badge bg-success">${req.latestRating ? '★' + req.latestRating : 'FB'}</span>`;
-        }
-        if (hasAlerts) {
-            badges += `<span class="badge bg-danger"><i class="fa fa-exclamation"></i></span>`;
-        }
-        
-        return `
-            <div class="kanban-card${selectedRequestId === req.id ? ' selected' : ''}" 
-                 data-request-id="${req.id}" 
-                 onclick="selectRequest(${req.id})">
-                <div class="kanban-card-title">R-${req.id} ${req.customerName || ''}</div>
-                <div class="kanban-card-subtitle">${req.inspirationName || 'No inspiration specified'}</div>
-                <div class="kanban-card-meta">
-                    <span>${req.createdByUsername || 'Unknown'}</span>
-                    <div class="kanban-card-badges">${badges}</div>
-                </div>
-            </div>
-        `;
+        function createKanbanCard(req) {
+      const id = n(v(req, "id", "Id"));
+      const requestGuid = v(req, "requestId", "RequestId"); // GUID string
+      const customerName = v(req, "customerName", "CustomerName");
+      const inspirationName = v(req, "inspirationName", "InspirationName");
+      const createdByUsername = v(req, "createdByUsername", "CreatedByUsername");
+
+      const status = n(v(req, "status", "Status"));
+      const formulaCount = n(v(req, "formulaCount", "FormulaCount")) || 0;
+      const workOrderCount = n(v(req, "workOrderCount", "WorkOrderCount")) || 0;
+      const feedbackCount = n(v(req, "feedbackCount", "FeedbackCount")) || 0;
+      const latestRating = n(v(req, "latestRating", "LatestRating"));
+      const latestFormulaVersion = n(v(req, "latestFormulaVersion", "LatestFormulaVersion"));
+
+      const statusInfo = statusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+      const hasAlerts = latestRating != null && latestRating < 3;
+
+      let badges = '';
+      if (formulaCount > 0) {
+        badges += `<span class="badge bg-info">v${latestFormulaVersion || 1}</span>`;
+      }
+      if (workOrderCount > 0) {
+        badges += `<span class="badge bg-warning text-dark"><i class="fa fa-flask"></i></span>`;
+      }
+      if (feedbackCount > 0) {
+        badges += `<span class="badge bg-success">${latestRating ? '★' + latestRating : 'FB'}</span>`;
+      }
+      if (hasAlerts) {
+        badges += `<span class="badge bg-danger"><i class="fa fa-exclamation"></i></span>`;
+      }
+
+      return `
+        <div class="kanban-card${selectedRequestId === id ? ' selected' : ''}"
+             data-request-id="${id}" onclick="selectRequest('${requestGuid}', ${id})">
+          <div class="kanban-card-title">R-${id} ${customerName || ''}</div>
+          <div class="kanban-card-subtitle">${inspirationName || 'No inspiration specified'}</div>
+          <div class="kanban-card-meta">
+            <span>${createdByUsername || 'Unknown'}</span>
+            <div class="kanban-card-badges">${badges}</div>
+          </div>
+        </div>
+      `;
     }
     
     // Select Request and Load Details
-    function selectRequest(requestId) {
-        selectedRequestId = requestId;
+     function selectRequest(requestGuid, requestIntId) {
+    selectedRequestId = requestIntId; // for selection highlight
         
         // Update card selection UI
         $('.kanban-card').removeClass('selected');
@@ -722,7 +725,7 @@
             type: 'POST',
             headers: { 'RequestVerificationToken': antiForgeryToken },
             contentType: 'application/json',
-            data: JSON.stringify({ RequestId: requestId }),
+            data: JSON.stringify({ RequestGuid: requestGuid }),
             success: function(data) {
                 if (data.error) {
                     console.error('Error loading details:', data.error);
