@@ -713,7 +713,7 @@
         
         // Update card selection UI
         $('.kanban-card').removeClass('selected');
-        $(`.kanban-card[data-request-id="${requestId}"]`).addClass('selected');
+        $(`.kanban-card[data-request-id="${requestIntId}"]`).addClass('selected');
         
         // Show loading state
         $('#detail-placeholder').hide();
@@ -725,7 +725,10 @@
             type: 'POST',
             headers: { 'RequestVerificationToken': antiForgeryToken },
             contentType: 'application/json',
-            data: JSON.stringify({ RequestGuid: requestGuid }),
+            data: JSON.stringify({
+        RequestId: requestIntId,      // integer value
+        RequestGuid: requestGuid      // guid value
+    }),
             success: function(data) {
                 if (data.error) {
                     console.error('Error loading details:', data.error);
@@ -754,9 +757,9 @@
         updateStepper(detail);
         
         // Update info grid
-        $('#info-customer').text(detail.customerName || '-');
-        $('#info-inspiration').text(detail.inspirationName || '-');
-        $('#info-createdby').text(detail.createdByUsername || '-');
+        $('#info-customer').text(v(detail, "customerName", "CustomerName") || '-');
+        $('#info-inspiration').text(v(detail, "inspirationName", "InspirationName") || '-');
+        $('#info-createdby').text(v(detail, "createdByUsername", "CreatedByUsername") || '-');
         
         if (detail.formulas && detail.formulas.length > 0) {
             const latestFormula = detail.formulas[0];

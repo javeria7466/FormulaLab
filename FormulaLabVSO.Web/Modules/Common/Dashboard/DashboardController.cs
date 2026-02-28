@@ -190,6 +190,9 @@ public class DashboardController : Controller
     {
         try
         {
+            if (request == null)
+                return Json(new { error = "Invalid request data" });
+
             using var connection = _sqlConnections.NewByKey("Default");
             connection.Open();
 
@@ -265,16 +268,17 @@ public class DashboardController : Controller
             {
                 var latestFormulaId = detail.Formulas.First().Id;
                 detail.StockStatus = (await connection.QueryAsync<StockStatusInfo>(@"
-                    SELECT 
-                        i.IngredientName,
-                        ist.Quantity,
-                        ist.ReorderLevel,
-                        CASE WHEN ist.Quantity < ist.ReorderLevel THEN 1 ELSE 0 END as IsLow
-                    FROM FormulaLine fl
-                    INNER JOIN IngredientCodeMap icm ON fl.IngredientCodeMapId = icm.Id
-                    INNER JOIN Ingredient i ON icm.IngredientId = i.Id
-                    LEFT JOIN IngredientStock ist ON ist.IngredientId = i.Id
-                    WHERE fl.FormulaId = @FormulaId", new { FormulaId = latestFormulaId })).ToList();
+    SELECT 
+        i.IngredientName,
+        ISNULL(ist.QtyOnHand, 0) AS Quantity,
+        CAST(5.000 AS decimal(12,3)) AS ReorderLevel,
+        CASE WHEN ISNULL(ist.QtyOnHand, 0) < CAST(5.000 AS decimal(12,3)) THEN 1 ELSE 0 END AS IsLow
+    FROM FormulaLine fl
+    INNER JOIN IngredientCodeMap icm ON fl.IngredientCodeMapId = icm.CodeMapId
+    INNER JOIN Ingredient i ON icm.IngredientId = i.Id
+    LEFT JOIN IngredientStock ist ON ist.IngredientId = i.Id
+    WHERE fl.FormulaId = @FormulaId
+", new { FormulaId = latestFormulaId })).ToList();
             }
 
             return Json(detail);
@@ -340,6 +344,8 @@ public class DashboardController : Controller
     public class RequestDetailRequest
     {
         public int RequestId { get; set; }
+
+        public Guid RequestGuid { get; set; }
     }
 
     public class RequestDetailResponse
