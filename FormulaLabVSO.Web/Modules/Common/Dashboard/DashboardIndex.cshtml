@@ -742,136 +742,142 @@
         });
     }
     
-    function renderRequestDetail(detail) {
-        const statusInfo = statusMap[detail.status] || { label: 'Unknown', class: 'bg-secondary' };
-        
-        // Update header
-        $('#detail-title').text(`R-${detail.id}: ${detail.customerName || 'Unknown Customer'}`);
-        $('#detail-subtitle').text(detail.inspirationName || 'No inspiration specified');
-        $('#detail-status-badge')
-            .text(statusInfo.label)
-            .removeClass()
-            .addClass('detail-status ' + statusInfo.class);
-        
-        // Update stepper
-        updateStepper(detail);
-        
-        // Update info grid
-        $('#info-customer').text(v(detail, "customerName", "CustomerName") || '-');
-        $('#info-inspiration').text(v(detail, "inspirationName", "InspirationName") || '-');
-        $('#info-createdby').text(v(detail, "createdByUsername", "CreatedByUsername") || '-');
-        
-        if (detail.formulas && detail.formulas.length > 0) {
-            const latestFormula = detail.formulas[0];
-            $('#info-formula').html(`${latestFormula.formulaName} <span class="badge bg-info">v${latestFormula.versionNo}</span>`);
-            $('#action-open-formula').show().attr('href', `/Formula/Formula#edit/${latestFormula.id}`);
-        } else {
-            $('#info-formula').text('No formula created');
-            $('#action-open-formula').hide();
-        }
-        
-        // Stock status
-        if (detail.stockStatus && detail.stockStatus.length > 0) {
-            const lowCount = detail.stockStatus.filter(s => s.isLow).length;
-            if (lowCount > 0) {
-                $('#info-stock').html(`<span class="text-warning"><i class="fa fa-warning me-1"></i>${lowCount} Low</span>`);
-            } else {
-                $('#info-stock').html(`<span class="text-success"><i class="fa fa-check me-1"></i>OK</span>`);
-            }
-            
-            // Render stock table
-            let stockHtml = '';
-            detail.stockStatus.forEach(s => {
-                stockHtml += `
-                    <tr class="${s.isLow ? 'stock-alert-row' : 'stock-ok-row'}">
-                        <td>${s.ingredientName}</td>
-                        <td>${s.quantity || 0}</td>
-                        <td>${s.reorderLevel || 0}</td>
-                        <td>${s.isLow ? '<span class="badge bg-warning text-dark">LOW</span>' : '<span class="badge bg-success">OK</span>'}</td>
-                    </tr>
-                `;
-            });
-            $('#stock-table-body').html(stockHtml);
-            $('#stock-alerts-section').show();
-        } else {
-            $('#info-stock').text('-');
-            $('#stock-alerts-section').hide();
-        }
-        
-        // Feedback
-        if (detail.feedbacks && detail.feedbacks.length > 0) {
-            const fb = detail.feedbacks[0];
-            $('#info-feedback').html(fb.rating ? `★ ${fb.rating}/5` : 'Received');
-        } else {
-            $('#info-feedback').text('Pending');
-        }
-        
-        // Notes
-        if (detail.notesFromSales) {
-            $('#info-notes').text(detail.notesFromSales);
-            $('#notes-section').show();
-        } else {
-            $('#notes-section').hide();
-        }
-        
-        // Update action links
-        $('#action-open-request').attr('href', `/Request/Request#edit/${detail.id}`);
-        
-        // Show/hide conditional actions
-        if (detail.formulas && detail.formulas.length > 0 && detail.workOrders.length === 0) {
-            $('#action-create-workorder').show().attr('href', `/WorkOrder/WorkOrder#new`);
-        } else {
-            $('#action-create-workorder').hide();
-        }
-        
-        if (detail.status === 15 && detail.feedbacks.length === 0) {
-            $('#action-send-survey').show();
-        } else {
-            $('#action-send-survey').hide();
-        }
+        function renderRequestDetail(detail) {
+      const id = n(v(detail, "id", "Id"));
+      const status = n(v(detail, "status", "Status"));
+
+      const customerName = v(detail, "customerName", "CustomerName");
+      const inspirationName = v(detail, "inspirationName", "InspirationName");
+      const createdByUsername = v(detail, "createdByUsername", "CreatedByUsername");
+      const notesFromSales = v(detail, "notesFromSales", "NotesFromSales");
+
+      const formulas = v(detail, "formulas", "Formulas") || [];
+      const feedbacks = v(detail, "feedbacks", "Feedbacks") || [];
+      const stockStatus = v(detail, "stockStatus", "StockStatus") || [];
+      const workOrders = v(detail, "workOrders", "WorkOrders") || [];
+
+      const statusInfo = statusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+
+      // Header
+      $('#detail-title').text(`R-${id}: ${customerName || 'Unknown Customer'}`);
+      $('#detail-subtitle').text(inspirationName || 'No inspiration specified');
+      $('#detail-status-badge')
+        .text(statusInfo.label)
+        .removeClass()
+        .addClass('detail-status ' + statusInfo.class);
+
+      // Stepper
+      updateStepper(status);
+
+      // Info grid
+      $('#info-customer').text(customerName || '-');
+      $('#info-inspiration').text(inspirationName || '-');
+      $('#info-createdby').text(createdByUsername || '-');
+
+      // Latest formula
+      if (formulas.length > 0) {
+        const latestFormula = formulas[0];
+        const formulaName = v(latestFormula, "formulaName", "FormulaName") || "Formula";
+        const versionNo = n(v(latestFormula, "versionNo", "VersionNo")) || 1;
+        const formulaId = n(v(latestFormula, "id", "Id"));
+
+        $('#info-formula').html(`${formulaName} <span class="badge bg-info">v${versionNo}</span>`);
+        $('#action-open-formula').show().attr('href', `/Formula/Formula#edit/${formulaId}`);
+      } else {
+        $('#info-formula').text('No formula created');
+        $('#action-open-formula').hide();
+      }
+
+      // Stock status
+      if (stockStatus.length > 0) {
+        const lowCount = stockStatus.filter(s => !!v(s, "isLow", "IsLow")).length;
+        $('#info-stock').html(
+          lowCount > 0
+            ? `<span class="text-warning"><i class="fa fa-warning me-1"></i>${lowCount} Low</span>`
+            : `<span class="text-success"><i class="fa fa-check me-1"></i>OK</span>`
+        );
+
+        let stockHtml = '';
+        stockStatus.forEach(s => {
+          const ingredientName = v(s, "ingredientName", "IngredientName") || "-";
+          const qty = n(v(s, "quantity", "Quantity")) || 0;
+          const reorder = n(v(s, "reorderLevel", "ReorderLevel")) || 0;
+          const isLow = !!v(s, "isLow", "IsLow");
+
+          stockHtml += `
+            <tr class="${isLow ? 'stock-alert-row' : 'stock-ok-row'}">
+              <td>${ingredientName}</td>
+              <td>${qty}</td>
+              <td>${reorder}</td>
+              <td>${isLow ? '<span class="badge bg-warning text-dark">LOW</span>' : '<span class="badge bg-success">OK</span>'}</td>
+            </tr>`;
+        });
+
+        $('#stock-table-body').html(stockHtml);
+        $('#stock-alerts-section').show();
+      } else {
+        $('#info-stock').text('-');
+        $('#stock-alerts-section').hide();
+      }
+
+      // Feedback
+      if (feedbacks.length > 0) {
+        const fb = feedbacks[0];
+        const rating = n(v(fb, "rating", "Rating"));
+        $('#info-feedback').html(rating != null ? `★ ${rating}/5` : 'Received');
+      } else {
+        $('#info-feedback').text('Pending');
+      }
+
+      // Notes
+      if (notesFromSales) {
+        $('#info-notes').text(notesFromSales);
+        $('#notes-section').show();
+      } else {
+        $('#notes-section').hide();
+      }
+
+      // Actions
+      $('#action-open-request').attr('href', `/Request/Request#edit/${id}`);
+
+      if (formulas.length > 0 && workOrders.length === 0) {
+        $('#action-create-workorder').show().attr('href', `/WorkOrder/WorkOrder#new`);
+      } else {
+        $('#action-create-workorder').hide();
+      }
+
+      // NOTE: your old check used "15" which isn't a status in your map.
+      // If you mean "Survey Sent" (100) and no feedback yet:
+      if (status === 100 && feedbacks.length === 0) $('#action-send-survey').show();
+      else $('#action-send-survey').hide();
     }
     
-    function updateStepper(detail) {
-        // Reset all steps
-        $('.step').removeClass('completed active warning pending').addClass('pending');
-        
-        // Step 1: Request - always completed if we have a request
-        $('#step-request').removeClass('pending').addClass('completed');
-        
-        // Step 2: Formula
-        if (detail.formulas && detail.formulas.length > 0) {
-            $('#step-formula').removeClass('pending').addClass('completed');
-        } else if (detail.status >= 5) {
-            $('#step-formula').removeClass('pending').addClass('active');
-        }
-        
-        // Step 3: Stock Check
-        if (detail.stockStatus && detail.stockStatus.length > 0) {
-            const hasLowStock = detail.stockStatus.some(s => s.isLow);
-            if (hasLowStock) {
-                $('#step-stock').removeClass('pending').addClass('warning');
-            } else {
-                $('#step-stock').removeClass('pending').addClass('completed');
-            }
-        } else if (detail.formulas && detail.formulas.length > 0) {
-            $('#step-stock').removeClass('pending').addClass('active');
-        }
-        
-        // Step 4: Lab Work Order
-        if (detail.workOrders && detail.workOrders.length > 0) {
-            const hasCompleted = detail.workOrders.some(w => w.status === 15);
-            if (hasCompleted) {
-                $('#step-lab').removeClass('pending').addClass('completed');
-            } else {
-                $('#step-lab').removeClass('pending').addClass('active');
-            }
-        }
-        
-        // Step 5: Feedback
-        if (detail.feedbacks && detail.feedbacks.length > 0) {
-            $('#step-feedback').removeClass('pending').addClass('completed');
-        } else if (detail.status === 15) {
-            $('#step-feedback').removeClass('pending').addClass('active');
-        }
+          function updateStepper(status) {
+      $('.step').removeClass('completed active warning pending').addClass('pending');
+
+      if (status == null || isNaN(status)) {
+        $('#step-request').removeClass('pending').addClass('active');
+        return;
+      }
+
+      // Request
+      if (status === 10) $('#step-request').removeClass('pending').addClass('active');
+      else if (status > 10) $('#step-request').removeClass('pending').addClass('completed');
+
+      // Formula
+      if ([40, 50].includes(status)) $('#step-formula').removeClass('pending').addClass('active');
+      else if (status > 50) $('#step-formula').removeClass('pending').addClass('completed');
+
+      // Stock
+      if ([60, 70].includes(status)) $('#step-stock').removeClass('pending').addClass('active');
+      else if (status > 70) $('#step-stock').removeClass('pending').addClass('completed');
+
+      // Lab
+      if ([80, 90].includes(status)) $('#step-lab').removeClass('pending').addClass('active');
+      else if (status > 90) $('#step-lab').removeClass('pending').addClass('completed');
+
+      // Feedback
+      if ([100, 110, 120].includes(status)) $('#step-feedback').removeClass('pending').addClass('active');
+      else if (status >= 130) $('#step-feedback').removeClass('pending').addClass('completed');
     }
 </script>
