@@ -641,25 +641,28 @@
         requests.forEach(function(req) {
             const card = createKanbanCard(req);
 
-            // Determine column based on request status (using new RequestStatus enum values)
-            if (req.status === 10 || req.status === 20 || req.status === 30) {
-                // Draft, Submitted, or In Progress (not yet at formula stage)
+            // Kanban column assignment based on status
+            if (req.status === 10 || req.status === 20) {
+                // Draft or Submitted
                 $('#kanban-col-new').append(card);
                 counts.new++;
             } else if (req.status === 40 || req.status === 50) {
                 // Awaiting Formula or Formula Submitted
                 $('#kanban-col-formula').append(card);
                 counts.formula++;
-            } else if (req.status === 60 || req.status === 70 || req.status === 80 || req.status === 90) {
-                // Pending Ingredients, Ready For Lab, Lab Work In Progress, or Internal QC
+            } else if (req.status === 30 || req.status === 60 || req.status === 70 || req.status === 80 || req.status === 90) {
+                // In Progress, Pending Ingredients, Ready For Lab, Lab Work In Progress, Internal QC
                 $('#kanban-col-lab').append(card);
                 counts.lab++;
             } else if (req.status === 100 || req.status === 110 || req.status === 120) {
-                // Survey Sent, Feedback Received, or Rework Required
+                // Survey Sent, Feedback Received, Rework Required
                 $('#kanban-col-feedback').append(card);
                 counts.feedback++;
+            } else {
+                // Fallback: show in New if status is not handled
+                $('#kanban-col-new').append(card);
+                counts.new++;
             }
-            // Note: Completed (130), Cancelled (140), and Rejected (150) are not shown in kanban
         });
 
         // Update column counts
