@@ -1,15 +1,20 @@
 namespace FormulaLabVSO.Modules.WorkOrder.WorkOrder;
 
-public enum WorkOrderStatus
-{
-    [Description("Created")]
-    Created = 1,
+[EnumKey("WorkOrder.WorkOrderStatus")]
+    public enum WorkOrderStatus
+    {
+        [Description("Draft")]
+        Draft = 10,
 
-    [Description("InProgress")]
-    InProgress = 5,
+        [Description("Assigned")]
+        Assigned = 20,
 
-    [Description("SampleReady")]
-    ApproSampleReadyved = 15,
+        [Description("In Progress")]
+        InProgress = 30,
 
+        [Description("Completed")]
+        Completed = 40,
 
-}
+        [Description("Cancelled")]
+        Cancelled = 50
+    }

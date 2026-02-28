@@ -1,8 +1,10 @@
 ﻿import { registerEnum } from "@serenity-is/corelib";
 
 export enum WorkOrderStatus {
-    Created = 1,
-    InProgress = 5,
-    ApproSampleReadyved = 15
+    Draft = 10,
+    Assigned = 20,
+    InProgress = 30,
+    Completed = 40,
+    Cancelled = 50
 }
-registerEnum(WorkOrderStatus, 'FormulaLabVSO.Modules.WorkOrder.WorkOrder.WorkOrderStatus');
+registerEnum(WorkOrderStatus, 'FormulaLabVSO.Modules.WorkOrder.WorkOrder.WorkOrderStatus', 'WorkOrder.WorkOrderStatus');
