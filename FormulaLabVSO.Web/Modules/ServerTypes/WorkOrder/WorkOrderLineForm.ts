@@ -1,9 +1,9 @@
-﻿import { DateEditor, DecimalEditor, initFormType, IntegerEditor, LookupEditor, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
+﻿import { DateEditor, DecimalEditor, initFormType, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
 
 export interface WorkOrderLineForm {
-    WorkOrderId: IntegerEditor;
-    FormulaLineId: ServiceLookupEditor;
-    IngredientCodeMapId: ServiceLookupEditor;
+    WorkOrderId: LookupEditor;
+    FormulaLineId: LookupEditor;
+    IngredientCodeMapId: LookupEditor;
     QtyMlScaled: DecimalEditor;
     StockIdUsed: StringEditor;
     PouredByUserId: LookupEditor;
@@ -21,22 +21,20 @@ export class WorkOrderLineForm extends PrefixedContext {
         if (!WorkOrderLineForm.init) {
             WorkOrderLineForm.init = true;
 
-            var w0 = IntegerEditor;
-            var w1 = ServiceLookupEditor;
-            var w2 = DecimalEditor;
-            var w3 = StringEditor;
-            var w4 = LookupEditor;
-            var w5 = DateEditor;
+            var w0 = LookupEditor;
+            var w1 = DecimalEditor;
+            var w2 = StringEditor;
+            var w3 = DateEditor;
 
             initFormType(WorkOrderLineForm, [
                 'WorkOrderId', w0,
-                'FormulaLineId', w1,
-                'IngredientCodeMapId', w1,
-                'QtyMlScaled', w2,
-                'StockIdUsed', w3,
-                'PouredByUserId', w4,
-                'PouredOn', w5,
-                'WorkOrderStatus', w3
+                'FormulaLineId', w0,
+                'IngredientCodeMapId', w0,
+                'QtyMlScaled', w1,
+                'StockIdUsed', w2,
+                'PouredByUserId', w0,
+                'PouredOn', w3,
+                'WorkOrderStatus', w2
             ]);
         }
     }

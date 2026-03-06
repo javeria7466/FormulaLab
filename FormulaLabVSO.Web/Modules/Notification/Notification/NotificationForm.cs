@@ -1,49 +1,56 @@
+using FormulaLabVSO.Administration;
+using FormulaLabVSO.Modules.Notification.Notification;
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.Notification.Forms;
 
 [FormScript("Notification.Notification")]
 [BasedOnRow(typeof(NotificationRow), CheckNames = true)]
 public class NotificationForm
 {
-    // ========================
-    // EVENT INFORMATION
-    // ========================
+
+
+    [Tab("Event")]
+
     [Category("Event Information")]
     [HalfWidth, Required]
     public string EventType { get; set; }
 
     [HalfWidth, Required]
-    public int RequestId { get; set; }
+    public int? RequestId { get; set; }
 
 
-    // ========================
-    // RECIPIENT DETAILS
-    // ========================
+
+
+    [Tab("Recipient")]
+
     [Category("Recipient Details")]
-    [HalfWidth, Required]
-    public int ToUserId { get; set; }
+    [HalfWidth, Required, LookupEditor(typeof(UserRow))]
+    public int? ToUserId { get; set; }
 
     [HalfWidth]
     public string Channel { get; set; }
 
 
-    // ========================
-    // MESSAGE
-    // ========================
-    [Category("Message")]
+
+
+    [Tab("Message")]
+
+    [Category("Message Content")]
     [FullWidth]
     [TextAreaEditor(Rows = 4)]
     public string Message { get; set; }
 
 
-    // ========================
-    // DELIVERY STATUS
-    // ========================
+
+
+    [Tab("Delivery")]
+
     [Category("Delivery Status")]
     [HalfWidth]
     public string Status { get; set; }
 
     [HalfWidth]
-    public DateTime SentOn { get; set; }
-
-
+    public DateTime? SentOn { get; set; }
 }

@@ -1,50 +1,55 @@
+using FormulaLabVSO.Administration;
+using FormulaLabVSO.Formula;
+using FormulaLabVSO.Ingredient;
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.WorkOrder.Forms;
 
 [FormScript("WorkOrder.WorkOrderLine")]
 [BasedOnRow(typeof(WorkOrderLineRow), CheckNames = true)]
 public class WorkOrderLineForm
-{ // ========================
-    // WORK ORDER LINE IDENTIFICATION
-    // ========================
+{
+    // =====================================
+    // TAB 1 — IDENTIFICATION
+    // =====================================
+
+    [Tab("Identification")]
+
     [Category("Work Order Line Info")]
+    [HalfWidth, LookupEditor(typeof(WorkOrderRow))]
+    public int? WorkOrderId { get; set; }
+
+    [HalfWidth, LookupEditor(typeof(FormulaLineRow))]
+    public int? FormulaLineId { get; set; }
+
+    [HalfWidth, LookupEditor(typeof(IngredientCodeMapRow))]
+    public int? IngredientCodeMapId { get; set; }
 
 
-    [HalfWidth]
-
-    public int WorkOrderId { get; set; }
-
-    [HalfWidth]
-
-    public int FormulaLineId { get; set; }
-
-    [HalfWidth]
-
-    public int IngredientCodeMapId { get; set; }
 
 
-    // ========================
-    // QUANTITY & STOCK
-    // ========================
+    [Tab("Quantity & Stock")]
+
     [Category("Quantity & Stock")]
-    [HalfWidth]
-    public decimal QtyMlScaled { get; set; }
+    [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
+    public decimal? QtyMlScaled { get; set; }
 
     [HalfWidth]
     public string StockIdUsed { get; set; }
 
 
-    // ========================
-    // POURING & STATUS
-    // ========================
+
+    [Tab("Pouring & Status")]
+
     [Category("Pouring Info")]
-    [HalfWidth]
-    // Optional: select user
-    public int PouredByUserId { get; set; }
+    [HalfWidth, LookupEditor(typeof(UserRow))]
+    public int? PouredByUserId { get; set; }
 
     [HalfWidth]
-    public DateTime PouredOn { get; set; }
+    public DateTime? PouredOn { get; set; }
 
     [HalfWidth]
-    // [EnumEditor] // Optional if WorkOrderStatus is an enum
+
     public string WorkOrderStatus { get; set; }
 }

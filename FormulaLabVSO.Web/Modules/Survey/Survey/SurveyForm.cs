@@ -1,44 +1,51 @@
+
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.Survey.Forms;
 
 [FormScript("Survey.Survey")]
 [BasedOnRow(typeof(SurveyRow), CheckNames = true)]
 public class SurveyForm
 {
+    // =====================================
+    // TAB 1 — GENERAL
+    // =====================================
 
-    [Category("Survey Info")]
+    [Tab("General")]
+
+    [Category("Survey Information")]
     [HalfWidth]
-
-    public int RequestId { get; set; }
+    public int? RequestId { get; set; }
 
     [HalfWidth]
+    public int? FormulaId { get; set; }
 
-    public int FormulaId { get; set; }
 
+    // =====================================
+    // TAB 2 — COMMUNICATION
+    // =====================================
 
-    // ========================
-    // ACCESS & NOTES
-    // ========================
+    [Tab("Communication")]
+
     [Category("Access & Notes")]
-    //[FullWidth]
-    //public string SurveyUrlToken { get; set; }
-
     [FullWidth]
     [TextAreaEditor(Rows = 4)]
     public string NotesToDisclose { get; set; }
 
 
-    // ========================
-    // STATUS & TRACKING
-    // ========================
+    // =====================================
+    // TAB 3 — TRACKING
+    // =====================================
+
+    [Tab("Tracking")]
+
     [Category("Status & Tracking")]
     [HalfWidth]
-    // [EnumEditor] // Uncomment if Status is an enum
+    // Use EnumEditor if Status is mapped to enum in Row
     public string Status { get; set; }
 
     [HalfWidth]
-    public DateTime SentOn { get; set; }
-
-    //[HalfWidth]
-    //public int CreatedByUserId { get; set; }
-
+    public DateTime? SentOn { get; set; }
 }
+

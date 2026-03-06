@@ -1,3 +1,7 @@
+
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.Formula.Forms;
 
 [FormScript("Formula.Formula")]
@@ -5,29 +9,27 @@ namespace FormulaLabVSO.Formula.Forms;
 public class FormulaForm
 {
 
-    // ========================
-    // FORMULA IDENTIFICATION
-    // ========================
-    [Category("Formula Info")]
+
+    [Tab("General")]
+
+    [Category("Formula Information")]
     [HalfWidth]
-    public int RequestId { get; set; }
+    public int? RequestId { get; set; }
 
     [HalfWidth]
-    public int VersionNo { get; set; }
+    public int? VersionNo { get; set; }
 
     [HalfWidth]
     public string FormulaName { get; set; }
 
 
-    // ========================
-    // STATUS & TRACKING
-    // ========================
+
+
+    [Tab("Workflow")]
+
     [Category("Status & Tracking")]
-    //[HalfWidth]
-    //public int CreatedByUserId { get; set; }
-
     [HalfWidth]
-    // [EnumEditor] // Uncomment if Status is an enum
-    public string Status { get; set; }
 
+    public string Status { get; set; }
 }
+

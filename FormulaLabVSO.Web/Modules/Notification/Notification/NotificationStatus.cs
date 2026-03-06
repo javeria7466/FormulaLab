@@ -11,7 +11,12 @@ public enum NotificationStatus
     [Description("Failed")]
     Failed = 3,
 
-
-
-
 }
+
+//public enum NotificationStatus
+//{
+//    Queued,
+//    Sent,
+//    Failed
+
+//}

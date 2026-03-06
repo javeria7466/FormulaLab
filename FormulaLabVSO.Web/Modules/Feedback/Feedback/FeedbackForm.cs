@@ -1,3 +1,6 @@
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.Feedback.Forms;
 
 [FormScript("Feedback.Feedback")]
@@ -5,22 +8,20 @@ namespace FormulaLabVSO.Feedback.Forms;
 public class FeedbackForm
 {
 
-    // FEEDBACK IDENTIFICATION
 
-    [Category("Feedback Info")]
+    [Tab("General")]
 
+    [Category("Reference Information")]
+    [HalfWidth]
+    public int? SurveyId { get; set; }
 
     [HalfWidth]
-    public int SurveyId { get; set; }
-
-    [HalfWidth]
-
-    public int RequestId { get; set; }
+    public int? RequestId { get; set; }
 
 
-    // ========================
-    // FEEDBACK DETAILS
-    // ========================
+
+    [Tab("Feedback")]
+
     [Category("Feedback Details")]
     [HalfWidth]
     public string FeedbackType { get; set; }
@@ -29,11 +30,15 @@ public class FeedbackForm
     [TextAreaEditor(Rows = 4)]
     public string FeedbackText { get; set; }
 
+
+
+
+    [Tab("Media & Rating")]
+
+    [Category("Attachments & Evaluation")]
     [FullWidth]
     public string AudioUrl { get; set; }
 
     [HalfWidth]
-    public int Rating { get; set; }
-
-
+    public int? Rating { get; set; }
 }

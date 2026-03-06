@@ -1,46 +1,48 @@
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.Ingredient.Forms;
 
 [FormScript("Ingredient.IngredientStock")]
 [BasedOnRow(typeof(IngredientStockRow), CheckNames = true)]
 public class IngredientStockForm
 {
+   
 
-    // INGREDIENT & IDENTIFICATION
-    // ========================
-    [Category("Ingredient Info")]
-    [HalfWidth]
-    // [LookupEditor(typeof(IngredientRow))] // Optional: use dropdown to select ingredient
-    public int IngredientId { get; set; }
+    [Tab("Ingredient Info")]
 
-    //[HalfWidth]
-    //public string Barcode { get; set; }
+    [Category("Identification")]
+    [HalfWidth, LookupEditor(typeof(IngredientRow))]
+    public int? IngredientId { get; set; }
 
     [HalfWidth]
     public string Location { get; set; }
 
+    //[HalfWidth]
+    //public string Barcode { get; set; } // Optional if needed
 
-    // ========================
-    // QUANTITY & COST
-    // ========================
-    [Category("Quantity & Cost")]
-    [HalfWidth]
-    public decimal QtyOnHand { get; set; }
+
+
+    [Tab("Quantity & Cost")]
+
+    [Category("Stock Details")]
+    [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
+    public decimal? QtyOnHand { get; set; }
 
     [HalfWidth]
     public string UoM { get; set; }
 
+    [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
+    public decimal? RealCostPerKg { get; set; }
+
+    [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
+    public decimal? InternalCostPerKg { get; set; }
+
+
+
+    [Tab("Dates")]
+
+    [Category("Expiry Info")]
     [HalfWidth]
-    public decimal RealCostPerKg { get; set; }
-
-    [HalfWidth]
-    public decimal InternalCostPerKg { get; set; }
-
-
-    // ========================
-    // DATES
-    // ========================
-    [Category("Dates")]
-    [HalfWidth]
-    public DateTime ExpiryDate { get; set; }
-
+    public DateTime? ExpiryDate { get; set; }
 }

@@ -1,7 +1,7 @@
-﻿import { BooleanEditor, initFormType, PrefixedContext, ServiceLookupEditor } from "@serenity-is/corelib";
+﻿import { BooleanEditor, initFormType, LookupEditor, PrefixedContext } from "@serenity-is/corelib";
 
 export interface IngredientCodeMapForm {
-    IngredientId: ServiceLookupEditor;
+    IngredientId: LookupEditor;
     IsActive: BooleanEditor;
 }
 
@@ -15,7 +15,7 @@ export class IngredientCodeMapForm extends PrefixedContext {
         if (!IngredientCodeMapForm.init) {
             IngredientCodeMapForm.init = true;
 
-            var w0 = ServiceLookupEditor;
+            var w0 = LookupEditor;
             var w1 = BooleanEditor;
 
             initFormType(IngredientCodeMapForm, [

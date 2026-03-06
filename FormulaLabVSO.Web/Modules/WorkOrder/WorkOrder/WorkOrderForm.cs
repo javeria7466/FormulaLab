@@ -1,38 +1,42 @@
+using FormulaLabVSO.Administration;
+using Serenity.ComponentModel;
+using System;
+
 namespace FormulaLabVSO.WorkOrder.Forms;
 
 [FormScript("WorkOrder.WorkOrder")]
 [BasedOnRow(typeof(WorkOrderRow), CheckNames = true)]
 public class WorkOrderForm
 {
+
+
+    [Tab("General")]
+
     [Category("Work Order Info")]
+    [HalfWidth]
+    public int? RequestId { get; set; }
 
     [HalfWidth]
-
-    public int RequestId { get; set; }
-
-    [HalfWidth]
-
-    public int FormulaId { get; set; }
+    public int? FormulaId { get; set; }
 
 
-    // ========================
-    // VOLUME & ASSIGNMENT
-    // ========================
+
+    [Tab("Volume & Assignment")]
+
     [Category("Volume & Assignment")]
-    [HalfWidth]
-    public decimal RequestedVolumeMl { get; set; }
+    [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
+    public decimal? RequestedVolumeMl { get; set; }
 
-    [HalfWidth]
+    [HalfWidth, LookupEditor(typeof(UserRow))]
+    public int? AssignedToUserId { get; set; }
 
-    public int AssignedToUserId { get; set; }
 
 
-    // ========================
-    // STATUS TRACKING
-    // ========================
+
+    [Tab("Status")]
+
     [Category("Status Tracking")]
     [HalfWidth]
-    // [EnumEditor] // Uncomment if Status is an enum
-    public string Status { get; set; }
 
+    public string Status { get; set; }
 }

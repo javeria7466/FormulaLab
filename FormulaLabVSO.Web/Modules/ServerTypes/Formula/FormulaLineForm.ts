@@ -4,8 +4,8 @@ export interface FormulaLineForm {
     FormulaId: ServiceLookupEditor;
     IngredientCodeMapId: ServiceLookupEditor;
     QtyFor100ml: DecimalEditor;
-    NoteType: StringEditor;
     LineOrder: IntegerEditor;
+    NoteType: StringEditor;
 }
 
 export class FormulaLineForm extends PrefixedContext {
@@ -20,15 +20,15 @@ export class FormulaLineForm extends PrefixedContext {
 
             var w0 = ServiceLookupEditor;
             var w1 = DecimalEditor;
-            var w2 = StringEditor;
-            var w3 = IntegerEditor;
+            var w2 = IntegerEditor;
+            var w3 = StringEditor;
 
             initFormType(FormulaLineForm, [
                 'FormulaId', w0,
                 'IngredientCodeMapId', w0,
                 'QtyFor100ml', w1,
-                'NoteType', w2,
-                'LineOrder', w3
+                'LineOrder', w2,
+                'NoteType', w3
             ]);
         }
     }

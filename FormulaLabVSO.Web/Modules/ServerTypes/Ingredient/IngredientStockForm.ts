@@ -1,7 +1,7 @@
-﻿import { DateEditor, DecimalEditor, initFormType, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
+﻿import { DateEditor, DecimalEditor, initFormType, LookupEditor, PrefixedContext, StringEditor } from "@serenity-is/corelib";
 
 export interface IngredientStockForm {
-    IngredientId: ServiceLookupEditor;
+    IngredientId: LookupEditor;
     Location: StringEditor;
     QtyOnHand: DecimalEditor;
     UoM: StringEditor;
@@ -20,7 +20,7 @@ export class IngredientStockForm extends PrefixedContext {
         if (!IngredientStockForm.init) {
             IngredientStockForm.init = true;
 
-            var w0 = ServiceLookupEditor;
+            var w0 = LookupEditor;
             var w1 = StringEditor;
             var w2 = DecimalEditor;
             var w3 = DateEditor;
