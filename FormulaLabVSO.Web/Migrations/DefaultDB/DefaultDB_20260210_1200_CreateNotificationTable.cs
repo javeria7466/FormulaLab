@@ -13,7 +13,6 @@ public class DefaultDB_20260210_1200_CreateNotificationTable : Migration
             .WithColumn("Id").AsInt32().Identity().PrimaryKey()
 
 
-
         // PUBLIC GUID (shown as NotificationId)
         .WithColumn("NotificationId").AsGuid().NotNullable()
             .WithDefault(SystemMethods.NewGuid)
@@ -23,8 +22,12 @@ public class DefaultDB_20260210_1200_CreateNotificationTable : Migration
         .WithColumn("Channel").AsString(20).NotNullable()
             .WithDefaultValue("InApp")
         .WithColumn("Message").AsString(int.MaxValue).NotNullable()
-        .WithColumn("Status").AsString(20).NotNullable()
-            .WithDefaultValue("Queued")
+            //.WithColumn("Status").AsString(20).NotNullable() // Changed back to string
+            //   .WithDefaultValue("Queued") // Optional default
+
+            .WithColumn("Status").AsInt32().NotNullable().WithDefaultValue(1) // Default Draft
+
+
         .WithColumn("SentOn").AsDateTime().Nullable()
         .WithColumn("CreatedOn").AsDateTime().NotNullable()
             .WithDefault(SystemMethods.CurrentUTCDateTime);

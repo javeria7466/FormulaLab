@@ -50,6 +50,14 @@ namespace FormulaLabVSO.Migrations.DefaultDB
             public const int Cancelled = 50;
         }
 
+        //private static class NotificationStatus
+        //{
+        //    public const int Queued = 1;
+        //    public const int Sent = 2;
+        //    public const int Failed = 3;
+
+        //}
+
         public override void Up()
         {
             // If your environment uses different UserIds, update these constants:
@@ -786,6 +794,10 @@ END
 ");
         }
 
+
+
+
+        //====================================================================
         private void SeedNotifications(
             int userSales,
             int userManager,
@@ -794,7 +806,12 @@ END
             int userLab,
             int userQc)
         {
-            // Notifications (stable IDs 8001..8020)
+            // Define status ID constants
+            const int STATUS_QUEUED = 1;
+            const int STATUS_SENT = 2;
+            const int STATUS_FAILED = 3;
+            const int STATUS_READ = 4;
+
             Execute.Sql($@"
 IF NOT EXISTS (SELECT 1 FROM [Notification] WHERE [Id] IN (8001,8002,8003,8004,8005,8006,8007,8008,8009,8010,8011,8012,8013,8014,8015,8016,8017,8018,8019,8020))
 BEGIN
@@ -809,94 +826,93 @@ BEGIN
         [ToUserId],
         [Channel],
         [Message],
-        [Status],
+        [Status],  -- This is now StatusId (int)
         [SentOn],
         [CreatedOn]
     )
     VALUES
       -- Submitted -> manager (queued)
       (8001,'99999999-0000-0000-0000-000000008001','RequestSubmitted',1002,{userManager},'InApp',
-       'New request submitted. Please assign perfumer.','Queued',NULL,DATEADD(minute,-30,GETUTCDATE())),
+       'New request submitted. Please assign perfumer.',{STATUS_QUEUED},NULL,DATEADD(minute,-30,GETUTCDATE())),
 
       -- AwaitingFormula -> perfumer (sent)
       (8002,'99999999-0000-0000-0000-000000008002','AwaitingFormula',1004,{userPerfumer},'InApp',
-       'Request awaiting formula. Please start formulation.','Sent',DATEADD(hour,-6,GETUTCDATE()),DATEADD(hour,-6,GETUTCDATE())),
+       'Request awaiting formula. Please start formulation.',{STATUS_SENT},DATEADD(hour,-6,GETUTCDATE()),DATEADD(hour,-6,GETUTCDATE())),
 
       -- PendingIngredients -> inventory (sent)
       (8003,'99999999-0000-0000-0000-000000008003','StockLow',1006,{userInventory},'InApp',
-       'Stock low / missing ingredients (IC-002 / IC-019). Please replenish.','Sent',DATEADD(hour,-12,GETUTCDATE()),DATEADD(hour,-12,GETUTCDATE())),
+       'Stock low / missing ingredients (IC-002 / IC-019). Please replenish.',{STATUS_SENT},DATEADD(hour,-12,GETUTCDATE()),DATEADD(hour,-12,GETUTCDATE())),
 
       -- PendingIngredients -> sales (sent)
       (8004,'99999999-0000-0000-0000-000000008004','RequestBlocked',1006,{userSales},'InApp',
-       'Request blocked: pending ingredients (stock low).','Sent',DATEADD(hour,-12,GETUTCDATE()),DATEADD(hour,-12,GETUTCDATE())),
+       'Request blocked: pending ingredients (stock low).',{STATUS_SENT},DATEADD(hour,-12,GETUTCDATE()),DATEADD(hour,-12,GETUTCDATE())),
 
       -- ReadyForLab -> lab tech (sent)
       (8005,'99999999-0000-0000-0000-000000008005','ReadyForLab',1007,{userLab},'InApp',
-       'Ready for lab. Please execute work order WO-7001.','Sent',DATEADD(hour,-18,GETUTCDATE()),DATEADD(hour,-18,GETUTCDATE())),
+       'Ready for lab. Please execute work order WO-7001.',{STATUS_SENT},DATEADD(hour,-18,GETUTCDATE()),DATEADD(hour,-18,GETUTCDATE())),
 
       -- LabWorkInProgress -> manager (sent)
       (8006,'99999999-0000-0000-0000-000000008006','LabStarted',1008,{userManager},'InApp',
-       'Lab work started by technician (WO-7002).','Sent',DATEADD(hour,-16,GETUTCDATE()),DATEADD(hour,-16,GETUTCDATE())),
+       'Lab work started by technician (WO-7002).',{STATUS_SENT},DATEADD(hour,-16,GETUTCDATE()),DATEADD(hour,-16,GETUTCDATE())),
 
       -- InternalQC -> QC (queued)
       (8007,'99999999-0000-0000-0000-000000008007','InternalQC',1009,{userQc},'InApp',
-       'Internal QC required before sending to client.','Queued',NULL,DATEADD(hour,-10,GETUTCDATE())),
+       'Internal QC required before sending to client.',{STATUS_QUEUED},NULL,DATEADD(hour,-10,GETUTCDATE())),
 
       -- SurveySent -> sales (sent)
       (8008,'99999999-0000-0000-0000-000000008008','SurveySent',1010,{userSales},'InApp',
-       'Survey sent to client. Awaiting feedback.','Sent',DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
+       'Survey sent to client. Awaiting feedback.',{STATUS_SENT},DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
 
       -- FeedbackReceived -> sales (sent)
       (8009,'99999999-0000-0000-0000-000000008009','FeedbackReceived',1011,{userSales},'InApp',
-       'Feedback received from client.','Sent',DATEADD(hour,-20,GETUTCDATE()),DATEADD(hour,-20,GETUTCDATE())),
+       'Feedback received from client.',{STATUS_SENT},DATEADD(hour,-20,GETUTCDATE()),DATEADD(hour,-20,GETUTCDATE())),
 
       -- ReworkRequired -> perfumer (sent)
       (8010,'99999999-0000-0000-0000-000000008010','ReworkRequired',1012,{userPerfumer},'InApp',
-       'Client feedback poor. Rework required (new formula version).','Sent',DATEADD(hour,-19,GETUTCDATE()),DATEADD(hour,-19,GETUTCDATE())),
+       'Client feedback poor. Rework required (new formula version).',{STATUS_SENT},DATEADD(hour,-19,GETUTCDATE()),DATEADD(hour,-19,GETUTCDATE())),
 
       -- Stock expiry alert -> inventory
       (8011,'99999999-0000-0000-0000-000000008011','StockExpiry',1006,{userInventory},'InApp',
-       'Expiry alert: IC-001 batch B-1004 expiring within 7 days.','Sent',DATEADD(hour,-5,GETUTCDATE()),DATEADD(hour,-5,GETUTCDATE())),
+       'Expiry alert: IC-001 batch B-1004 expiring within 7 days.',{STATUS_SENT},DATEADD(hour,-5,GETUTCDATE()),DATEADD(hour,-5,GETUTCDATE())),
 
       -- Work order assigned -> lab
       (8012,'99999999-0000-0000-0000-000000008012','WorkOrderAssigned',1007,{userLab},'InApp',
-       'Work order assigned to you: WO-7001 (OSN Fresh Citrus).','Sent',DATEADD(hour,-18,GETUTCDATE()),DATEADD(hour,-18,GETUTCDATE())),
+       'Work order assigned to you: WO-7001 (OSN Fresh Citrus).',{STATUS_SENT},DATEADD(hour,-18,GETUTCDATE()),DATEADD(hour,-18,GETUTCDATE())),
 
       -- Work order in progress -> sales (visibility)
       (8013,'99999999-0000-0000-0000-000000008013','WorkOrderInProgress',1008,{userSales},'InApp',
-       'Lab started mixing for Etisalat request (WO-7002).','Sent',DATEADD(hour,-16,GETUTCDATE()),DATEADD(hour,-16,GETUTCDATE())),
+       'Lab started mixing for Etisalat request (WO-7002).',{STATUS_SENT},DATEADD(hour,-16,GETUTCDATE()),DATEADD(hour,-16,GETUTCDATE())),
 
       -- QC complete -> manager (example queued)
       (8014,'99999999-0000-0000-0000-000000008014','QCCompleted',1009,{userManager},'InApp',
-       'QC completed for ADNOC request. Ready to send to client.','Queued',NULL,DATEADD(hour,-1,GETUTCDATE())),
+       'QC completed for ADNOC request. Ready to send to client.',{STATUS_QUEUED},NULL,DATEADD(hour,-1,GETUTCDATE())),
 
       -- Cancelled / Rejected visibility
       (8015,'99999999-0000-0000-0000-000000008015','RequestCancelled',1014,{userManager},'InApp',
-       'Careem request cancelled by customer.','Sent',DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
+       'Careem request cancelled by customer.',{STATUS_SENT},DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
       (8016,'99999999-0000-0000-0000-000000008016','RequestRejected',1015,{userManager},'InApp',
-       'Noon Food request rejected due to brief/budget change.','Sent',DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
+       'Noon Food request rejected due to brief/budget change.',{STATUS_SENT},DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE())),
 
       -- Perfumer assignment (example)
       (8017,'99999999-0000-0000-0000-000000008017','PerfumerAssigned',1002,{userPerfumer},'InApp',
-       'You have been assigned to GulfCo request. Please start formulation.','Queued',NULL,DATEADD(minute,-25,GETUTCDATE())),
+       'You have been assigned to GulfCo request. Please start formulation.',{STATUS_QUEUED},NULL,DATEADD(minute,-25,GETUTCDATE())),
 
       -- Inventory replenished (example)
       (8018,'99999999-0000-0000-0000-000000008018','StockReplenished',1006,{userSales},'InApp',
-       'Inventory updated stock for blocked request (IC-002 / IC-019). Please resume workflow.','Queued',NULL,DATEADD(minute,-10,GETUTCDATE())),
+       'Inventory updated stock for blocked request (IC-002 / IC-019). Please resume workflow.',{STATUS_QUEUED},NULL,DATEADD(minute,-10,GETUTCDATE())),
 
       -- New submitted request (1016) -> manager
       (8019,'99999999-0000-0000-0000-000000008019','RequestSubmitted',1016,{userManager},'InApp',
-       'New request submitted (Al Maya). Please assign perfumer.','Queued',NULL,DATEADD(minute,-5,GETUTCDATE())),
+       'New request submitted (Al Maya). Please assign perfumer.',{STATUS_QUEUED},NULL,DATEADD(minute,-5,GETUTCDATE())),
 
       -- Completed -> sales
       (8020,'99999999-0000-0000-0000-000000008020','RequestCompleted',1013,{userSales},'InApp',
-       'Request completed (Amazon). Archive and close out.','Sent',DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE()));
+       'Request completed (Amazon). Archive and close out.',{STATUS_SENT},DATEADD(day,-1,GETUTCDATE()),DATEADD(day,-1,GETUTCDATE()));
 
     SET IDENTITY_INSERT [Notification] OFF;
 END
 ");
         }
-
         public override void Down()
         {
             // Intentionally left blank (seed-only).

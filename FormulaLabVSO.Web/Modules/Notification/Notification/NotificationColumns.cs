@@ -1,4 +1,4 @@
-﻿namespace FormulaLabVSO.Notification.Columns;
+namespace FormulaLabVSO.Notification.Columns;
 
 [ColumnsScript("Notification.Notification")]
 [BasedOnRow(typeof(NotificationRow), CheckNames = true)]
@@ -13,7 +13,7 @@ public class NotificationColumns
     public string ToUserUsername { get; set; }
     public string Channel { get; set; }
     public string Message { get; set; }
-    public string Status { get; set; }
+    public int Status { get; set; }
     public DateTime SentOn { get; set; }
     public DateTime CreatedOn { get; set; }
 }
