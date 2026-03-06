@@ -66,7 +66,20 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
 
     [DisplayName("Created By User"), Origin(jCreatedByUser, nameof(Administration.UserRow.Username))]
     public string CreatedByUserUsername { get => fields.CreatedByUserUsername[this]; set => fields.CreatedByUserUsername[this] = value; }
-
+    [DisplayName("Stock List"), MasterDetailRelation(foreignKey: nameof(IngredientStockRow.IngredientId))]
+    [MinSelectLevel(SelectLevel.Details)]
+    public List<IngredientStockRow> StockList
+    {
+        get => fields.StockList[this];
+        set => fields.StockList[this] = value;
+    }
+    [DisplayName("Code Map List"), MasterDetailRelation(foreignKey: nameof(IngredientCodeMapRow.IngredientId))]
+    [MinSelectLevel(SelectLevel.Details)]
+    public List<IngredientCodeMapRow> CodeMapList
+    {
+        get => fields.CodeMapList[this];
+        set => fields.CodeMapList[this] = value;
+    }
     public class RowFields : RowFieldsBase
     {
         public Int32Field Id;
@@ -85,5 +98,8 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
         public StringField FamilyName;
         public StringField SubFamilyName;
         public StringField CreatedByUserUsername;
+
+        public RowListField<IngredientStockRow> StockList;
+        public RowListField<IngredientCodeMapRow> CodeMapList;
     }
 }

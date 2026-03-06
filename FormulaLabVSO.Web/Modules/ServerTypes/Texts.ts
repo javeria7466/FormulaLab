@@ -157,6 +157,7 @@ namespace texts {
                 export function asKey(): typeof Ingredient;
                 export function asTry(): typeof Ingredient;
                 export const CasNumber: string;
+                export const CodeMapList: string;
                 export const CreatedByUserId: string;
                 export const CreatedByUserUsername: string;
                 export const CreatedOn: string;
@@ -170,6 +171,7 @@ namespace texts {
                 export const IngredientType: string;
                 export const IsActive: string;
                 export const Origin: string;
+                export const StockList: string;
                 export const SubFamilyId: string;
                 export const SubFamilyName: string;
                 export const SupplierName: string;

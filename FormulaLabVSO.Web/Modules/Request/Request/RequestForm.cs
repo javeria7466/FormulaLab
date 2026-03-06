@@ -12,9 +12,14 @@ public class RequestForm
 
     [Tab("Customer & Product")]
 
+
+
     [Category("Customer Details")]
     [HalfWidth, Required]
     public string CustomerName { get; set; }
+
+
+    [Tab("Product Inspiration")]
 
     [Category("Product Inspiration")]
     [HalfWidth]
@@ -26,7 +31,10 @@ public class RequestForm
 
 
 
+
     [Tab("Commercial")]
+
+
 
     [Category("Commercial Requirements")]
     [HalfWidth]
@@ -40,6 +48,7 @@ public class RequestForm
 
 
 
+
     [Tab("Sales")]
 
     [Category("Sales Notes")]
@@ -50,9 +59,10 @@ public class RequestForm
 
     
 
+ 
     [Tab("Workflow")]
+    [Category("Workflow")]
 
-    [Category("Process Control")]
     [HalfWidth]
     public string Status { get; set; }
 }
