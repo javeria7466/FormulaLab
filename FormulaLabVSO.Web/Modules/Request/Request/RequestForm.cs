@@ -18,6 +18,7 @@ public class RequestForm
     // ========================
     // CUSTOMER DETAILS
     // ========================
+    [Tab("Customer information")]
     [Category("Customer Details")]
     [HalfWidth, Required]
     public string CustomerName { get; set; }
@@ -26,6 +27,7 @@ public class RequestForm
     // ========================
     // PRODUCT INSPIRATION
     // ========================
+    [Tab("Product Inspiration")]
     [Category("Product Inspiration")]
     [HalfWidth]
     public string InspirationName { get; set; }
@@ -36,7 +38,7 @@ public class RequestForm
 
 
     // COMMERCIAL REQUIREMENTS
-
+    [Tab("Commercial")]
     [Category("Commercial Requirements")]
     [HalfWidth]
     public string FinalApplication { get; set; }
@@ -51,6 +53,7 @@ public class RequestForm
 
     // SALES NOTES
     // ========================
+    [Tab("Sales")]
     [Category("Sales Notes")]
     [FullWidth]
     [TextAreaEditor(Rows = 4)]
@@ -60,6 +63,7 @@ public class RequestForm
     // ========================
     // WORKFLOW
     // ========================
+    [Tab("Workflow")]
     [Category("Workflow")]
     [HalfWidth]
     public string Status { get; set; }

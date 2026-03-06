@@ -1,9 +1,13 @@
+
+//using FormulaLabVSO.Ingredient;
+using FormulaLabVSO.Modules.Ingredient.IngredientStock;
 namespace FormulaLabVSO.Ingredient.Forms;
 
 [FormScript("Ingredient.Ingredient")]
 [BasedOnRow(typeof(IngredientRow), CheckNames = true)]
 public class IngredientForm
 {
+    [Tab("Identification")]
     [Category("Identification")]
     [HalfWidth]
     public string IngredientName { get; set; }
@@ -16,7 +20,7 @@ public class IngredientForm
 
     [HalfWidth]
     public bool IsActive { get; set; }
-
+    [Tab("Classification")]
     [Category("Classification")]
     [HalfWidth, LookupEditor(typeof(FamilyRow))]
     public int? FamilyId { get; set; }
@@ -29,9 +33,11 @@ public class IngredientForm
 
     [HalfWidth]
     public string Origin { get; set; }
-
+    [Tab("Supplier Info")]
     [Category("Supplier Info")]
     [HalfWidth]
     public string SupplierName { get; set; }
-
+    [Tab("Stock")]
+    [IngredientStockEditor]
+    public List<IngredientStockRow> StockList { get; set; }
 }

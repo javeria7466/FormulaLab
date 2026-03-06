@@ -170,6 +170,7 @@ namespace texts {
                 export const IngredientType: string;
                 export const IsActive: string;
                 export const Origin: string;
+                export const StockList: string;
                 export const SubFamilyId: string;
                 export const SubFamilyName: string;
                 export const SupplierName: string;

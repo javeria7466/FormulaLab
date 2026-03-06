@@ -1,4 +1,5 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
+import { IngredientStockRow } from "./IngredientStockRow";
 
 export interface IngredientRow {
     Id?: number;
@@ -16,6 +17,7 @@ export interface IngredientRow {
     FamilyName?: string;
     SubFamilyName?: string;
     CreatedByUserUsername?: string;
+    StockList?: IngredientStockRow[];
 }
 
 export abstract class IngredientRow {
