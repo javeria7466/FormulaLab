@@ -1,5 +1,6 @@
 
 //using FormulaLabVSO.Ingredient;
+using FormulaLabVSO.Modules.Ingredient.IngredientCodeMap;
 using FormulaLabVSO.Modules.Ingredient.IngredientStock;
 namespace FormulaLabVSO.Ingredient.Forms;
 
@@ -20,7 +21,7 @@ public class IngredientForm
 
     [HalfWidth]
     public bool IsActive { get; set; }
-    [Tab("Classification")]
+    [Tab("Classification & Supplier")]
     [Category("Classification")]
     [HalfWidth, LookupEditor(typeof(FamilyRow))]
     public int? FamilyId { get; set; }
@@ -33,11 +34,16 @@ public class IngredientForm
 
     [HalfWidth]
     public string Origin { get; set; }
-    [Tab("Supplier Info")]
+    
     [Category("Supplier Info")]
     [HalfWidth]
     public string SupplierName { get; set; }
     [Tab("Stock")]
-    [IngredientStockEditor]
+    [IngredientStockEditor, HideLabel]
     public List<IngredientStockRow> StockList { get; set; }
+    
+
+    [Tab("Ingredient Code")]
+    [IngredientCodeMapEditor, HideLabel]
+    public List<IngredientCodeMapRow> CodeMapList { get; set; }
 }

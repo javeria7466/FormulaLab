@@ -73,6 +73,13 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
         get => fields.StockList[this];
         set => fields.StockList[this] = value;
     }
+    [DisplayName("Code Map List"), MasterDetailRelation(foreignKey: nameof(IngredientCodeMapRow.IngredientId))]
+    [MinSelectLevel(SelectLevel.Details)]
+    public List<IngredientCodeMapRow> CodeMapList
+    {
+        get => fields.CodeMapList[this];
+        set => fields.CodeMapList[this] = value;
+    }
     public class RowFields : RowFieldsBase
     {
         public Int32Field Id;
@@ -93,5 +100,6 @@ public sealed class IngredientRow : Row<IngredientRow.RowFields>, IIdRow, INameR
         public StringField CreatedByUserUsername;
 
         public RowListField<IngredientStockRow> StockList;
+        public RowListField<IngredientCodeMapRow> CodeMapList;
     }
 }

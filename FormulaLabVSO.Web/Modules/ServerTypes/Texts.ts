@@ -157,6 +157,7 @@ namespace texts {
                 export function asKey(): typeof Ingredient;
                 export function asTry(): typeof Ingredient;
                 export const CasNumber: string;
+                export const CodeMapList: string;
                 export const CreatedByUserId: string;
                 export const CreatedByUserUsername: string;
                 export const CreatedOn: string;
