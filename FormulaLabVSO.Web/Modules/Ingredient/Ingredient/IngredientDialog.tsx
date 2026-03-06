@@ -16,7 +16,11 @@ export class IngredientDialog extends EntityDialog<IngredientRow, any> {
 
     protected override afterLoadEntity() {
         super.afterLoadEntity();
+
+        // For edit: filter by ingredient ID
+        // For new: pass null so grids show ALL records
         var id = this.isNew() ? null : parseInt(this.entityId as string, 10);
+
        /* console.log(" DEBUG");
         console.log("entityId:", this.entityId, "parsed:", id);
         console.log("form.StockList:", this.form.StockList);

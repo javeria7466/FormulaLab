@@ -30,13 +30,19 @@ export class IngredientStockEditor extends EntityGrid<IngredientStockRow> {
     protected override onViewSubmit() {
         if (!super.onViewSubmit()) return false;
         // Don't load anything if no ingredientId is set
-        if (!this._ingredientId) {
-            return false;
-        }
+       // if (!this._ingredientId) {
+         //   return false;
+        //}
 
         var request = this.view.params as any;
         request.EqualityFilter = request.EqualityFilter || {};
-        request.EqualityFilter["IngredientId"] = this._ingredientId;
+
+        // If ingredientId is set, filter by it
+        // If null (new record), show ALL records
+        if (this._ingredientId) {
+            request.EqualityFilter["IngredientId"] = this._ingredientId;
+        }
+
 
         return true;
     }

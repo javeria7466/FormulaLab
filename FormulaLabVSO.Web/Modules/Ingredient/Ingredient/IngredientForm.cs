@@ -21,7 +21,7 @@ public class IngredientForm
 
     [HalfWidth]
     public bool IsActive { get; set; }
-    [Tab("Classification & Supplier")]
+    //[Tab("Classification & Supplier")]
     [Category("Classification")]
     [HalfWidth, LookupEditor(typeof(FamilyRow))]
     public int? FamilyId { get; set; }
@@ -38,12 +38,13 @@ public class IngredientForm
     [Category("Supplier Info")]
     [HalfWidth]
     public string SupplierName { get; set; }
-    [Tab("Stock")]
-    [IngredientStockEditor, HideLabel]
-    public List<IngredientStockRow> StockList { get; set; }
+   
     
 
     [Tab("Ingredient Code")]
     [IngredientCodeMapEditor, HideLabel]
     public List<IngredientCodeMapRow> CodeMapList { get; set; }
+    [Tab("Stock")]
+    [IngredientStockEditor, HideLabel]
+    public List<IngredientStockRow> StockList { get; set; }
 }

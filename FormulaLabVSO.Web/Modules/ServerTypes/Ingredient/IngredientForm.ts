@@ -11,8 +11,8 @@ export interface IngredientForm {
     SubFamilyId: LookupEditor;
     Origin: StringEditor;
     SupplierName: StringEditor;
-    StockList: IngredientStockEditor;
     CodeMapList: IngredientCodeMapEditor;
+    StockList: IngredientStockEditor;
 }
 
 export class IngredientForm extends PrefixedContext {
@@ -28,8 +28,8 @@ export class IngredientForm extends PrefixedContext {
             var w0 = StringEditor;
             var w1 = BooleanEditor;
             var w2 = LookupEditor;
-            var w3 = IngredientStockEditor;
-            var w4 = IngredientCodeMapEditor;
+            var w3 = IngredientCodeMapEditor;
+            var w4 = IngredientStockEditor;
 
             initFormType(IngredientForm, [
                 'IngredientName', w0,
@@ -40,8 +40,8 @@ export class IngredientForm extends PrefixedContext {
                 'SubFamilyId', w2,
                 'Origin', w0,
                 'SupplierName', w0,
-                'StockList', w3,
-                'CodeMapList', w4
+                'CodeMapList', w3,
+                'StockList', w4
             ]);
         }
     }
