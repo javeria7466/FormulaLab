@@ -467,6 +467,192 @@ public class DashboardController : Controller
 
     #endregion
 
+    #region Management Dashboard
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetManagementStats()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var stats = new ManagementStatsResponse();
+
+            // Total Active Requests (NOT in Completed/Cancelled/Rejected)
+            stats.TotalActiveRequests = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Request WHERE Status NOT IN (130, 140, 150)");
+
+            // Requests Awaiting Action (Draft or Submitted)
+            stats.RequestsAwaitingAction = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Request WHERE Status IN (10, 20)");
+
+            // Formulas in Lab (SubmittedToLab = 5)
+            stats.FormulasInLab = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Formula WHERE Status = 5");
+
+            // Open Work Orders (Draft=10, Assigned=20, InProgress=30)
+            stats.OpenWorkOrders = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM WorkOrder WHERE Status IN (10, 20, 30)");
+
+            // Average Feedback Rating
+            stats.AvgFeedbackRating = await connection.QueryFirstOrDefaultAsync<decimal?>(
+                "SELECT AVG(CAST(Rating AS decimal(5,2))) FROM Feedback WHERE Rating IS NOT NULL");
+
+            // Low Stock Ingredients
+            stats.LowStockIngredients = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(DISTINCT IngredientId) FROM IngredientStock WHERE ISNULL(QtyOnHand, 0) < 5");
+
+            return Json(stats);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetManagementPipelineRequests()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var requests = await connection.QueryAsync<ManagementPipelineItem>(@"
+                SELECT 
+                    r.Id,
+                    r.RequestId,
+                    r.CustomerName,
+                    r.InspirationName,
+                    r.Status,
+                    (SELECT COUNT(*) FROM Formula f WHERE f.RequestId = r.Id) AS FormulaCount,
+                    (SELECT COUNT(*) FROM WorkOrder w WHERE w.RequestId = r.Id) AS WorkOrderCount,
+                    (SELECT MAX(fb.Rating) FROM Feedback fb WHERE fb.RequestId = r.Id) AS LatestRating,
+                    r.CreatedOn,
+                    u.Username AS CreatedByUsername
+                FROM Request r
+                LEFT JOIN Users u ON r.CreatedByUserId = u.UserId
+                ORDER BY r.CreatedOn DESC");
+
+            return Json(requests);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetManagementStatusBreakdown()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var counts = await connection.QueryAsync<StatusCount>(
+                "SELECT Status, COUNT(*) AS Count FROM Request GROUP BY Status");
+
+            var breakdown = new List<StatusBreakdownItem>();
+            int initiation = 0, formulation = 0, labQc = 0, clientReview = 0, completed = 0, cancelled = 0;
+
+            foreach (var c in counts)
+            {
+                switch (c.Status)
+                {
+                    case 10: case 20: initiation += c.Count; break;
+                    case 40: case 50: formulation += c.Count; break;
+                    case 30: case 60: case 70: case 80: case 90: labQc += c.Count; break;
+                    case 100: case 110: case 120: clientReview += c.Count; break;
+                    case 130: completed += c.Count; break;
+                    case 140: case 150: cancelled += c.Count; break;
+                }
+            }
+
+            var total = initiation + formulation + labQc + clientReview + completed + cancelled;
+            if (total == 0) total = 1; // prevent div by zero
+
+            breakdown.Add(new StatusBreakdownItem { Phase = "Initiation", Count = initiation, ColorClass = "bg-info", Percent = (int)(initiation * 100.0 / total) });
+            breakdown.Add(new StatusBreakdownItem { Phase = "Formulation", Count = formulation, ColorClass = "bg-primary", Percent = (int)(formulation * 100.0 / total) });
+            breakdown.Add(new StatusBreakdownItem { Phase = "Lab & QC", Count = labQc, ColorClass = "bg-warning", Percent = (int)(labQc * 100.0 / total) });
+            breakdown.Add(new StatusBreakdownItem { Phase = "Client Review", Count = clientReview, ColorClass = "bg-secondary", Percent = (int)(clientReview * 100.0 / total) });
+            breakdown.Add(new StatusBreakdownItem { Phase = "Completed", Count = completed, ColorClass = "bg-success", Percent = (int)(completed * 100.0 / total) });
+            breakdown.Add(new StatusBreakdownItem { Phase = "Cancelled/Rejected", Count = cancelled, ColorClass = "bg-danger", Percent = (int)(cancelled * 100.0 / total) });
+
+            return Json(breakdown);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetLowStockIngredients()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var items = await connection.QueryAsync<LowStockItem>(@"
+                SELECT 
+                    i.IngredientName,
+                    ISNULL(ist.QtyOnHand, 0) AS QtyOnHand,
+                    ISNULL(ist.UoM, 'g') AS UoM
+                FROM IngredientStock ist
+                INNER JOIN Ingredient i ON ist.IngredientId = i.Id
+                WHERE ISNULL(ist.QtyOnHand, 0) < 5
+                ORDER BY ist.QtyOnHand ASC");
+
+            return Json(items);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetRecentWorkOrders()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var orders = await connection.QueryAsync<RecentWorkOrderItem>(@"
+                SELECT TOP 5
+                    w.Id,
+                    w.WorkOrderId,
+                    r.CustomerName,
+                    f.FormulaName,
+                    f.VersionNo AS FormulaVersion,
+                    w.Status,
+                    u.Username AS AssignedToUsername,
+                    w.CreatedOn
+                FROM WorkOrder w
+                INNER JOIN Request r ON w.RequestId = r.Id
+                INNER JOIN Formula f ON w.FormulaId = f.Id
+                LEFT JOIN Users u ON w.AssignedToUserId = u.UserId
+                ORDER BY w.CreatedOn DESC");
+
+            return Json(orders);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    #endregion
+
     #region DTOs
 
     public class StatusCount
@@ -640,6 +826,58 @@ public class DashboardController : Controller
         public string FeedbackType { get; set; }
         public string FeedbackText { get; set; }
         public DateTime SubmittedOn { get; set; }
+    }
+
+    // Management Dashboard DTOs
+    public class ManagementStatsResponse
+    {
+        public int TotalActiveRequests { get; set; }
+        public int RequestsAwaitingAction { get; set; }
+        public int FormulasInLab { get; set; }
+        public int OpenWorkOrders { get; set; }
+        public decimal? AvgFeedbackRating { get; set; }
+        public int LowStockIngredients { get; set; }
+    }
+
+    public class ManagementPipelineItem
+    {
+        public int Id { get; set; }
+        public Guid RequestId { get; set; }
+        public string CustomerName { get; set; }
+        public string InspirationName { get; set; }
+        public int Status { get; set; }
+        public int FormulaCount { get; set; }
+        public int WorkOrderCount { get; set; }
+        public int? LatestRating { get; set; }
+        public DateTime CreatedOn { get; set; }
+        public string CreatedByUsername { get; set; }
+    }
+
+    public class StatusBreakdownItem
+    {
+        public string Phase { get; set; }
+        public int Count { get; set; }
+        public string ColorClass { get; set; }
+        public int Percent { get; set; }
+    }
+
+    public class LowStockItem
+    {
+        public string IngredientName { get; set; }
+        public decimal QtyOnHand { get; set; }
+        public string UoM { get; set; }
+    }
+
+    public class RecentWorkOrderItem
+    {
+        public int Id { get; set; }
+        public Guid WorkOrderId { get; set; }
+        public string CustomerName { get; set; }
+        public string FormulaName { get; set; }
+        public int? FormulaVersion { get; set; }
+        public int Status { get; set; }
+        public string AssignedToUsername { get; set; }
+        public DateTime CreatedOn { get; set; }
     }
 
     #endregion

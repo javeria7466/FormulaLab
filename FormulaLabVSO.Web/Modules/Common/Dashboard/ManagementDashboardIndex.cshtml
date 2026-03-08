@@ -1,0 +1,359 @@
+@inject ITextLocalizer Localizer
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Management Dashboard";
+    ViewData["PageId"] = "ManagementDashboard";
+    var requestToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+
+@section Head {
+    @Html.ScriptBundle("Pages/Dashboard")
+    <link rel="stylesheet" href="~/css/management-dashboard.css" />
+}
+
+@section ContentHeader {
+    <h1><i class="fa fa-line-chart me-2"></i>Management Dashboard</h1>
+}
+
+<!-- KPI Cards -->
+<div class="row mb-4">
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-primary text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-active">-</h3>
+                <p class="kpi-label">Active Requests</p>
+                <i class="fa fa-file-text kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-info text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-awaiting">-</h3>
+                <p class="kpi-label">Awaiting Action</p>
+                <i class="fa fa-hourglass-half kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-warning text-dark">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-lab">-</h3>
+                <p class="kpi-label">Formulas in Lab</p>
+                <i class="fa fa-flask kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-secondary text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-wo">-</h3>
+                <p class="kpi-label">Open Work Orders</p>
+                <i class="fa fa-cogs kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-success text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-rating">-</h3>
+                <p class="kpi-label">Avg. Feedback</p>
+                <i class="fa fa-star kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 mb-3">
+        <div class="card mgmt-kpi-card bg-danger text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-stock">-</h3>
+                <p class="kpi-label">Low Stock Alerts</p>
+                <i class="fa fa-exclamation-triangle kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="row">
+    <!-- Pipeline Table (Left) -->
+    <div class="col-lg-7">
+        <div class="card mgmt-card">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="card-title"><i class="fa fa-list me-2"></i>Pipeline Overview</h5>
+                <button class="btn btn-sm btn-outline-primary ms-auto" onclick="loadPipelineRequests()">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body mgmt-table-scroll">
+                <table class="table mgmt-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Request</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Formulas</th>
+                            <th>WOs</th>
+                            <th>Rating</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pipeline-tbody">
+                        <tr>
+                            <td colspan="7" class="mgmt-empty">
+                                <i class="fa fa-spinner fa-spin"></i>Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panels -->
+    <div class="col-lg-5">
+        <!-- Status Breakdown -->
+        <div class="card mgmt-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-pie-chart me-2"></i>Request Status Breakdown</h5>
+            </div>
+            <div class="card-body">
+                <div class="status-breakdown" id="status-breakdown">
+                    <div class="mgmt-empty">
+                        <i class="fa fa-spinner fa-spin"></i>Loading...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Low Stock Alerts -->
+        <div class="card mgmt-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-exclamation-triangle me-2 text-danger"></i>Low Stock Alerts</h5>
+            </div>
+            <div class="card-body card-body-scroll" id="lowstock-panel">
+                <div class="mgmt-empty">
+                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Work Orders -->
+        <div class="card mgmt-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-cogs me-2"></i>Recent Work Orders</h5>
+            </div>
+            <div class="card-body card-body-scroll" id="workorders-panel">
+                <div class="mgmt-empty">
+                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script nonce="@Html.CspNonce()">
+    const antiForgeryToken = '@requestToken';
+
+    const requestStatusMap = {
+        10: { label: 'Draft', class: 'bg-secondary' },
+        20: { label: 'Submitted', class: 'bg-info' },
+        30: { label: 'In Progress', class: 'bg-warning text-dark' },
+        40: { label: 'Awaiting Formula', class: 'bg-info' },
+        50: { label: 'Formula Submitted', class: 'bg-primary' },
+        60: { label: 'Pending Ingredients', class: 'bg-warning' },
+        70: { label: 'Ready For Lab', class: 'bg-warning' },
+        80: { label: 'Lab Work In Progress', class: 'bg-warning text-dark' },
+        90: { label: 'Internal QC', class: 'bg-warning' },
+        100: { label: 'Survey Sent', class: 'bg-info' },
+        110: { label: 'Feedback Received', class: 'bg-success' },
+        120: { label: 'Rework Required', class: 'bg-warning' },
+        130: { label: 'Completed', class: 'bg-success' },
+        140: { label: 'Cancelled', class: 'bg-danger' },
+        150: { label: 'Rejected', class: 'bg-danger' }
+    };
+
+    const workOrderStatusMap = {
+        10: { label: 'Draft', class: 'bg-secondary' },
+        20: { label: 'Assigned', class: 'bg-info' },
+        30: { label: 'In Progress', class: 'bg-warning text-dark' },
+        40: { label: 'Completed', class: 'bg-success' },
+        50: { label: 'Cancelled', class: 'bg-danger' }
+    };
+
+    function v(obj, camel, pascal) { return obj?.[camel] ?? obj?.[pascal]; }
+    function n(x) { return x == null ? null : Number(x); }
+
+    function ajaxPost(url, onSuccess) {
+        $.ajax({
+            url: url,
+            type: 'POST',
+            headers: { 'RequestVerificationToken': antiForgeryToken },
+            contentType: 'application/json',
+            success: function (data) {
+                if (data && data.error) { console.error(url, data.error); return; }
+                onSuccess(data);
+            },
+            error: function (xhr, status, error) { console.error('Failed: ' + url, error); }
+        });
+    }
+
+    $(function () {
+        loadManagementStats();
+        loadPipelineRequests();
+        loadStatusBreakdown();
+        loadLowStockIngredients();
+        loadRecentWorkOrders();
+    });
+
+    // ---- KPI Stats ----
+    function loadManagementStats() {
+        ajaxPost('/Dashboard/GetManagementStats', function (data) {
+            $('#kpi-active').text(n(v(data, 'totalActiveRequests', 'TotalActiveRequests')) || 0);
+            $('#kpi-awaiting').text(n(v(data, 'requestsAwaitingAction', 'RequestsAwaitingAction')) || 0);
+            $('#kpi-lab').text(n(v(data, 'formulasInLab', 'FormulasInLab')) || 0);
+            $('#kpi-wo').text(n(v(data, 'openWorkOrders', 'OpenWorkOrders')) || 0);
+
+            var avgRating = n(v(data, 'avgFeedbackRating', 'AvgFeedbackRating'));
+            $('#kpi-rating').html(avgRating != null ? '★ ' + avgRating.toFixed(1) : 'N/A');
+
+            $('#kpi-stock').text(n(v(data, 'lowStockIngredients', 'LowStockIngredients')) || 0);
+        });
+    }
+
+    // ---- Pipeline Table ----
+    function loadPipelineRequests() {
+        ajaxPost('/Dashboard/GetManagementPipelineRequests', function (data) {
+            var tbody = $('#pipeline-tbody');
+            tbody.empty();
+            if (!data || data.length === 0) {
+                tbody.html('<tr><td colspan="7" class="mgmt-empty"><i class="fa fa-inbox"></i>No requests found</td></tr>');
+                return;
+            }
+            data.forEach(function (r) {
+                var id = n(v(r, 'id', 'Id'));
+                var status = n(v(r, 'status', 'Status'));
+                var customerName = v(r, 'customerName', 'CustomerName') || '-';
+                var formulaCount = n(v(r, 'formulaCount', 'FormulaCount')) || 0;
+                var woCount = n(v(r, 'workOrderCount', 'WorkOrderCount')) || 0;
+                var latestRating = n(v(r, 'latestRating', 'LatestRating'));
+                var createdOn = v(r, 'createdOn', 'CreatedOn');
+
+                var statusInfo = requestStatusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+                var ratingHtml = latestRating != null ? '<span class="stars">★</span> ' + latestRating : '<span class="text-muted">-</span>';
+                var dateStr = createdOn ? new Date(createdOn).toLocaleDateString() : '-';
+
+                tbody.append(
+                    '<tr onclick="window.location.href=\'/Request/Request#edit/' + id + '\'">' +
+                    '<td><span class="request-link">R-' + id + '</span></td>' +
+                    '<td>' + customerName + '</td>' +
+                    '<td><span class="badge ' + statusInfo.class + '">' + statusInfo.label + '</span></td>' +
+                    '<td>' + formulaCount + '</td>' +
+                    '<td>' + woCount + '</td>' +
+                    '<td>' + ratingHtml + '</td>' +
+                    '<td>' + dateStr + '</td>' +
+                    '</tr>'
+                );
+            });
+        });
+    }
+
+    // ---- Status Breakdown ----
+    function loadStatusBreakdown() {
+        ajaxPost('/Dashboard/GetManagementStatusBreakdown', function (data) {
+            var panel = $('#status-breakdown');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="mgmt-empty"><i class="fa fa-pie-chart"></i>No data</div>');
+                return;
+            }
+            data.forEach(function (item) {
+                var phase = v(item, 'phase', 'Phase');
+                var count = n(v(item, 'count', 'Count')) || 0;
+                var colorClass = v(item, 'colorClass', 'ColorClass') || 'bg-secondary';
+                var percent = n(v(item, 'percent', 'Percent')) || 0;
+
+                panel.append(
+                    '<div class="status-bar-item">' +
+                    '<div class="status-bar-label">' +
+                    '<span class="phase-name">' + phase + '</span>' +
+                    '<span class="phase-count">' + count + '</span>' +
+                    '</div>' +
+                    '<div class="status-bar">' +
+                    '<div class="status-bar-fill ' + colorClass + '" style="width: ' + percent + '%;"></div>' +
+                    '</div>' +
+                    '</div>'
+                );
+            });
+        });
+    }
+
+    // ---- Low Stock Ingredients ----
+    function loadLowStockIngredients() {
+        ajaxPost('/Dashboard/GetLowStockIngredients', function (data) {
+            var panel = $('#lowstock-panel');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="mgmt-empty"><i class="fa fa-check-circle text-success"></i>All ingredients in stock</div>');
+                return;
+            }
+            var table = $(
+                '<table class="table mgmt-alert-table mb-0">' +
+                '<thead><tr><th>Ingredient</th><th>Qty</th><th>Status</th></tr></thead>' +
+                '<tbody></tbody></table>'
+            );
+            var tbody = table.find('tbody');
+            data.forEach(function (item) {
+                var name = v(item, 'ingredientName', 'IngredientName') || '-';
+                var qty = n(v(item, 'qtyOnHand', 'QtyOnHand')) || 0;
+                var uom = v(item, 'uoM', 'UoM') || 'g';
+                var badge = qty <= 0
+                    ? '<span class="badge bg-danger">OUT</span>'
+                    : '<span class="badge bg-warning text-dark">LOW</span>';
+
+                tbody.append(
+                    '<tr class="alert-row">' +
+                    '<td>' + name + '</td>' +
+                    '<td>' + qty + ' ' + uom + '</td>' +
+                    '<td>' + badge + '</td>' +
+                    '</tr>'
+                );
+            });
+            panel.append(table);
+        });
+    }
+
+    // ---- Recent Work Orders ----
+    function loadRecentWorkOrders() {
+        ajaxPost('/Dashboard/GetRecentWorkOrders', function (data) {
+            var panel = $('#workorders-panel');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="mgmt-empty"><i class="fa fa-cogs"></i>No work orders</div>');
+                return;
+            }
+            var ul = $('<ul class="mgmt-list"></ul>');
+            data.forEach(function (wo) {
+                var id = n(v(wo, 'id', 'Id'));
+                var woId = v(wo, 'workOrderId', 'WorkOrderId');
+                var customer = v(wo, 'customerName', 'CustomerName') || '-';
+                var formula = v(wo, 'formulaName', 'FormulaName') || '-';
+                var version = n(v(wo, 'formulaVersion', 'FormulaVersion'));
+                var status = n(v(wo, 'status', 'Status'));
+                var assigned = v(wo, 'assignedToUsername', 'AssignedToUsername') || 'Unassigned';
+
+                var statusInfo = workOrderStatusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+                var shortWoId = woId ? woId.substring(0, 8) : '-';
+
+                ul.append(
+                    '<li class="mgmt-list-item">' +
+                    '<div class="item-main">' +
+                    '<div class="item-title">' + customer + ' <span class="badge wo-status-badge ' + statusInfo.class + '">' + statusInfo.label + '</span></div>' +
+                    '<div class="item-sub">' + formula + (version ? ' v' + version : '') + ' • ' + assigned + '</div>' +
+                    '</div>' +
+                    '</li>'
+                );
+            });
+            panel.append(ul);
+        });
+    }
+</script>

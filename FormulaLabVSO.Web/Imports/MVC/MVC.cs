@@ -8,6 +8,7 @@ public static partial class Views
         public static partial class Dashboard
         {
             public const string DashboardIndex = "~/Modules/Common/Dashboard/DashboardIndex.cshtml";
+            public const string ManagementDashboardIndex = "~/Modules/Common/Dashboard/ManagementDashboardIndex.cshtml";
             public const string PerfumerDashboardIndex = "~/Modules/Common/Dashboard/PerfumerDashboardIndex.cshtml";
         }
     }

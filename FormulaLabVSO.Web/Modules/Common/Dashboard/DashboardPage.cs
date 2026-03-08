@@ -15,4 +15,10 @@ public class DashboardPage : Controller
     {
         return View(MVC.Views.Common.Dashboard.PerfumerDashboardIndex);
     }
+
+    [PageAuthorize, HttpGet, Route("~/Dashboard/Management")]
+    public ActionResult Management()
+    {
+        return View(MVC.Views.Common.Dashboard.ManagementDashboardIndex);
+    }
 }
