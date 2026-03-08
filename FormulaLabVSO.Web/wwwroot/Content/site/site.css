@@ -1,8 +1,108 @@
-/* =========================
-   PASTEL PINK, BLUE & GREEN THEME
-   ========================= */
+/* ==========================================================
+   FormulaLabVSO — Professional Multi-Theme (Light / Dark)
+   ========================================================== */
 
-/* Logo */
+/* ----------------------------------------------------------
+   1. LIGHT THEME (default)
+   ---------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --t-primary: #0d7377;
+  --t-primary-hover: #095556;
+  --t-primary-light: #e0f4f4;
+  --t-body-bg: #f3f5f7;
+  --t-card-bg: #ffffff;
+  --t-sidebar-bg: #ffffff;
+  --t-header-bg: #ffffff;
+  --t-input-bg: #ffffff;
+  --t-border: #dce1e6;
+  --t-text: #1e293b;
+  --t-text-sec: #64748b;
+  --t-text-on-primary: #ffffff;
+  --t-sidebar-link: #475569;
+  --t-sidebar-hover-bg: #f1f5f9;
+  --t-sidebar-active-bg: #e0f4f4;
+  --t-sidebar-active-text: #0d7377;
+  --t-sidebar-icon: #64748b;
+  --t-grid-hdr-bg: #1e293b;
+  --t-grid-hdr-text: #ffffff;
+  --t-grid-even: #ffffff;
+  --t-grid-odd: #f8fafc;
+  --t-grid-hover: #e0f4f4;
+  --t-grid-border: #e2e8f0;
+  --t-btn-bg: #0d7377;
+  --t-btn-text: #ffffff;
+  --t-btn-hover: #095556;
+  --t-btn-shadow: rgba(13, 115, 119, 0.18);
+  --t-focus-ring: rgba(13, 115, 119, 0.25);
+  --t-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --t-shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --t-shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+  /* Bootstrap variable bridge */
+  --bs-body-bg: #f3f5f7;
+  --bs-body-color: #1e293b;
+  --bs-border-color: #dce1e6;
+  --bs-primary: #0d7377;
+  --bs-primary-rgb: 13, 115, 119;
+  --bs-secondary-color: #64748b;
+  --bs-card-bg: #ffffff;
+}
+
+/* ----------------------------------------------------------
+   2. DARK THEME
+   ---------------------------------------------------------- */
+[data-theme="dark"] {
+  --t-primary: #2dd4bf;
+  --t-primary-hover: #14b8a6;
+  --t-primary-light: rgba(45, 212, 191, 0.10);
+  --t-body-bg: #0f1117;
+  --t-card-bg: #1a1d27;
+  --t-sidebar-bg: #141720;
+  --t-header-bg: #141720;
+  --t-input-bg: #1e2130;
+  --t-border: #2a2e3a;
+  --t-text: #e2e8f0;
+  --t-text-sec: #94a3b8;
+  --t-text-on-primary: #0f1117;
+  --t-sidebar-link: #94a3b8;
+  --t-sidebar-hover-bg: #1e2130;
+  --t-sidebar-active-bg: rgba(45, 212, 191, 0.10);
+  --t-sidebar-active-text: #2dd4bf;
+  --t-sidebar-icon: #94a3b8;
+  --t-grid-hdr-bg: #1e2130;
+  --t-grid-hdr-text: #e2e8f0;
+  --t-grid-even: #1a1d27;
+  --t-grid-odd: #141720;
+  --t-grid-hover: rgba(45, 212, 191, 0.08);
+  --t-grid-border: #2a2e3a;
+  --t-btn-bg: #2dd4bf;
+  --t-btn-text: #0f1117;
+  --t-btn-hover: #14b8a6;
+  --t-btn-shadow: rgba(45, 212, 191, 0.18);
+  --t-focus-ring: rgba(45, 212, 191, 0.30);
+  --t-shadow-sm: 0 1px 2px rgba(0,0,0,0.30);
+  --t-shadow-md: 0 4px 12px rgba(0,0,0,0.30);
+  --t-shadow-lg: 0 8px 24px rgba(0,0,0,0.40);
+  /* Bootstrap variable bridge */
+  --bs-body-bg: #0f1117;
+  --bs-body-color: #e2e8f0;
+  --bs-border-color: #2a2e3a;
+  --bs-primary: #2dd4bf;
+  --bs-primary-rgb: 45, 212, 191;
+  --bs-secondary-color: #94a3b8;
+  --bs-card-bg: #1a1d27;
+}
+
+/* ----------------------------------------------------------
+   3. BASE STYLES
+   ---------------------------------------------------------- */
+body {
+  font-family: 'Poppins', sans-serif !important;
+  color: var(--t-text);
+  background-color: var(--t-body-bg);
+  transition: background-color .25s ease, color .25s ease;
+}
+
 .s-site-logo-img {
   content: url('/Content/Images/Frag-Logo.png');
   width: 30px;
@@ -10,253 +110,287 @@
   object-fit: contain;
 }
 
-/* Color Variables */
-:root {
-  --bs-primary: #f7c6d0; /* pastel pink */
-  --bs-secondary: #a8d5e2; /* pastel blue */
-  --bs-success: #b7e4c7; /* pastel green */
-  --bs-warning: #ffe5b4; /* soft yellow for accents */
-  --bs-danger: #f78fb3;
-  --bs-body-bg: #fdfcfb; /* soft cream background */
-  --bs-body-color: #4a4a4a; /* neutral text */
-}
-
-/* Sidebar */
+/* ----------------------------------------------------------
+   4. SIDEBAR
+   ---------------------------------------------------------- */
 .s-sidebar {
-  background-color: #dbe9f4; /* light pastel blue */
-  color: #4a4a4a;
+  background-color: var(--t-sidebar-bg);
+  color: var(--t-text);
+  border-right: 1px solid var(--t-border);
+  transition: background-color .25s ease;
 }
 
-  .s-sidebar .s-sidebar-link {
-    color: #4a4a4a !important;
-    opacity: 1 !important;
-    border-radius: 8px;
-    margin: 5px 10px;
-    padding: 10px 16px;
-    transition: none;
-  }
+.s-sidebar .s-sidebar-link {
+  color: var(--t-sidebar-link) !important;
+  opacity: 1 !important;
+  border-radius: 8px;
+  margin: 3px 10px;
+  padding: 9px 14px;
+  border-left: 3px solid transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
 
-    .s-sidebar .s-sidebar-link:hover {
-      background-color: #c6e0eb; /* soft hover pastel */
-      color: #4a4a4a !important;
-      opacity: 1 !important;
-    }
+.s-sidebar .s-sidebar-link:hover {
+  background-color: var(--t-sidebar-hover-bg);
+  color: var(--t-text) !important;
+  opacity: 1 !important;
+}
 
 .s-sidebar-item.active > .s-sidebar-link {
-  background-color: #f7c6d0; /* pastel pink highlight */
-  color: #4a4a4a !important;
+  background-color: var(--t-sidebar-active-bg);
+  color: var(--t-sidebar-active-text) !important;
   font-weight: 600;
   opacity: 1 !important;
+  border-left: 3px solid var(--t-sidebar-active-text);
 }
 
-/* Sidebar icons */
 .s-sidebar-link i,
 .s-sidebar-link svg {
-  color: #4a4a4a !important;
+  color: var(--t-sidebar-icon) !important;
   opacity: 1 !important;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
-/* Header */
+.s-sidebar-item.active > .s-sidebar-link i,
+.s-sidebar-item.active > .s-sidebar-link svg {
+  color: var(--t-sidebar-active-text) !important;
+}
+
+.s-sidebar-search-input {
+  background: var(--t-input-bg);
+  color: var(--t-text);
+  border: 1px solid var(--t-border);
+  border-radius: 8px;
+}
+
+.s-sidebar-search-icon {
+  color: var(--t-text-sec);
+}
+
+/* ----------------------------------------------------------
+   5. HEADER
+   ---------------------------------------------------------- */
 .s-sidebar-header {
-  background: #f7d9e3; /* pastel pink header */
-  box-shadow: none;
-  border-bottom: 1px solid #a8d5e2;
+  background: var(--t-header-bg);
+  box-shadow: var(--t-shadow-sm);
+  border-bottom: 1px solid var(--t-border);
+  transition: background-color .25s ease;
 }
 
 .s-sidebar-header-title {
   font-weight: 600;
-  color: #4a4a4a;
+  color: var(--t-text);
 }
 
-/* Panels */
+.s-sidebar-header-link {
+  color: var(--t-text-sec) !important;
+}
+
+.s-sidebar-header-link:hover {
+  color: var(--t-primary) !important;
+}
+
+.s-sidebar-toggler {
+  color: var(--t-text);
+}
+
+/* ----------------------------------------------------------
+   6. PANELS & CARDS
+   ---------------------------------------------------------- */
 .s-Panel {
-  border-radius: 16px;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
-  border: none;
-  background: #ffffff; /* clean panel */
-  color: #4a4a4a;
+  border-radius: 12px;
+  box-shadow: var(--t-shadow-md);
+  border: 1px solid var(--t-border);
+  background: var(--t-card-bg);
+  color: var(--t-text);
+  transition: background-color .25s ease;
 }
 
-/* Forms */
+/* ----------------------------------------------------------
+   7. FORMS & INPUTS
+   ---------------------------------------------------------- */
 .editor {
-  border-radius: 8px !important;
-  border: 1px solid #a8d5e2 !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--t-border) !important;
   padding: 8px 10px !important;
-  background: #fdfcfb;
-  color: #4a4a4a;
+  background: var(--t-input-bg);
+  color: var(--t-text);
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
 
-  .editor:focus {
-    border-color: #f7c6d0 !important;
-    box-shadow: 0 0 0 0.2rem rgba(247,198,208,0.2) !important;
-  }
+.editor:focus {
+  border-color: var(--t-primary) !important;
+  box-shadow: 0 0 0 .2rem var(--t-focus-ring) !important;
+}
 
-/* Grid Header */
+/* ----------------------------------------------------------
+   8. GRID (SlickGrid)
+   ---------------------------------------------------------- */
 .slick-header-column {
-  background-color: #a8d5e2 !important; /* pastel blue header */
+  background-color: var(--t-grid-hdr-bg) !important;
   font-weight: 600;
-  color: #4a4a4a;
-  border-bottom: 2px solid #f7c6d0;
+  color: var(--t-grid-hdr-text) !important;
+  border-bottom: none;
+  border-right-color: var(--t-grid-border) !important;
 }
 
-  .slick-header-column i,
-  .slick-header-column svg {
-    color: #4a4a4a;
-  }
-
-/* Grid Rows */
-.slick-row.even {
-  background-color: #fdfcfb; /* cream */
+.slick-header-column i,
+.slick-header-column svg {
+  color: var(--t-grid-hdr-text);
 }
 
-.slick-row.odd {
-  background-color: #e8f6f3; /* pastel green */
-}
-
-.slick-row:hover {
-  background-color: #f7c6d0 !important; /* pastel pink hover */
-}
+.slick-row.even  { background-color: var(--t-grid-even); }
+.slick-row.odd   { background-color: var(--t-grid-odd); }
+.slick-row:hover { background-color: var(--t-grid-hover) !important; }
 
 .slick-row i,
 .slick-row svg {
-  color: #4a4a4a;
+  color: var(--t-text);
 }
 
-/* Buttons */
+.slick-cell {
+  color: var(--t-text);
+  border-right-color: var(--t-grid-border);
+  border-bottom-color: var(--t-grid-border);
+}
+
+.slick-cell a       { color: var(--t-primary); }
+.slick-cell a:hover { color: var(--t-primary-hover); }
+
+/* ----------------------------------------------------------
+   9. TOOLBAR BUTTONS
+   ---------------------------------------------------------- */
 .tool-button .button-inner {
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 8px 16px;
-  background: linear-gradient(135deg, #f7c6d0, #a8d5e2, #b7e4c7); /* pastel pink -> blue -> green */
-  color: #ffffff;
+  background: var(--t-btn-bg);
+  color: var(--t-btn-text);
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 6px var(--t-btn-shadow);
+  transition: background-color .15s ease, transform .1s ease, box-shadow .15s ease;
 }
 
 .tool-button:hover .button-inner {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #a8d5e2, #b7e4c7, #f7c6d0);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  background: var(--t-btn-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px var(--t-btn-shadow);
 }
 
-/* Button icons white */
 .tool-button i,
 .tool-button svg {
-  color: #ffffff;
+  color: var(--t-btn-text);
   margin-right: 6px;
 }
 
-/* Grid tool icons white */
-.s-ToolButton i,
-.s-ToolButton svg,
-.s-grid-toolbar i,
-.s-grid-toolbar svg,
-.s-grid .tool-button i,
-.s-grid .tool-button svg {
-  color: #ffffff !important;
+.s-ToolButton i, .s-ToolButton svg,
+.s-grid-toolbar i, .s-grid-toolbar svg,
+.s-grid .tool-button i, .s-grid .tool-button svg {
+  color: var(--t-btn-text) !important;
 }
 
-/* Font */
-body {
-  font-family: 'Poppins', sans-serif !important;
-  color: #4a4a4a;
-  background-color: #fdfcfb;
+.s-grid-toolbar {
+  background: var(--t-card-bg);
+  border-bottom: 1px solid var(--t-border);
 }
 
+/* ----------------------------------------------------------
+   10. CONTENT & MISC ELEMENTS
+   ---------------------------------------------------------- */
+.content-header h1 {
+  color: var(--t-text);
+  font-weight: 600;
+}
 
+.dropdown-menu {
+  background-color: var(--t-card-bg);
+  border: 1px solid var(--t-border);
+  box-shadow: var(--t-shadow-lg);
+}
 
+.dropdown-item { color: var(--t-text); }
+.dropdown-item:hover {
+  background-color: var(--t-sidebar-hover-bg);
+  color: var(--t-primary);
+}
 
-  /* =========================
-   BALANCED LOGIN COLORS
-   ========================= */
+/* ----------------------------------------------------------
+   11. LOGIN PAGE
+   ---------------------------------------------------------- */
+body:has(#LoginPanel0_Form) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--t-body-bg) 0%, var(--t-primary-light) 50%, var(--t-body-bg) 100%);
+}
 
-  /* Soft neutral background */
-  body:has(#LoginPanel0_Form) {
-    background: linear-gradient(135deg, #fdfcfb 0%, #f1f6f9 100%);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+body:has(#LoginPanel0_Form) h2 {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--t-text);
+}
 
-    /* Title with subtle pink accent */
-    body:has(#LoginPanel0_Form) h2 {
-      margin-bottom: 8px;
-      font-weight: 600;
-      color: #4a4a4a;
-      position: relative;
-    }
+body:has(#LoginPanel0_Form) h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--t-primary);
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
 
-      /* Decorative underline accent */
-      body:has(#LoginPanel0_Form) h2::after {
-        content: "";
-        display: block;
-        width: 50px;
-        height: 3px;
-        background: linear-gradient(90deg, #f7c6d0, #a8d5e2);
-        margin: 8px auto 0;
-        border-radius: 2px;
-      }
+body:has(#LoginPanel0_Form) .s-Panel {
+  max-width: 420px;
+  margin: 12px auto;
+  padding: 35px !important;
+  border-radius: 16px;
+  box-shadow: var(--t-shadow-lg);
+  background: var(--t-card-bg);
+}
 
-    /* Card */
-    body:has(#LoginPanel0_Form) .s-Panel {
-      max-width: 420px;
-      margin: 12px auto;
-      padding: 35px !important;
-      border-radius: 18px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.05);
-      background: #ffffff;
-    }
+body:has(#LoginPanel0_Form) h5 {
+  margin-bottom: 25px;
+  color: var(--t-text-sec);
+}
 
-    /* Subtitle */
-    body:has(#LoginPanel0_Form) h5 {
-      margin-bottom: 25px;
-      color: #6c757d;
-    }
+body:has(#LoginPanel0_Form) .editor {
+  border-radius: 8px !important;
+  border: 1px solid var(--t-border) !important;
+  padding: 10px 14px !important;
+  background: var(--t-input-bg);
+  transition: all .2s ease;
+}
 
-    /* Inputs */
-    body:has(#LoginPanel0_Form) .editor {
-      border-radius: 10px !important;
-      border: 1px solid #dbe9f4 !important; /* pastel blue border */
-      padding: 10px 14px !important;
-      background: #fdfcfb;
-      transition: all 0.25s ease;
-    }
+body:has(#LoginPanel0_Form) .editor:focus {
+  border-color: var(--t-primary) !important;
+  box-shadow: 0 0 0 3px var(--t-focus-ring) !important;
+}
 
-      /* Focus uses soft pink glow */
-      body:has(#LoginPanel0_Form) .editor:focus {
-        border-color: #f7c6d0 !important;
-        box-shadow: 0 0 0 3px rgba(247,198,208,0.25) !important;
-        background: #ffffff;
-      }
-
-/* Button uses green base */
 #LoginPanel0_LoginButton {
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 11px;
   font-weight: 600;
-  background: #b7e4c7; /* pastel green */
+  background: var(--t-btn-bg);
   border: none;
-  transition: all 0.25s ease;
-  color: #2f4f4f;
+  color: var(--t-btn-text);
+  transition: all .2s ease;
 }
 
-  #LoginPanel0_LoginButton:hover {
-    background: #a0d8b5;
-    box-shadow: 0 6px 14px rgba(183,228,199,0.35);
-  }
+#LoginPanel0_LoginButton:hover {
+  background: var(--t-btn-hover);
+  box-shadow: 0 4px 12px var(--t-btn-shadow);
+}
 
-/* Links use pastel blue */
 body:has(#LoginPanel0_Form) a {
-  color: #6ca6b8 !important;
+  color: var(--t-primary) !important;
   font-weight: 500;
 }
 
-  body:has(#LoginPanel0_Form) a:hover {
-    color: #d86c8c !important; /* soft pink hover */
-  }
+body:has(#LoginPanel0_Form) a:hover {
+  color: var(--t-primary-hover) !important;
+}
 
-/* Bottom signup spacing */
 body:has(#LoginPanel0_Form) > a {
   margin-top: 10px;
   text-align: center;
@@ -264,99 +398,89 @@ body:has(#LoginPanel0_Form) > a {
   font-size: 14px;
 }
 
-
-
-
-
-
-/* =========================
-   LOGIN BACKGROUND IMAGE
-   ========================= */
-
-body:has(#LoginPanel0_Form) {
-  position: relative;
-  min-height: 100vh;
+/* ----------------------------------------------------------
+   12. THEME TOGGLE BUTTON
+   ---------------------------------------------------------- */
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--t-text-sec);
+  transition: color .2s ease, background-color .2s ease;
+  font-size: 1rem;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  background: url('/Content/Images/login-bg.jpg') no-repeat center center;
-  background-size: cover;
 }
 
-  /* Soft overlay for readability */
-  body:has(#LoginPanel0_Form)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.75); /* adjust transparency */
-    backdrop-filter: blur(3px);
-    z-index: 0;
-  }
-
-  /* Make sure card stays above overlay */
-  body:has(#LoginPanel0_Form) .s-Panel,
-  body:has(#LoginPanel0_Form) h2,
-  body:has(#LoginPanel0_Form) > a {
-    position: relative;
-    z-index: 1;
-  }
-
-
-/* =========================
-   BACKGROUND IMAGE INSIDE FORMS ONLY
-   ========================= */
-
-/* Target panels that contain Serenity forms */
-.s-Panel:has(.s-Serenity-PropertyGrid) {
-  position: relative;
-  overflow: hidden;
-  background: url('/Content/Images/form-bg.jpg') center center no-repeat;
-  background-size: cover;
+.theme-toggle-btn:hover {
+  color: var(--t-primary);
+  background-color: var(--t-sidebar-hover-bg);
 }
 
-  /* Soft overlay for readability */
-  .s-Panel:has(.s-Serenity-PropertyGrid)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.85); /* adjust opacity */
-    backdrop-filter: blur(2px);
-    z-index: 0;
-  }
+[data-theme="light"] .theme-icon-sun  { display: none; }
+[data-theme="light"] .theme-icon-moon { display: inline; }
+[data-theme="dark"]  .theme-icon-sun  { display: inline; }
+[data-theme="dark"]  .theme-icon-moon { display: none; }
 
-  /* Keep form content above overlay */
-  .s-Panel:has(.s-Serenity-PropertyGrid) > * {
-    position: relative;
-    z-index: 1;
-  }
-
-
-
-
-/* =========================
-   BACKGROUND IMAGE INSIDE FORMS ONLY
-   ========================= */
-
-/* Target panels that contain Serenity forms */
-.s-Panel:has(.s-Serenity-PropertyGrid) {
-  position: relative;
-  overflow: hidden;
-  background: url('/Content/Images/form-bg.jpg') center center no-repeat;
-  background-size: cover;
+/* ----------------------------------------------------------
+   13. DARK-MODE GENERAL OVERRIDES
+   ---------------------------------------------------------- */
+[data-theme="dark"] .card {
+  background-color: var(--t-card-bg);
+  border-color: var(--t-border);
+  color: var(--t-text);
 }
 
-  /* Soft overlay for readability */
-  .s-Panel:has(.s-Serenity-PropertyGrid)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.85); /* adjust opacity */
-    backdrop-filter: blur(2px);
-    z-index: 0;
-  }
+[data-theme="dark"] .table {
+  color: var(--t-text);
+  --bs-table-bg: var(--t-card-bg);
+  --bs-table-border-color: var(--t-border);
+}
 
-  /* Keep form content above overlay */
-  .s-Panel:has(.s-Serenity-PropertyGrid) > * {
-    position: relative;
-    z-index: 1;
-  }
+[data-theme="dark"] .modal-content {
+  background-color: var(--t-card-bg);
+  border-color: var(--t-border);
+  color: var(--t-text);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--t-input-bg);
+  border-color: var(--t-border);
+  color: var(--t-text);
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--t-text-sec) !important;
+}
+
+[data-theme="dark"] .bg-body-secondary {
+  background-color: var(--t-input-bg) !important;
+}
+
+[data-theme="dark"] .border-bottom {
+  border-bottom-color: var(--t-border) !important;
+}
+
+[data-theme="dark"] .s-user-profile-menu {
+  background-color: var(--t-card-bg);
+  border-color: var(--t-border);
+}
+
+[data-theme="dark"] .s-user-profile-menu .dropdown-item {
+  color: var(--t-text);
+}
+
+[data-theme="dark"] .s-language-selection-menu {
+  background-color: var(--t-card-bg);
+  border-color: var(--t-border);
+}
+
+/* Dark scrollbars */
+[data-theme="dark"] ::-webkit-scrollbar       { width: 8px; height: 8px; }
+[data-theme="dark"] ::-webkit-scrollbar-track  { background: var(--t-body-bg); }
+[data-theme="dark"] ::-webkit-scrollbar-thumb  { background: #2a2e3a; border-radius: 4px; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #3a3f4c; }

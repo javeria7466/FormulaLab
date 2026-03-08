@@ -16,7 +16,8 @@
 }
 
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name"
-      class="@(hideNav ? "no-navigation" : "")">
+      class="@(hideNav ? "no-navigation" : "")"
+      data-theme="light">
 
 <head>
     <!-- Standard Serenity head (CSS, scripts, meta, etc.) -->
@@ -31,7 +32,7 @@
 
 
       <body id="s-@(ViewData["PageId"])Page"
-      class="theme-rose @(ViewData["BodyClass"])@(sidebarPaneCollapsed)">
+      class="@(ViewData["BodyClass"])@(sidebarPaneCollapsed)">
 
 
     <!-- Serenity background layer -->
