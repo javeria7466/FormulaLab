@@ -278,8 +278,13 @@ body {
 
 .tool-button i,
 .tool-button svg {
-  color: var(--t-btn-text);
+  color: var(--t-btn-text) !important;
   margin-right: 6px;
+}
+
+.tool-button .button-inner i,
+.tool-button .button-inner svg {
+  color: inherit !important;
 }
 
 .s-ToolButton i, .s-ToolButton svg,
@@ -402,22 +407,30 @@ body:has(#LoginPanel0_Form) > a {
    12. THEME TOGGLE BUTTON
    ---------------------------------------------------------- */
 .theme-toggle-btn {
-  background: none;
-  border: none;
+  background: var(--t-sidebar-hover-bg);
+  border: 1px solid var(--t-border);
   cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 6px;
-  color: var(--t-text-sec);
-  transition: color .2s ease, background-color .2s ease;
-  font-size: 1rem;
+  padding: 5px 12px;
+  border-radius: 8px;
+  color: var(--t-text);
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
 }
 
 .theme-toggle-btn:hover {
   color: var(--t-primary);
-  background-color: var(--t-sidebar-hover-bg);
+  background-color: var(--t-primary-light);
+  border-color: var(--t-primary);
+}
+
+.theme-toggle-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 [data-theme="light"] .theme-icon-sun  { display: none; }
@@ -477,6 +490,58 @@ body:has(#LoginPanel0_Form) > a {
 [data-theme="dark"] .s-language-selection-menu {
   background-color: var(--t-card-bg);
   border-color: var(--t-border);
+}
+
+/* Dark sidebar pane — Serenity applies its own bg to inner elements */
+[data-theme="dark"] .s-sidebar,
+[data-theme="dark"] .s-sidebar-pane {
+  background-color: var(--t-sidebar-bg) !important;
+}
+
+[data-theme="dark"] .s-sidebar-menu {
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] .s-sidebar-header {
+  background-color: var(--t-header-bg) !important;
+}
+
+[data-theme="dark"] .s-sidebar-header-title {
+  color: var(--t-text) !important;
+}
+
+[data-theme="dark"] .s-sidebar-toggler {
+  color: var(--t-text) !important;
+}
+
+[data-theme="dark"] .s-sidebar-header-link {
+  color: var(--t-text-sec) !important;
+}
+
+[data-theme="dark"] .s-Panel {
+  background-color: var(--t-card-bg) !important;
+  border-color: var(--t-border) !important;
+  color: var(--t-text);
+}
+
+[data-theme="dark"] .s-Panel .category-title {
+  color: var(--t-text) !important;
+}
+
+[data-theme="dark"] .quick-filters-bar {
+  background: var(--t-card-bg);
+}
+
+[data-theme="dark"] .s-QuickSearchInput {
+  background: var(--t-input-bg) !important;
+  color: var(--t-text) !important;
+  border-color: var(--t-border) !important;
+}
+
+/* Dark page title */
+[data-theme="dark"] .page-title,
+[data-theme="dark"] .content-header h1 {
+  color: var(--t-text) !important;
 }
 
 /* Dark scrollbars */
