@@ -1,4 +1,5 @@
 ﻿import { EnumEditor, initFormType, IntegerEditor, PrefixedContext, ServiceLookupEditor, StringEditor } from "@serenity-is/corelib";
+import { FormulaLineEditor } from "../../Formula/FormulaLine/FormulaLineEditor";
 import { FormulaStatus } from "../Modules/Formula.Formula.FormulaStatus";
 
 export interface FormulaForm {
@@ -6,6 +7,7 @@ export interface FormulaForm {
     VersionNo: IntegerEditor;
     FormulaName: StringEditor;
     Status: EnumEditor;
+    LineList: FormulaLineEditor;
 }
 
 export class FormulaForm extends PrefixedContext {
@@ -22,12 +24,14 @@ export class FormulaForm extends PrefixedContext {
             var w1 = IntegerEditor;
             var w2 = StringEditor;
             var w3 = EnumEditor;
+            var w4 = FormulaLineEditor;
 
             initFormType(FormulaForm, [
                 'RequestId', w0,
                 'VersionNo', w1,
                 'FormulaName', w2,
-                'Status', w3
+                'Status', w3,
+                'LineList', w4
             ]);
         }
     }

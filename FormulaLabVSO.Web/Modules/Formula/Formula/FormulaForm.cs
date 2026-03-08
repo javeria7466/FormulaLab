@@ -1,6 +1,6 @@
-
 using Serenity.ComponentModel;
 using System;
+using System.Collections.Generic;
 
 namespace FormulaLabVSO.Formula.Forms;
 
@@ -8,10 +8,6 @@ namespace FormulaLabVSO.Formula.Forms;
 [BasedOnRow(typeof(FormulaRow), CheckNames = true)]
 public class FormulaForm
 {
-
-
-    [Tab("General")]
-
     [Category("Formula Information")]
     [HalfWidth]
     public int? RequestId { get; set; }
@@ -22,14 +18,12 @@ public class FormulaForm
     [HalfWidth]
     public string FormulaName { get; set; }
 
-
-
-
-    [Tab("Workflow")]
-
     [Category("Status & Tracking")]
     [HalfWidth]
-
     public string Status { get; set; }
+
+    [Category("Formula Lines")]
+    [FormulaLineEditor]
+    public List<FormulaLineRow> LineList { get; set; }
 }
 

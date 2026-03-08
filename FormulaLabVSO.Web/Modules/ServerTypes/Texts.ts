@@ -117,6 +117,7 @@ namespace texts {
                 export const FormulaId: string;
                 export const FormulaName: string;
                 export const Id: string;
+                export const LineList: string;
                 export const RequestCustomerName: string;
                 export const RequestId: string;
                 export const Status: string;

@@ -12,7 +12,7 @@ public class IngredientStockForm
     [Tab("Ingredient Info")]
 
     [Category("Identification")]
-    [HalfWidth, LookupEditor(typeof(IngredientRow))]
+    [HalfWidth, ServiceLookupEditor(typeof(IngredientRow), Service = "Ingredient/Ingredient/List")]
     public int? IngredientId { get; set; }
 
     [HalfWidth]

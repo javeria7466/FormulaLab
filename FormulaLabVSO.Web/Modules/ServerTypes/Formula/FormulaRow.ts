@@ -1,5 +1,6 @@
 ﻿import { fieldsProxy } from "@serenity-is/corelib";
 import { FormulaStatus } from "../Modules/Formula.Formula.FormulaStatus";
+import { FormulaLineRow } from "./FormulaLineRow";
 
 export interface FormulaRow {
     Id?: number;
@@ -13,6 +14,7 @@ export interface FormulaRow {
     UpdatedOn?: string;
     RequestCustomerName?: string;
     CreatedByUserUsername?: string;
+    LineList?: FormulaLineRow[];
 }
 
 export abstract class FormulaRow {

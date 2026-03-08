@@ -10,26 +10,15 @@ namespace FormulaLabVSO.WorkOrder.Forms;
 [BasedOnRow(typeof(WorkOrderLineRow), CheckNames = true)]
 public class WorkOrderLineForm
 {
-    // =====================================
-    // TAB 1 — IDENTIFICATION
-    // =====================================
-
-    [Tab("Identification")]
-
     [Category("Work Order Line Info")]
-    [HalfWidth, LookupEditor(typeof(WorkOrderRow))]
+    [HalfWidth, ServiceLookupEditor(typeof(WorkOrderRow), Service = "WorkOrder/WorkOrder/List")]
     public int? WorkOrderId { get; set; }
 
-    [HalfWidth, LookupEditor(typeof(FormulaLineRow))]
+    [HalfWidth, ServiceLookupEditor(typeof(FormulaLineRow), Service = "Formula/FormulaLine/List")]
     public int? FormulaLineId { get; set; }
 
-    [HalfWidth, LookupEditor(typeof(IngredientCodeMapRow))]
+    [HalfWidth, ServiceLookupEditor(typeof(IngredientCodeMapRow), Service = "Ingredient/IngredientCodeMap/List")]
     public int? IngredientCodeMapId { get; set; }
-
-
-
-
-    [Tab("Quantity & Stock")]
 
     [Category("Quantity & Stock")]
     [HalfWidth, DecimalEditor(MinValue = 0, Decimals = 4)]
@@ -37,10 +26,6 @@ public class WorkOrderLineForm
 
     [HalfWidth]
     public string StockIdUsed { get; set; }
-
-
-
-    [Tab("Pouring & Status")]
 
     [Category("Pouring Info")]
     [HalfWidth, LookupEditor(typeof(UserRow))]
@@ -50,6 +35,5 @@ public class WorkOrderLineForm
     public DateTime? PouredOn { get; set; }
 
     [HalfWidth]
-
     public string WorkOrderStatus { get; set; }
 }

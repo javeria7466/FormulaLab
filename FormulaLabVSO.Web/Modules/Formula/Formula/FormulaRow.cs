@@ -1,4 +1,5 @@
 using FormulaLabVSO.Modules.Formula.Formula;
+using System.Collections.Generic;
 
 namespace FormulaLabVSO.Formula;
 
@@ -48,6 +49,9 @@ public sealed class FormulaRow : Row<FormulaRow.RowFields>, IIdRow, INameRow
     [DisplayName("Created By User Username"), Origin(jCreatedByUser, nameof(Administration.UserRow.Username))]
     public string CreatedByUserUsername { get => fields.CreatedByUserUsername[this]; set => fields.CreatedByUserUsername[this] = value; }
 
+    [DisplayName("Formula Lines"), MasterDetailRelation(foreignKey: "FormulaId"), NotMapped]
+    public List<FormulaLineRow> LineList { get => fields.LineList[this]; set => fields.LineList[this] = value; }
+
     public class RowFields : RowFieldsBase
     {
         public Int32Field Id;
@@ -62,5 +66,6 @@ public sealed class FormulaRow : Row<FormulaRow.RowFields>, IIdRow, INameRow
 
         public StringField RequestCustomerName;
         public StringField CreatedByUserUsername;
+        public RowListField<FormulaLineRow> LineList;
     }
 }

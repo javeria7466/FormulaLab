@@ -7,21 +7,12 @@ namespace FormulaLabVSO.Formula.Forms;
 [BasedOnRow(typeof(FormulaLineRow), CheckNames = true)]
 public class FormulaLineForm
 {
-
-
-    [Tab("General")]
-
     [Category("Formula Reference")]
     [HalfWidth]
     public int? FormulaId { get; set; }
 
     [HalfWidth]
     public int? IngredientCodeMapId { get; set; }
-
-
-
-
-    [Tab("Composition")]
 
     [Category("Quantity Details")]
     [HalfWidth]

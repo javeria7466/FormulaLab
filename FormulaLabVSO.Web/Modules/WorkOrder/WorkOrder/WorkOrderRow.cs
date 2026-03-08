@@ -6,6 +6,7 @@ namespace FormulaLabVSO.WorkOrder;
 [DisplayName("Work Order"), InstanceName("Work Order")]
 [ReadPermission("WorkOrder:General")]
 [ModifyPermission("WorkOrder:General")]
+[ServiceLookupPermission("WorkOrder:General")]
 public sealed class WorkOrderRow : Row<WorkOrderRow.RowFields>, IIdRow
 {
     const string jRequest = nameof(jRequest);
