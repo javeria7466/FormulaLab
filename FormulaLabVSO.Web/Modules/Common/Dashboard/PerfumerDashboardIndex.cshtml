@@ -1,0 +1,357 @@
+@inject ITextLocalizer Localizer
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Perfumer Dashboard";
+    ViewData["PageId"] = "PerfumerDashboard";
+    var requestToken = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+
+@section Head {
+    @Html.ScriptBundle("Pages/Dashboard")
+    <link rel="stylesheet" href="~/css/perfumer-dashboard.css" />
+}
+
+@section ContentHeader {
+    <h1><i class="fa fa-eye-dropper me-2"></i>Perfumer Dashboard</h1>
+}
+
+<!-- KPI Cards -->
+<div class="row mb-4">
+    <div class="col-lg col-md-4 col-sm-6 mb-3">
+        <div class="card perfumer-kpi-card bg-primary text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-active">-</h3>
+                <p class="kpi-label">Active Requests</p>
+                <i class="fa fa-file-text kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg col-md-4 col-sm-6 mb-3">
+        <div class="card perfumer-kpi-card bg-info text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-draft">-</h3>
+                <p class="kpi-label">Formulas Draft</p>
+                <i class="fa fa-pencil kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg col-md-4 col-sm-6 mb-3">
+        <div class="card perfumer-kpi-card bg-warning text-dark">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-lab">-</h3>
+                <p class="kpi-label">Submitted to Lab</p>
+                <i class="fa fa-flask kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg col-md-4 col-sm-6 mb-3">
+        <div class="card perfumer-kpi-card bg-secondary text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-wo">-</h3>
+                <p class="kpi-label">Work Orders In Progress</p>
+                <i class="fa fa-cogs kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg col-md-4 col-sm-6 mb-3">
+        <div class="card perfumer-kpi-card bg-danger text-white">
+            <div class="card-body py-3">
+                <h3 class="kpi-value" id="kpi-rework">-</h3>
+                <p class="kpi-label">Rework Required</p>
+                <i class="fa fa-repeat kpi-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="row">
+    <!-- Requests Queue (Left) -->
+    <div class="col-lg-8">
+        <div class="card perfumer-card">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="card-title"><i class="fa fa-list me-2"></i>My Requests Queue</h5>
+                <button class="btn btn-sm btn-outline-primary ms-auto" onclick="loadPerfumerRequests()">
+                    <i class="fa fa-refresh"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table perfumer-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Request</th>
+                                <th>Customer</th>
+                                <th>Inspiration</th>
+                                <th>Status</th>
+                                <th>Formula</th>
+                                <th>Stock</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requests-tbody">
+                            <tr>
+                                <td colspan="7" class="perfumer-empty">
+                                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panels -->
+    <div class="col-lg-4">
+        <!-- My Formulas -->
+        <div class="card perfumer-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-edit me-2"></i>My Formulas</h5>
+            </div>
+            <div class="card-body card-body-scroll" id="formulas-panel">
+                <div class="perfumer-empty">
+                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                </div>
+            </div>
+        </div>
+
+        <!-- Ingredient Alerts -->
+        <div class="card perfumer-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-exclamation-triangle me-2 text-warning"></i>Ingredient Alerts</h5>
+            </div>
+            <div class="card-body" id="ingredients-panel">
+                <div class="perfumer-empty">
+                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Feedback -->
+        <div class="card perfumer-card">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fa fa-comments me-2"></i>Recent Feedback</h5>
+            </div>
+            <div class="card-body card-body-scroll" id="feedback-panel">
+                <div class="perfumer-empty">
+                    <i class="fa fa-spinner fa-spin"></i>Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script nonce="@Html.CspNonce()">
+    const antiForgeryToken = '@requestToken';
+
+    const requestStatusMap = {
+        40: { label: 'Awaiting Formula', class: 'bg-info' },
+        50: { label: 'Formula Submitted', class: 'bg-primary' },
+        120: { label: 'Rework Required', class: 'bg-danger' }
+    };
+
+    const formulaStatusMap = {
+        1: { label: 'Draft', class: 'bg-secondary' },
+        5: { label: 'Submitted to Lab', class: 'bg-warning text-dark' },
+        10: { label: 'Approved', class: 'bg-success' },
+        20: { label: 'Locked', class: 'bg-dark' }
+    };
+
+    function v(obj, camel, pascal) { return obj?.[camel] ?? obj?.[pascal]; }
+    function n(x) { return x == null ? null : Number(x); }
+
+    function ajaxPost(url, onSuccess) {
+        $.ajax({
+            url: url,
+            type: 'POST',
+            headers: { 'RequestVerificationToken': antiForgeryToken },
+            contentType: 'application/json',
+            success: function (data) {
+                if (data && data.error) { console.error(url, data.error); return; }
+                onSuccess(data);
+            },
+            error: function (xhr, status, error) { console.error('Failed: ' + url, error); }
+        });
+    }
+
+    $(function () {
+        loadPerfumerStats();
+        loadPerfumerRequests();
+        loadPerfumerFormulas();
+        loadPerfumerIngredientAlerts();
+        loadPerfumerRecentFeedback();
+    });
+
+    // ---- KPI Stats ----
+    function loadPerfumerStats() {
+        ajaxPost('/Dashboard/GetPerfumerStats', function (data) {
+            $('#kpi-active').text(n(v(data, 'activeRequests', 'ActiveRequests')) || 0);
+            $('#kpi-draft').text(n(v(data, 'draftFormulas', 'DraftFormulas')) || 0);
+            $('#kpi-lab').text(n(v(data, 'labFormulas', 'LabFormulas')) || 0);
+            $('#kpi-wo').text(n(v(data, 'inProgressWorkOrders', 'InProgressWorkOrders')) || 0);
+            $('#kpi-rework').text(n(v(data, 'reworkRequests', 'ReworkRequests')) || 0);
+        });
+    }
+
+    // ---- Requests Queue ----
+    function loadPerfumerRequests() {
+        ajaxPost('/Dashboard/GetPerfumerRequests', function (data) {
+            var tbody = $('#requests-tbody');
+            tbody.empty();
+            if (!data || data.length === 0) {
+                tbody.html('<tr><td colspan="7" class="perfumer-empty"><i class="fa fa-check-circle"></i>No active requests in formulation phase</td></tr>');
+                return;
+            }
+            data.forEach(function (r) {
+                var id = n(v(r, 'id', 'Id'));
+                var status = n(v(r, 'status', 'Status'));
+                var customerName = v(r, 'customerName', 'CustomerName') || '-';
+                var inspirationName = v(r, 'inspirationName', 'InspirationName') || '-';
+                var formulaName = v(r, 'latestFormulaName', 'LatestFormulaName');
+                var formulaVer = n(v(r, 'latestFormulaVersion', 'LatestFormulaVersion'));
+                var formulaId = n(v(r, 'latestFormulaId', 'LatestFormulaId'));
+                var lowStock = n(v(r, 'lowStockCount', 'LowStockCount')) || 0;
+                var createdOn = v(r, 'createdOn', 'CreatedOn');
+
+                var statusInfo = requestStatusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+                var rowClass = status === 120 ? 'row-rework' : '';
+
+                var formulaCell = formulaName
+                    ? '<a href="/Formula/Formula#edit/' + formulaId + '" class="request-link">' + formulaName + '</a> <span class="badge bg-info">v' + (formulaVer || 1) + '</span>'
+                    : '<span class="text-muted">Not started</span>';
+
+                var stockCell = lowStock > 0
+                    ? '<span class="stock-warn"><i class="fa fa-warning me-1"></i>' + lowStock + ' Low</span>'
+                    : '<span class="text-success"><i class="fa fa-check me-1"></i>OK</span>';
+
+                var dateStr = createdOn ? new Date(createdOn).toLocaleDateString() : '-';
+
+                tbody.append(
+                    '<tr class="' + rowClass + '">' +
+                    '<td><a href="/Request/Request#edit/' + id + '" class="request-link">R-' + id + '</a></td>' +
+                    '<td>' + customerName + '</td>' +
+                    '<td>' + inspirationName + '</td>' +
+                    '<td><span class="badge ' + statusInfo.class + '">' + statusInfo.label + '</span></td>' +
+                    '<td>' + formulaCell + '</td>' +
+                    '<td>' + stockCell + '</td>' +
+                    '<td>' + dateStr + '</td>' +
+                    '</tr>'
+                );
+            });
+        });
+    }
+
+    // ---- My Formulas ----
+    function loadPerfumerFormulas() {
+        ajaxPost('/Dashboard/GetPerfumerFormulas', function (data) {
+            var panel = $('#formulas-panel');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="perfumer-empty"><i class="fa fa-file-o"></i>No formulas yet</div>');
+                return;
+            }
+            var ul = $('<ul class="perfumer-list"></ul>');
+            data.forEach(function (f) {
+                var id = n(v(f, 'id', 'Id'));
+                var name = v(f, 'formulaName', 'FormulaName') || 'Formula';
+                var ver = n(v(f, 'versionNo', 'VersionNo')) || 1;
+                var status = n(v(f, 'status', 'Status'));
+                var customer = v(f, 'customerName', 'CustomerName') || '-';
+                var statusInfo = formulaStatusMap[status] || { label: 'Unknown', class: 'bg-secondary' };
+
+                ul.append(
+                    '<li class="perfumer-list-item">' +
+                    '<div class="item-main">' +
+                    '<div class="item-title">' + name + ' <span class="badge bg-info">v' + ver + '</span> <span class="badge ' + statusInfo.class + '">' + statusInfo.label + '</span></div>' +
+                    '<div class="item-sub">' + customer + '</div>' +
+                    '</div>' +
+                    '<div class="item-action"><a href="/Formula/Formula#edit/' + id + '" title="Open Formula"><i class="fa fa-external-link"></i></a></div>' +
+                    '</li>'
+                );
+            });
+            panel.append(ul);
+        });
+    }
+
+    // ---- Ingredient Alerts ----
+    function loadPerfumerIngredientAlerts() {
+        ajaxPost('/Dashboard/GetPerfumerIngredientAlerts', function (data) {
+            var panel = $('#ingredients-panel');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="perfumer-empty"><i class="fa fa-check-circle text-success"></i>All ingredients in stock</div>');
+                return;
+            }
+            var table = $(
+                '<table class="table perfumer-alert-table mb-0">' +
+                '<thead><tr><th>Ingredient</th><th>Qty</th><th>Status</th></tr></thead>' +
+                '<tbody></tbody></table>'
+            );
+            var tbody = table.find('tbody');
+            data.forEach(function (a) {
+                var name = v(a, 'ingredientName', 'IngredientName') || '-';
+                var qty = n(v(a, 'qtyOnHand', 'QtyOnHand')) || 0;
+                var uom = v(a, 'uoM', 'UoM') || 'g';
+                var used = n(v(a, 'usedInFormulaCount', 'UsedInFormulaCount')) || 0;
+                var badge = qty <= 0
+                    ? '<span class="badge bg-danger">OUT</span>'
+                    : '<span class="badge bg-warning text-dark">LOW</span>';
+
+                tbody.append(
+                    '<tr class="alert-row">' +
+                    '<td>' + name + ' <small class="text-muted">(' + used + ' formula' + (used !== 1 ? 's' : '') + ')</small></td>' +
+                    '<td>' + qty + ' ' + uom + '</td>' +
+                    '<td>' + badge + '</td>' +
+                    '</tr>'
+                );
+            });
+            panel.append(table);
+        });
+    }
+
+    // ---- Recent Feedback ----
+    function loadPerfumerRecentFeedback() {
+        ajaxPost('/Dashboard/GetPerfumerRecentFeedback', function (data) {
+            var panel = $('#feedback-panel');
+            panel.empty();
+            if (!data || data.length === 0) {
+                panel.html('<div class="perfumer-empty"><i class="fa fa-comment-o"></i>No feedback received yet</div>');
+                return;
+            }
+            var ul = $('<ul class="perfumer-list"></ul>');
+            data.forEach(function (fb) {
+                var reqId = n(v(fb, 'requestIntId', 'RequestIntId'));
+                var customer = v(fb, 'customerName', 'CustomerName') || '-';
+                var rating = n(v(fb, 'rating', 'Rating'));
+                var type = v(fb, 'feedbackType', 'FeedbackType') || '';
+                var text = v(fb, 'feedbackText', 'FeedbackText') || '';
+                var submittedOn = v(fb, 'submittedOn', 'SubmittedOn');
+
+                var starsHtml = '';
+                if (rating != null) {
+                    for (var i = 1; i <= 5; i++) {
+                        starsHtml += i <= rating ? '<i class="fa fa-star stars"></i>' : '<i class="fa fa-star stars-empty"></i>';
+                    }
+                } else {
+                    starsHtml = '<span class="text-muted">N/A</span>';
+                }
+
+                var truncText = text.length > 80 ? text.substring(0, 80) + '...' : text;
+                var dateStr = submittedOn ? new Date(submittedOn).toLocaleDateString() : '';
+                var typeBadge = type ? '<span class="badge bg-secondary">' + type + '</span> ' : '';
+
+                ul.append(
+                    '<li class="perfumer-list-item">' +
+                    '<div class="item-main">' +
+                    '<div class="item-title"><a href="/Request/Request#edit/' + reqId + '" class="request-link">R-' + reqId + '</a> ' + customer + ' ' + typeBadge + '</div>' +
+                    '<div class="item-sub">' + starsHtml + ' <span class="ms-2 feedback-comment">' + truncText + '</span></div>' +
+                    '<div class="item-sub text-muted">' + dateStr + '</div>' +
+                    '</div>' +
+                    '</li>'
+                );
+            });
+            panel.append(ul);
+        });
+    }
+</script>

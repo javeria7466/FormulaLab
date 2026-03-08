@@ -289,6 +289,184 @@ public class DashboardController : Controller
         }
     }
 
+    #region Perfumer Dashboard
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetPerfumerStats()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var stats = new PerfumerStatsResponse();
+
+            stats.ActiveRequests = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Request WHERE Status IN (40, 50)");
+
+            stats.DraftFormulas = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Formula WHERE Status = 1");
+
+            stats.LabFormulas = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Formula WHERE Status = 5");
+
+            stats.InProgressWorkOrders = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM WorkOrder WHERE Status = 30");
+
+            stats.ReworkRequests = await connection.QueryFirstOrDefaultAsync<int>(
+                "SELECT COUNT(*) FROM Request WHERE Status = 120");
+
+            return Json(stats);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetPerfumerRequests()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var requests = await connection.QueryAsync<PerfumerRequestItem>(@"
+                SELECT 
+                    r.Id,
+                    r.RequestId,
+                    r.CustomerName,
+                    r.InspirationName,
+                    r.Status,
+                    r.CreatedOn,
+                    lf.FormulaName AS LatestFormulaName,
+                    lf.VersionNo AS LatestFormulaVersion,
+                    lf.Id AS LatestFormulaId,
+                    ISNULL(lowStock.LowCount, 0) AS LowStockCount
+                FROM Request r
+                OUTER APPLY (
+                    SELECT TOP 1 f.Id, f.FormulaName, f.VersionNo
+                    FROM Formula f WHERE f.RequestId = r.Id
+                    ORDER BY f.VersionNo DESC
+                ) lf
+                OUTER APPLY (
+                    SELECT COUNT(*) AS LowCount
+                    FROM FormulaLine fl
+                    INNER JOIN IngredientCodeMap icm ON fl.IngredientCodeMapId = icm.CodeMapId
+                    INNER JOIN Ingredient i ON icm.IngredientId = i.Id
+                    LEFT JOIN IngredientStock ist ON ist.IngredientId = i.Id
+                    WHERE fl.FormulaId = lf.Id
+                      AND ISNULL(ist.QtyOnHand, 0) < 5
+                ) lowStock
+                WHERE r.Status IN (40, 50, 120)
+                ORDER BY r.CreatedOn DESC");
+
+            return Json(requests);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetPerfumerFormulas()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var formulas = await connection.QueryAsync<PerfumerFormulaItem>(@"
+                SELECT TOP 10
+                    f.Id,
+                    f.FormulaId,
+                    f.FormulaName,
+                    f.VersionNo,
+                    f.Status,
+                    r.CustomerName,
+                    r.Id AS RequestIntId,
+                    f.CreatedOn
+                FROM Formula f
+                INNER JOIN Request r ON f.RequestId = r.Id
+                ORDER BY f.CreatedOn DESC");
+
+            return Json(formulas);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetPerfumerIngredientAlerts()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var alerts = await connection.QueryAsync<PerfumerIngredientAlert>(@"
+                SELECT 
+                    i.IngredientName,
+                    ISNULL(ist.QtyOnHand, 0) AS QtyOnHand,
+                    ISNULL(ist.UoM, 'g') AS UoM,
+                    COUNT(DISTINCT f.Id) AS UsedInFormulaCount
+                FROM FormulaLine fl
+                INNER JOIN Formula f ON fl.FormulaId = f.Id
+                INNER JOIN IngredientCodeMap icm ON fl.IngredientCodeMapId = icm.CodeMapId
+                INNER JOIN Ingredient i ON icm.IngredientId = i.Id
+                LEFT JOIN IngredientStock ist ON ist.IngredientId = i.Id
+                WHERE f.Status IN (1, 5)
+                  AND ISNULL(ist.QtyOnHand, 0) < 5
+                GROUP BY i.IngredientName, ist.QtyOnHand, ist.UoM
+                ORDER BY ISNULL(ist.QtyOnHand, 0) ASC");
+
+            return Json(alerts);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GetPerfumerRecentFeedback()
+    {
+        try
+        {
+            using var connection = _sqlConnections.NewByKey("Default");
+            connection.Open();
+
+            var feedback = await connection.QueryAsync<PerfumerFeedbackItem>(@"
+                SELECT TOP 5
+                    r.Id AS RequestIntId,
+                    r.CustomerName,
+                    fb.Rating,
+                    fb.FeedbackType,
+                    fb.FeedbackText,
+                    fb.SubmittedOn
+                FROM Feedback fb
+                INNER JOIN Request r ON fb.RequestId = r.Id
+                ORDER BY fb.SubmittedOn DESC");
+
+            return Json(feedback);
+        }
+        catch (Exception ex)
+        {
+            return Json(new { error = ex.Message });
+        }
+    }
+
+    #endregion
+
     #region DTOs
 
     public class StatusCount
@@ -408,6 +586,60 @@ public class DashboardController : Controller
         public decimal? Quantity { get; set; }
         public decimal? ReorderLevel { get; set; }
         public bool IsLow { get; set; }
+    }
+
+    // Perfumer Dashboard DTOs
+    public class PerfumerStatsResponse
+    {
+        public int ActiveRequests { get; set; }
+        public int DraftFormulas { get; set; }
+        public int LabFormulas { get; set; }
+        public int InProgressWorkOrders { get; set; }
+        public int ReworkRequests { get; set; }
+    }
+
+    public class PerfumerRequestItem
+    {
+        public int Id { get; set; }
+        public Guid RequestId { get; set; }
+        public string CustomerName { get; set; }
+        public string InspirationName { get; set; }
+        public int Status { get; set; }
+        public DateTime CreatedOn { get; set; }
+        public string LatestFormulaName { get; set; }
+        public int? LatestFormulaVersion { get; set; }
+        public int? LatestFormulaId { get; set; }
+        public int LowStockCount { get; set; }
+    }
+
+    public class PerfumerFormulaItem
+    {
+        public int Id { get; set; }
+        public Guid FormulaId { get; set; }
+        public string FormulaName { get; set; }
+        public int VersionNo { get; set; }
+        public int Status { get; set; }
+        public string CustomerName { get; set; }
+        public int RequestIntId { get; set; }
+        public DateTime CreatedOn { get; set; }
+    }
+
+    public class PerfumerIngredientAlert
+    {
+        public string IngredientName { get; set; }
+        public decimal QtyOnHand { get; set; }
+        public string UoM { get; set; }
+        public int UsedInFormulaCount { get; set; }
+    }
+
+    public class PerfumerFeedbackItem
+    {
+        public int RequestIntId { get; set; }
+        public string CustomerName { get; set; }
+        public int? Rating { get; set; }
+        public string FeedbackType { get; set; }
+        public string FeedbackText { get; set; }
+        public DateTime SubmittedOn { get; set; }
     }
 
     #endregion
