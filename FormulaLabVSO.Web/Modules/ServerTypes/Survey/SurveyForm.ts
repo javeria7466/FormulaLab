@@ -1,4 +1,4 @@
-﻿import { DateEditor, EnumEditor, initFormType, PrefixedContext, ServiceLookupEditor, TextAreaEditor } from "@serenity-is/corelib";
+﻿import { EnumEditor, initFormType, PrefixedContext, ServiceLookupEditor, TextAreaEditor } from "@serenity-is/corelib";
 import { SurveyStatus } from "../Modules/Survey.Survey.SurveyStatus";
 
 export interface SurveyForm {
@@ -6,7 +6,6 @@ export interface SurveyForm {
     FormulaId: ServiceLookupEditor;
     NotesToDisclose: TextAreaEditor;
     Status: EnumEditor;
-    SentOn: DateEditor;
 }
 
 export class SurveyForm extends PrefixedContext {
@@ -22,14 +21,12 @@ export class SurveyForm extends PrefixedContext {
             var w0 = ServiceLookupEditor;
             var w1 = TextAreaEditor;
             var w2 = EnumEditor;
-            var w3 = DateEditor;
 
             initFormType(SurveyForm, [
                 'RequestId', w0,
                 'FormulaId', w0,
                 'NotesToDisclose', w1,
-                'Status', w2,
-                'SentOn', w3
+                'Status', w2
             ]);
         }
     }

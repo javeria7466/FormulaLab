@@ -24,7 +24,7 @@ public class SurveyForm
     [HalfWidth]
     public string Status { get; set; }
 
-    [HalfWidth]
-    public DateTime? SentOn { get; set; }
+ 
+    //public DateTime? SentOn { get; set; }
 }
 

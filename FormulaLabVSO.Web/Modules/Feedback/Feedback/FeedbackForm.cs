@@ -9,7 +9,7 @@ public class FeedbackForm
 {
 
 
-    [Tab("General")]
+  
 
     [Category("Reference Information")]
     [HalfWidth]
@@ -17,10 +17,7 @@ public class FeedbackForm
 
     [HalfWidth]
     public int? RequestId { get; set; }
-
-
-
-    [Tab("Feedback")]
+ 
 
     [Category("Feedback Details")]
     [HalfWidth]
@@ -29,11 +26,7 @@ public class FeedbackForm
     [FullWidth]
     [TextAreaEditor(Rows = 4)]
     public string FeedbackText { get; set; }
-
-
-
-
-    [Tab("Media & Rating")]
+ 
 
     [Category("Attachments & Evaluation")]
     [FullWidth]
@@ -41,4 +34,5 @@ public class FeedbackForm
 
     [HalfWidth]
     public int? Rating { get; set; }
+
 }
